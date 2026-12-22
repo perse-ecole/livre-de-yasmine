@@ -401,6 +401,12 @@ def main() -> None:
     all_answers.extend(fa)
     pg += len(fp)
 
+    from banque_sujets import build_francais_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_francais_devoirs("3AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     ap = build_answers_pages(pg, all_answers)
     pages.extend(ap)
@@ -419,6 +425,7 @@ def main() -> None:
       <div class="toc-group-title" style="margin-bottom:1.5mm;"><span>Atelier Français CE2 &amp; Corrigés</span><span>p. {pg_fr}</span></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:4mm;">
         <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>24 fiches de Français CE2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
+        <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>6 Devoirs &amp; Compositions (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
         <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
       </div>
     </div>

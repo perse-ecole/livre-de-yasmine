@@ -231,6 +231,12 @@ def main() -> None:
     all_answers.extend(e_ans)
     pg += len(e_pages)
 
+    from banque_sujets import build_maths_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_maths_devoirs("3AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     a_pages = build_answers_pages(pg, all_answers)
     pages.extend(a_pages)
@@ -253,6 +259,7 @@ def main() -> None:
     <div class="toc-group">
       <div class="toc-group-title"><span>Examens Blancs & Corrigés</span><span>p. {pg_exam}</span></div>
       <div class="toc-row"><span>3 Examens blancs trimestriels (T1, T2, T3)</span><span class="toc-pg">p. {pg_exam}</span></div>
+      <div class="toc-row"><span>6 Devoirs &amp; Compositions officiels (T1, T2, T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

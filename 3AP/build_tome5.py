@@ -115,6 +115,25 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", sol))
         pg += 1
 
+    pg_dev = pg
+    evals_3ap = [
+        ("Trimestre 1", "Devoir Sciences 3AP · Trimestre 1 (1)", "1. Quel organe permet à l'air d'entrer dans les poumons ?", "La trachée (via le nez).", "2. Cite 3 règles d'hygiène alimentaire pour protéger l'estomac.", "Bien mâcher, se laver les mains, manger varié."),
+        ("Trimestre 1", "Composition Sciences 3AP · Trimestre 1 (2)", "1. Classe : pain · pomme · poisson (bâtisseur / énergétique / protecteur).", "Poisson=bâtisseur | Pain=énergétique | Pomme=protecteur.", "2. Que se passe-t-il lors de l'inspiration ?", "La cage thoracique se soulève et l'air entre."),
+        ("Trimestre 2", "Devoir Sciences 3AP · Trimestre 2 (1)", "1. Remets en ordre le cycle de la plante : Fleur · Graine · Fruit · Germination.", "Graine → Germination → Fleur → Fruit.", "2. De quoi a besoin une graine pour germer ?", "Eau, chaleur et air."),
+        ("Trimestre 2", "Composition Sciences 3AP · Trimestre 2 (2)", "1. Explique comment l'eau de la mer forme les nuages.", "Évaporation par le soleil puis condensation.", "2. Cite 2 mélanges : un homogène et un hétérogène.", "Eau+sel (homogène) ; eau+sable (hétérogène)."),
+        ("Trimestre 3", "Devoir Sciences 3AP · Trimestre 3 (1)", "1. Cite deux énergies propres utilisées en Algérie.", "Solaire et éolienne.", "2. Pourquoi ne faut-il pas jeter de plastique dans la mer ou la forêt ?", "Il pollue et met des siècles à disparaître."),
+        ("Trimestre 3", "Composition Finale Sciences 3AP · Trimestre 3 (2)", "1. Associe l'animal à son milieu : Fennec · Cigogne · Chèvre de montagne.", "Fennec→Sahara | Cigogne→Plaine | Chèvre→Montagne.", "2. Cite 2 gestes écocitoyens à l'école.", "Jeter dans la poubelle, économiser l'eau et le papier."),
+    ]
+    for trim, title, q1, a1, q2, a2 in evals_3ap:
+        body = f"""
+        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">تَقْوِيمُ الْعُلُومِ</span></div>
+        <div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">{html.escape(q1)}</span></div><div class="work-area" style="min-height:28mm; border-color:#000000;">Réponse :</div></div>
+        <div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">{html.escape(q2)}</span></div><div class="work-area" style="min-height:28mm; border-color:#000000;">Réponse :</div></div>
+        """
+        pages.append(make_page("DEVOIRS SCIENCES & CIVIQUE · 3AP", trim, body, pg))
+        all_answers.append((f"{title} (p.{pg})", f"1) {a1} 2) {a2}"))
+        pg += 1
+
     pg_dip = pg
     dip_body = """
     <div class="diploma-box">
@@ -139,8 +158,12 @@ def main() -> None:
     pg += 1
 
     pg_ans = pg
-    cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in all_answers)
-    pages.append(make_page("CORRIGÉS · 3AP TOME 5", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
+    chunk_size = 14
+    for i in range(0, len(all_answers), chunk_size):
+        chunk = all_answers[i : i + chunk_size]
+        cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in chunk)
+        pages.append(make_page("CORRIGÉS · 3AP TOME 5", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés ({(i//chunk_size)+1})</h2></div><div class="ans-grid">{cards}</div>', pg))
+        pg += 1
 
     toc_body = f"""
     <h2 class="toc-title">Sommaire — Tome 5 (3AP)</h2>
@@ -149,6 +172,7 @@ def main() -> None:
       <div class="toc-row"><span>6 fiches de Sciences 3AP (respiration, digestion, cycle de l'eau, énergie, espace)</span><span class="toc-pg">p. {pg_sci}</span></div>
       <div class="toc-row"><span>4 fiches Découvertes, Environnement &amp; Patrimoine (3AP)</span><span class="toc-pg">p. {pg_alg}</span></div>
       <div class="toc-row"><span>Jeux de logique (Sudokus 3AP)</span><span class="toc-pg">p. {pg_games}</span></div>
+      <div class="toc-row"><span>6 Devoirs &amp; Compositions Sciences 3AP (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Diplôme officiel 3AP & Corrigés</span><span class="toc-pg">p. {pg_dip}</span></div>
     </div>
     """

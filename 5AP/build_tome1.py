@@ -109,6 +109,12 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", " | ".join(a for _, a in qs)))
         pg += 1
 
+    from banque_sujets import build_maths_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_maths_devoirs("5AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     chunk_size = 14
     for i in range(0, len(all_answers), chunk_size):
@@ -117,7 +123,7 @@ def main() -> None:
         pages.append(make_page("CORRIGÉS · 5AP TOME 1", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés ({(i//chunk_size)+1})</h2></div><div class="ans-grid">{cards}</div>', pg))
         pg += 1
 
-    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 1", f'<h2 class="toc-title">Sommaire — Tome 1 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>Trimestre 1 : Décimaux, Fractions, Angles (8 fiches)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>Trimestre 2 : Pourcentages, Vitesse, Échelles, Cercle (8 fiches)</span><span class="toc-pg">p. 11</span></div><div class="toc-row"><span>Trimestre 3 : Volumes, Statistiques, Problèmes CEM (8 fiches)</span><span class="toc-pg">p. 19</span></div><div class="toc-row"><span>3 Sujets تقييم المكتسبات & Corrigés</span><span class="toc-pg">p. {pg_exam}</span></div></div>', 2)
+    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 1", f'<h2 class="toc-title">Sommaire — Tome 1 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>Trimestre 1 : Décimaux, Fractions, Angles (8 fiches)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>Trimestre 2 : Pourcentages, Vitesse, Échelles, Cercle (8 fiches)</span><span class="toc-pg">p. 11</span></div><div class="toc-row"><span>Trimestre 3 : Volumes, Statistiques, Problèmes CEM (8 fiches)</span><span class="toc-pg">p. 19</span></div><div class="toc-row"><span>3 Sujets تقييم المكتسبات & Corrigés</span><span class="toc-pg">p. {pg_exam}</span></div><div class="toc-row"><span>6 Devoirs &amp; Compositions officiels (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div></div>', 2)
 
     full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 1 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>"""
     out_dir = ROOT / "5AP"

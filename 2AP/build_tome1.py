@@ -787,6 +787,13 @@ def main() -> None:
     pages.extend(note_pages)
     pg += len(note_pages)
 
+    # Devoirs & Compositions T1–T3 (DzExams / Ency-Education)
+    from banque_sujets import build_maths_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_maths_devoirs("2AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     # Corrigés
     pg_ans_start = pg
     ans_pages = build_answers_pages(pg, all_answers)
@@ -814,6 +821,7 @@ def main() -> None:
     <div class="toc-group">
       <div class="toc-group-title"><span>Évaluation, Entraînement & Corrigés</span><span>p. {pg_exam_start}</span></div>
       <div class="toc-row"><span>3 Examens blancs trimestriels (T1, T2, T3)</span><span class="toc-pg">p. {pg_exam_start}</span></div>
+      <div class="toc-row"><span>6 Devoirs &amp; Compositions officiels (T1, T2, T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Atelier de dictée de nombres et cahier ligné</span><span class="toc-pg">p. {pg_note_start}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans_start}</span></div>
     </div>

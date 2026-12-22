@@ -153,6 +153,12 @@ def main() -> None:
         all_answers.append((f"Let's Go 4 #{idx+1} (p.{pg})", a))
         pg += 1
 
+    from banque_sujets import build_arabe_anglais_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_arabe_anglais_devoirs("4AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     chunk_size = 12
     for i in range(0, len(all_answers), chunk_size):
@@ -167,6 +173,7 @@ def main() -> None:
       <div class="toc-group-title"><span>Arabe 4AP & Anglais Let's Go 4</span><span>p. {pg_ar}</span></div>
       <div class="toc-row"><span>12 fiches officielles d'Arabe 4AP (كان وإن، المضاف إليه، الهمزات، الإعراب)</span><span class="toc-pg">p. {pg_ar}</span></div>
       <div class="toc-row"><span>6 fiches English Workshop (Let's Go 4)</span><span class="toc-pg">p. {pg_en}</span></div>
+      <div class="toc-row"><span>6 Devoirs Arabe + 3 Tests Anglais (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

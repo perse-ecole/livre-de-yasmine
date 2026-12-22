@@ -376,6 +376,12 @@ def main() -> None:
     pages.extend(crea_pages)
     pg += len(crea_pages)
 
+    from banque_sujets import build_francais_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_francais_devoirs("2AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     ans_pages = build_answers_pages(pg, all_answers)
     pages.extend(ans_pages)
@@ -399,6 +405,7 @@ def main() -> None:
       <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:4mm;">
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Petites fables et morales</span><span class="toc-pg">p. {pg_fables}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Français CE1 (24 fiches T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
+        <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>6 Bilans &amp; Compositions CE1 (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Dessiner et écrire mes aventures</span><span class="toc-pg">p. {pg_crea}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
       </div>

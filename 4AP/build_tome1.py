@@ -135,6 +135,12 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", " | ".join(a for _, a in qs)))
         pg += 1
 
+    from banque_sujets import build_maths_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_maths_devoirs("4AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     chunk_size = 14
     for i in range(0, len(all_answers), chunk_size):
@@ -151,6 +157,7 @@ def main() -> None:
       <div class="toc-row"><span>Trimestre 2 : Fractions, nombres décimaux, proportionnalité, aires (10 fiches)</span><span class="toc-pg">p. 13</span></div>
       <div class="toc-row"><span>Trimestre 3 : Division à 2 chiffres, durées, graphiques, bilans (10 fiches)</span><span class="toc-pg">p. 23</span></div>
       <div class="toc-row"><span>3 Examens blancs trimestriels & Corrigés</span><span class="toc-pg">p. {pg_exam}</span></div>
+      <div class="toc-row"><span>6 Devoirs &amp; Compositions officiels (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
     </div>
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "4AP · Tome 1", toc_body, 2)

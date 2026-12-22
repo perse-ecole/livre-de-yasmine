@@ -504,6 +504,12 @@ def main() -> None:
     pages.extend(write_pages)
     pg += len(write_pages)
 
+    from banque_sujets import build_arabe_anglais_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_arabe_anglais_devoirs("2AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     ans_pages = build_answers_pages(pg, all_answers)
     pages.extend(ans_pages)
@@ -525,6 +531,7 @@ def main() -> None:
     <div class="toc-group">
       <div class="toc-group-title"><span>Écriture bilingue & Corrigés</span><span>p. {pg_write}</span></div>
       <div class="toc-row"><span>Cahier d'écriture & dictée (Arabe et Anglais)</span><span class="toc-pg">p. {pg_write}</span></div>
+      <div class="toc-row"><span>6 Devoirs Arabe + 3 Tests Anglais (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

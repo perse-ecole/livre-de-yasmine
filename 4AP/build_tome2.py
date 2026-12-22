@@ -179,6 +179,12 @@ def main() -> None:
         all_answers.append((f"CM1 Fiche {idx+1} (p.{pg})", a))
         pg += 1
 
+    from banque_sujets import build_francais_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_francais_devoirs("4AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     chunk_size = 12
     for i in range(0, len(all_answers), chunk_size):
@@ -193,6 +199,7 @@ def main() -> None:
       <div class="toc-group-title"><span>Grands récits & Français CM1</span><span>p. 3</span></div>
       <div class="toc-row"><span>5 Grands récits littéraires (Cosette, Monte-Cristo, Ulysse, David Copperfield, Don Quichotte)</span><span class="toc-pg">p. 3</span></div>
       <div class="toc-row"><span>18 fiches de Français niveau CM1 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
+      <div class="toc-row"><span>6 Devoirs &amp; Compositions (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

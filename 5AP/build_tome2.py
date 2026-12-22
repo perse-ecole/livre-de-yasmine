@@ -154,6 +154,12 @@ def main() -> None:
         all_answers.append((f"CM2 Fiche {idx+1} (p.{pg})", a))
         pg += 1
 
+    from banque_sujets import build_francais_devoirs
+    pg_dev = pg
+    dev_pages, dev_ans, pg = build_francais_devoirs("5AP", pg)
+    pages.extend(dev_pages)
+    all_answers.extend(dev_ans)
+
     pg_ans = pg
     for i in range(0, len(all_answers), 16):
         chunk = all_answers[i:i + 16]
@@ -161,7 +167,7 @@ def main() -> None:
         pages.append(make_page("CORRIGÉS · 5AP TOME 2", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
         pg += 1
 
-    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 2", f'<h2 class="toc-title">Sommaire — Tome 2 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>24 Grands récits littéraires 5AP (avec exercices)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>12 fiches de Français niveau CM2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
+    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 2", f'<h2 class="toc-title">Sommaire — Tome 2 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>24 Grands récits littéraires 5AP (avec exercices)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>12 fiches de Français niveau CM2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div><div class="toc-row"><span>6 Devoirs &amp; Compositions (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
 
     full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 2 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>"""
     out_dir = ROOT / "5AP"
