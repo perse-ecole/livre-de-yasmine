@@ -378,18 +378,22 @@ def main() -> None:
     ap = build_answers_pages(pg, all_answers)
     pages.extend(ap)
 
-    rows = "".join(f'<div class="toc-row"><span>{html.escape(t)} (5 chapitres + lexique)</span><span class="toc-pg">p. {p}</span></div>' for t, p in st_toc)
+    rows = "".join(f'<div class="toc-row" style="font-size:8.6pt; padding:1.1mm 1.5mm; margin:0;"><span>{html.escape(t)}</span><span class="toc-pg">p. {p}</span></div>' for t, p in st_toc)
     toc_body = f"""
-    <h2 class="toc-title">Sommaire — Tome 2 (3AP)</h2>
-    <p class="toc-intro">Six grands récits d'aventure et tout ton programme de Français niveau CE2 (Trimestres 1, 2 et 3).</p>
-    <div class="toc-group">
-      <div class="toc-group-title"><span>Mes grandes aventures (Récits immersifs)</span><span>p. 3</span></div>
-      {rows}
+    <h2 class="toc-title" style="margin-bottom:1.5mm;">Sommaire — Tome 2 (3AP)</h2>
+    <p class="toc-intro" style="margin-bottom:2.5mm; font-size:9.3pt;">28 grands récits d'aventure &amp; contes illustrés et tout ton programme de Français niveau CE2 (Trimestres 1, 2 et 3).</p>
+    <div class="toc-group" style="padding:2.5mm 3mm; margin-bottom:2.5mm;">
+      <div class="toc-group-title" style="margin-bottom:1.5mm;"><span>Mes grandes aventures (28 récits)</span><span>p. 3</span></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:4mm; row-gap:0.4mm;">
+        {rows}
+      </div>
     </div>
-    <div class="toc-group">
-      <div class="toc-group-title"><span>Atelier Français CE2 & Corrigés</span><span>p. {pg_fr}</span></div>
-      <div class="toc-row"><span>24 fiches de Français CE2 (grammaire, conjugaison, orthographe, rédaction)</span><span class="toc-pg">p. {pg_fr}</span></div>
-      <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
+    <div class="toc-group" style="padding:2.5mm 3mm; margin-bottom:0;">
+      <div class="toc-group-title" style="margin-bottom:1.5mm;"><span>Atelier Français CE2 &amp; Corrigés</span><span>p. {pg_fr}</span></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:4mm;">
+        <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>24 fiches de Français CE2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
+        <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
+      </div>
     </div>
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "3AP · Tome 2", toc_body, 2)
