@@ -8,6 +8,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "generateur"))
 from build_pdf import html_to_pdf  # noqa: E402
+from stories_tome3_extra import STORIES_3AP_AR_EXTRA  # noqa: E402
+
+
+def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
+    """صفحة قصّة عربيّة مشكولة ومصوّرة (٣ ابتدائي) + صفحة تمارين الفهم والقواعد."""
+    paras = "".join(f'<p class="ar" dir="rtl" style="font-size:13.2pt; line-height:2.05; margin-bottom:2.5mm; text-align:right;">{p}</p>' for p in st["text"].split("\n\n"))
+    p1_body = f"""
+    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm; direction:rtl;">
+      <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+      <div class="story-meta" style="text-align:right;">
+        <h2 class="ar" dir="rtl" style="font-size:17pt;">{st['title']}</h2>
+        <div style="font-size:10.5pt; color:var(--text-muted);">مُطَالَعَةٌ مَشْكُولَةٌ · السَّنَةُ الثَّالِثَةُ ابْتِدَائِيّ</div>
+      </div>
+    </div>
+    <div class="ar-story-box" dir="rtl">{paras}</div>
+    """
+    p1 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٣ ابْتِدَائِيّ", "مُطَالَعَةٌ (١/٢)", p1_body, start_pg)
+
+    vocab_html = "".join(
+        f'<div class="lex-item" style="direction:rtl; text-align:right;"><span class="ar" dir="rtl" style="font-size:11.5pt; color:var(--tome-primary); font-weight:700;">{ar}</span><br/><small>{html.escape(fr)}</small></div>'
+        for ar, fr in st["vocab"]
+    )
+    qs_html = "".join(
+        f'<div style="margin-bottom:2.4mm; direction:rtl; text-align:right;" class="ar"><b>{i}.</b> {q}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
+        for i, (q, _) in enumerate(st["questions"], 1)
+    )
+    p2_body = f"""
+    <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — التَّمَارِينُ</h2></div>
+    <div class="lexicon-box" style="direction:rtl; text-align:right; margin-bottom:3mm;">
+      <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
+      <div class="lexicon-grid">{vocab_html}</div>
+    </div>
+    <div class="ex-card" style="direction:rtl; text-align:right;">
+      <div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" dir="rtl">أَسْئِلَةُ الْفَهْمِ</span></div>
+      {qs_html}
+    </div>
+    <div class="ex-card" style="direction:rtl; text-align:right; margin-bottom:0;">
+      <div class="ex-head"><span class="ex-num">٢</span><span class="ex-consigne ar" dir="rtl">الْقَوَاعِدُ وَالْإِمْلَاءُ (٣ ابْتِدَائِيّ) : {st['lang_q']}</span></div>
+      <div class="work-area" style="min-height:16mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
+    </div>
+    """
+    p2 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · التَّمَارِينُ", "تَمَارِينُ (٢/٢)", p2_body, start_pg + 1)
+    ans = " | ".join(f"س{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | قواعد: {st['lang_a']}"
+    return [p1, p2], (f"{st['title']} (ص {start_pg+1})", ans)
 
 
 def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:
@@ -132,6 +176,12 @@ def main() -> None:
         pages.append(make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٣ ابْتِدَائِيّ", "مُطَالَعَةٌ", body, pg))
         all_answers.append((f"{title} (ص {pg})", a))
         pg += 1
+
+    for st in STORIES_3AP_AR_EXTRA:
+        sp, sa = build_extra_ar_story_pages(st, pg)
+        pages.extend(sp)
+        all_answers.append(sa)
+        pg += len(sp)
 
     pg_ar_gr = pg
     for idx, (trim, title, q, a) in enumerate(AR_GRAMMAR_3AP):
