@@ -67,12 +67,16 @@ def build_story_pages(story: dict, start_pg: int) -> tuple[list[str], tuple[str,
     p2 = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture 2AP (2/4)", p2_body, start_pg + 1)
 
     ch5 = format_chapter(story["chapters"][4][0], story["chapters"][4][1], "9.8pt")
+    img2_html = ""
+    if story.get("img2"):
+        img2_html = f'<div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:2px solid #e7d8c9; margin-bottom:3mm;"><img src="{img_uri(story["img2"])}" alt="{html.escape(story["title"])} — suite" style="width:100%; height:100%; object-fit:cover;" /></div>'
     lex_items = "".join(
         f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" style="color:var(--tome-primary);">{ar}</span> · <i>{html.escape(en)}</i></div>'
         for fr, ar, en in story["lexicon"]
     )
     p3_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Dénouement & Lexique</h2><span class="sheet-title-ar ar">{story['ar']}</span></div>
+    {img2_html}
     {ch5}
     <div class="tip-box" style="margin-bottom:3mm;"><b>Morale de l'histoire :</b> {html.escape(story['moral'])}</div>
     <div class="lexicon-box" style="margin-bottom:0;">

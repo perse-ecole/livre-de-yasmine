@@ -125,6 +125,7 @@ STORIES = [
         "title": "La Belle et la Bête",
         "ar": "الْجَمِيلَةُ وَالْوَحْشُ",
         "img": "story_belle.jpg",
+        "img2": "story_belle_2.jpg",
         "summary": "Belle découvre que derrière une apparence impressionnante peut se cacher un cœur noble, généreux et attentif.",
         "moral": "La vraie beauté ne se voit pas avec les yeux, mais dans la bonté du cœur et la politesse.",
         "chapters": [
