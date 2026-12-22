@@ -131,7 +131,7 @@ STORIES_3AP_FR_EXTRA = [
     {
         "title": "Le Vaillant Petit Tailleur",
         "ar": "الْخَيَّاطُ الصَّغِيرُ الشُّجَاعُ",
-        "img": "../assets/illustrations_3AP/lectures/fr_3ap_07_tailleur.jpg",
+        "img": "../assets/illustrations_3AP/lectures/fr_3ap_07_petit_tailleur.jpg",
         "text": (
             "Assis sur sa table près de la fenêtre ensoleillée, un petit tailleur cousait avec entrain tout en goûtant une tartine de confiture parfumée aux figues. Lorsqu'une dizaine de mouches vinrent se poser sur son pain, il les chassa d'un seul coup de chiffon et s'amusa de sa propre adresse en brodant sur sa ceinture : « Sept d'un coup ! »\n\n"
             "Tout fier de sa devise, le petit tailleur décida de partir découvrir le vaste monde. Il glissa dans sa poche un morceau de fromage blanc et un petit oiseau apprivoisé qu'il venait de recueillir, puis s'élança d'un pas léger sur la grande route bordée de chênes.\n\n"
