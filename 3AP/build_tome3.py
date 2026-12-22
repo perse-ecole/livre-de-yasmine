@@ -161,13 +161,24 @@ def main() -> None:
 
     pg = 3
     pg_ar_st = pg
-    for title, txt, q, a in AR_STORIES_3AP:
+    ar_imgs = [
+        "ar_00_olive_tree.jpg", "ar_00_teacher.jpg", "ar_00_time.jpg",
+        "ar_00_neighbor.jpg", "ar_00_oasis.jpg", "ar_00_cooperation.jpg",
+    ]
+    for idx_s, (title, txt, q, a) in enumerate(AR_STORIES_3AP):
+        img_fn = ar_imgs[idx_s]
         body = f"""
-        <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar">{title}</h2><span class="sheet-title-ar ar">الْمَكْتَبَةُ الْعَرَبِيَّةُ</span></div>
-        <div class="ar-story-box" style="flex:1;">{html.escape(txt)}</div>
+        <div class="story-banner" style="padding:2.5mm; margin-bottom:3mm; direction:rtl;">
+          <div class="story-banner-img" style="width:36mm; height:48mm;"><img src="../assets/illustrations_3AP/tome3/{img_fn}" alt="{html.escape(title)}" /></div>
+          <div class="story-meta" style="text-align:right;">
+            <h2 class="ar" dir="rtl" style="font-size:17pt;">{title}</h2>
+            <div style="font-size:10.5pt; color:var(--text-muted);">الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٣ ابْتِدَائِيّ</div>
+          </div>
+        </div>
+        <div class="ar-story-box" style="flex:1;" dir="rtl">{html.escape(txt)}</div>
         <div class="ex-card" style="direction:rtl; text-align:right; margin-bottom:0;">
           <div class="ex-head"><span class="ex-num">؟</span><span class="ex-consigne ar" style="font-size:11.5pt;">{html.escape(q)}</span></div>
-          <div class="work-area" style="min-height:28mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
+          <div class="work-area" style="min-height:24mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
         </div>
         """
         pages.append(make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٣ ابْتِدَائِيّ", "مُطَالَعَةٌ", body, pg))
