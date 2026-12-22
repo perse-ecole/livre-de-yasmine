@@ -334,8 +334,10 @@
         <div style="font-size:0.86rem; color:var(--muted);" id="main-desc">90 pages A4 complètes : graphisme 0–9, 60 fiches progressives, 3 examens blancs et corrigés.</div>
       </div>
       <div class="actions" id="main-actions">
-        <a class="btn btn-primary" href="2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf" target="_blank">📄 Ouvrir le PDF A4</a>
+        <a class="btn btn-primary" href="2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf" target="_blank">📄 PDF A4</a>
         <a class="btn btn-accent" href="2AP/tome1_2ap.html" target="_blank">🔍 Plein écran HTML</a>
+        <a class="btn btn-outline" href="2AP/imprimeur/Tome1_2AP_Interieur_Imprimeur.pdf" target="_blank">🖨️ PDF Imprimeur (HD)</a>
+        <a class="btn btn-outline" href="2AP/imprimeur/Tome1_2AP_Corriges_Parents.pdf" target="_blank">🔑 Corrigés (Parents)</a>
       </div>
     </div>
 
@@ -522,6 +524,8 @@
         desc: "90 pages A4 complètes : graphisme 0–9, 60 fiches progressives (T1–T3), 3 examens blancs et corrigés.",
         html: "2AP/tome1_2ap.html",
         pdf: "2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf",
+        pdfImprimeur: "2AP/imprimeur/Tome1_2AP_Interieur_Imprimeur.pdf",
+        pdfCorriges: "2AP/imprimeur/Tome1_2AP_Corriges_Parents.pdf",
         jumps: [
           ["Couverture", 1], ["Sommaire", 2], ["Trimestre 1", 3], ["Graphisme 0–9", 4],
           ["Trimestre 2", 34], ["Trimestre 3", 55], ["Examens", 76], ["Corrigés", 86]
@@ -709,13 +713,17 @@
 
       if (book) {
         const corrJump = book.jumps.find(([lbl]) => lbl.toLowerCase().includes("corrig"));
-        const corrBtn = corrJump
-          ? `<button class="btn btn-outline" onclick="jumpToPage(${corrJump[1]})">🔑 Corrigés (Parents)</button>`
+        const corrBtn = book.pdfCorriges
+          ? `<a class="btn btn-outline" href="${book.pdfCorriges}" target="_blank">🔑 Corrigés (Parents)</a>`
+          : (corrJump ? `<button class="btn btn-outline" onclick="jumpToPage(${corrJump[1]})">🔑 Corrigés (Parents)</button>` : "");
+        const impBtn = book.pdfImprimeur
+          ? `<a class="btn btn-outline" href="${book.pdfImprimeur}" target="_blank">🖨️ PDF Imprimeur (HD)</a>`
           : "";
         document.getElementById("main-desc").textContent = book.desc;
         actions.innerHTML = `
           <a class="btn btn-primary" href="${book.pdf}" target="_blank">📄 PDF A4</a>
           <a class="btn btn-accent" href="${book.html}" target="_blank">🔍 Plein écran</a>
+          ${impBtn}
           <button class="btn btn-outline" id="btn-eco" onclick="toggleEcoMode()">🌿 Mode Éco N&amp;B</button>
           <button class="btn btn-outline" onclick="printBook()">🖨️ Imprimer</button>
           ${corrBtn}

@@ -1,0 +1,131 @@
+/* FEUILLE DE STYLE PRÉPRESSE IMPRIMEUR — A4 + 3mm FOND PERDU (216 x 303 mm) */
+@import url('styles.css');
+
+@page {
+  size: 216mm 303mm;
+  margin: 0;
+}
+
+html, body {
+  background: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #000000;
+}
+
+.page {
+  width: 216mm !important;
+  height: 303mm !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  color: #000000;
+}
+
+/* Marges en miroir : 20mm reliure + 3mm bleed = 23mm | 14mm extérieur + 3mm bleed = 17mm | 15mm haut/bas + 3mm bleed = 18mm */
+.page-recto {
+  padding: 18mm 17mm 18mm 23mm !important;
+}
+
+.page-verso {
+  padding: 18mm 23mm 18mm 17mm !important;
+}
+
+/* Couverture : fonds perdus jusqu'au bord 216 x 303 mm, zone utile sécurisée */
+.cover-page {
+  padding: 0 !important;
+}
+
+.cover-top-bar {
+  padding: 11mm 21mm 8mm 21mm !important;
+}
+
+.cover-body {
+  padding: 9mm 21mm 6mm 21mm !important;
+}
+
+.cover-footer {
+  padding: 6mm 21mm 9mm 21mm !important;
+}
+
+/* Noir pur #000000 pour la netteté d'impression des textes et exercices */
+.ex-consigne,
+.math-pill,
+.op-box,
+.problem-box,
+.tip-box,
+.toc-row,
+.section-objectives,
+.ans-card,
+.page-footer {
+  color: #000000 !important;
+}
+
+.op-line {
+  border-top-color: #000000 !important;
+}
+
+.blank {
+  border-bottom: 1.8px solid #000000 !important;
+}
+
+/* Ergonomie 2AP (7 ans) : lignes plus spacieuses pour écrire au crayon */
+.trace-row {
+  height: 14.5mm !important;
+  margin-bottom: 2mm !important;
+  border-color: #888888 !important;
+}
+
+.work-area {
+  border: 1.2px solid #444444 !important;
+  color: #000000 !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 4.4mm,
+    #d5d5d5 4.4mm,
+    #d5d5d5 4.7mm,
+    transparent 4.7mm,
+    transparent 8.9mm,
+    #555555 8.9mm,
+    #555555 9.3mm
+  ) !important;
+}
+
+/* Couverture portrait 3:4 sans écrasement ni rognage excessif */
+.cover-art-frame {
+  width: 105mm !important;
+  height: 140mm !important;
+  margin-bottom: 4mm !important;
+}
+
+.cover-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cover-desc {
+  margin-bottom: 4mm !important;
+}
+
+/* Règle stricte RTL & Harakat (Tomes 3 et 4 — Arabe 2AP) */
+[dir="rtl"],
+.ar,
+.ar-block,
+.ar-story-box,
+.quran-ar {
+  direction: rtl !important;
+  unicode-bidi: isolate;
+  text-align: right !important;
+  font-family: 'Noto Naskh Arabic', 'Scheherazade New', 'Amiri', Arial, sans-serif !important;
+  line-height: 2.15 !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+}
+
+.quran-ar {
+  text-align: center !important;
+  line-height: 2.3 !important;
+}
