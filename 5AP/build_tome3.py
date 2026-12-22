@@ -12,8 +12,11 @@ from stories_tome3_extra import STORIES_5AP_AR_EXTRA  # noqa: E402
 
 
 def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
-    """صفحة قصّة عربيّة (٥ ابتدائي) مصوّرة + صفحة تمارين الفهم والإعراب."""
-    paras = "".join(f'<p class="ar" dir="rtl" style="font-size:12.6pt; line-height:2.05; margin-bottom:2.2mm; text-align:right;">{p}</p>' for p in st["text"].split("\n\n"))
+    """صفحتان للقصة العربية المتصلة (٥ ابتدائي) + صفحة تمارين الفهم والإعراب."""
+    all_paras = [p.strip() for p in st["text"].split("\n\n") if p.strip()]
+    mid = max(1, (len(all_paras) + 1) // 2)
+    p1_paras = "".join(f'<p class="ar" dir="rtl" style="font-size:12.8pt; line-height:2.05; margin-bottom:2.6mm; text-align:right;">{p}</p>' for p in all_paras[:mid])
+    p2_paras = "".join(f'<p class="ar" dir="rtl" style="font-size:12.8pt; line-height:2.05; margin-bottom:2.6mm; text-align:right;">{p}</p>' for p in all_paras[mid:])
     p1_body = f"""
     <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm; direction:rtl;">
       <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
@@ -22,9 +25,17 @@ def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
         <div style="font-size:10.5pt; color:var(--text-muted);">مُطَالَعَةٌ مُوَجَّهَةٌ · السَّنَةُ الْخَامِسَةُ ابْتِدَائِيّ</div>
       </div>
     </div>
-    <div class="ar-story-box" dir="rtl">{paras}</div>
+    <div class="ar-story-box" dir="rtl" style="flex:1;">{p1_paras}</div>
     """
-    p1 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٥ ابْتِدَائِيّ", "مُطَالَعَةٌ (١/٢)", p1_body, start_pg)
+    p1 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٥ ابْتِدَائِيّ", "مُطَالَعَةٌ (١/٣)", p1_body, start_pg)
+
+    p2_img_uri = st["img"].replace(".jpg", "_p2.jpg")
+    p2_read_body = f"""
+    <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — تَتِمَّةُ الْقِصَّةِ</h2></div>
+    <div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:1.5px solid var(--tome-border); margin-bottom:3mm;"><img src="{p2_img_uri}" alt="{html.escape(st['title'])} — تابع" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="ar-story-box" dir="rtl" style="flex:1;">{p2_paras}</div>
+    """
+    p2_read = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · تَتِمَّةُ الْقِصَّةِ", "مُطَالَعَةٌ (٢/٣)", p2_read_body, start_pg + 1)
 
     vocab_html = "".join(
         f'<div class="lex-item" style="direction:rtl; text-align:right;"><span class="ar" dir="rtl" style="font-size:11.5pt; color:var(--tome-primary); font-weight:700;">{ar}</span><br/><small>{html.escape(fr)}</small></div>'
@@ -34,14 +45,11 @@ def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
         f'<div style="margin-bottom:2.4mm; direction:rtl; text-align:right;" class="ar"><b>{i}.</b> {q}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
         for i, (q, _) in enumerate(st["questions"], 1)
     )
-    p2_body = f"""
+    p3_body = f"""
     <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — التَّمَارِينُ</h2></div>
-    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm; direction:rtl;">
-      <div class="lexicon-box" style="flex:1; direction:rtl; text-align:right; margin-bottom:0;">
-        <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
-        <div class="lexicon-grid">{vocab_html}</div>
-      </div>
-      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — تابع" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="lexicon-box" style="direction:rtl; text-align:right; margin-bottom:3mm;">
+      <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
+      <div class="lexicon-grid">{vocab_html}</div>
     </div>
     <div class="ex-card" style="direction:rtl; text-align:right;">
       <div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" dir="rtl">أَسْئِلَةُ الْفَهْمِ</span></div>
@@ -52,9 +60,9 @@ def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
       <div class="work-area" style="min-height:16mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
     </div>
     """
-    p2 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · التَّمَارِينُ", "تَمَارِينُ (٢/٢)", p2_body, start_pg + 1)
+    p3 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · التَّمَارِينُ", "تَمَارِينُ (٣/٣)", p3_body, start_pg + 2)
     ans = " | ".join(f"س{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | إعراب/قواعد: {st['lang_a']}"
-    return [p1, p2], (f"{st['title']} (ص {start_pg+1})", ans)
+    return [p1, p2_read, p3], (f"{st['title']} (ص {start_pg+2})", ans)
 
 
 def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:

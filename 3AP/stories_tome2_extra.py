@@ -1,4 +1,4 @@
-"""20 récits français complémentaires pour la 3AP (Tome 2 — CE2) + pack d'exercices obligatoires."""
+"""20 récits français longs (2 pages de lecture fluide + 1 page d'exercices) pour la 3AP (Tome 2 — CE2)."""
 from __future__ import annotations
 
 STORIES_3AP_FR_EXTRA = [
@@ -7,15 +7,18 @@ STORIES_3AP_FR_EXTRA = [
         "ar": "عَلِيٌّ بَابَا وَالْمَغَارَةُ السِّحْرِيَّةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_01_alibaba.jpg",
         "text": (
-            "Dans une ville paisible d'Orient, le bûcheron Ali Baba travaille honnêtement chaque jour dans la montagne pour nourrir sa famille. Un matin, alors qu'il ramasse du bois sec près d'un grand rocher, il entend le galop de nombreux chevaux. Par prudence, il grimpe vite dans les branches feuillues d'un vieux chêne.\n\n"
-            "Une bande de quarante brigands s'arrête devant le rocher. Leur chef prononce à voix haute deux mots mystérieux : « Sésame, ouvre-toi ! » Aussitôt, une large porte de pierre glisse sur le côté et révèle une caverne remplie de coffres anciens, de tapis brodés et de pièces d'or volées aux marchands.\n\n"
-            "Quand les brigands repartent, Ali Baba attend calmement, descend de l'arbre et entre à son tour dans la caverne. Il ne prend qu'un petit sac de pièces pour aider les pauvres du quartier et sa famille. Plus tard, grâce à l'intelligence et à la vigilance de la fidèle Morgiane, les habitants du village réussissent à déjouer les pièges des voleurs et à restituer les biens volés à leurs légitimes propriétaires."
+            "Dans une ville paisible d'Orient, entourée de vergers d'oliviers et de collines dorées, vivait un humble bûcheron nommé Ali Baba. Chaque matin, dès le lever du soleil, il sellait son petit âne gris et partait dans la montagne pour couper du bois sec qu'il vendait au marché afin de nourrir honnêtement sa famille.\n\n"
+            "Un après-midi particulièrement chaud, alors qu'Ali Baba rassemblait ses fagots près d'une falaise escarpée, un grondement sourd fit vibrer le sol sous ses sandales. Levant les yeux, il aperçut un épais nuage de poussière soulevé par une troupe de quarante cavaliers qui galopaient droit vers le rocher. Prudent, le bûcheron attacha son âne derrière un buisson et grimpa prestement dans les branches feuillues d'un vieux chêne.\n\n"
+            "Les cavaliers mirent pied à terre juste devant une paroi de pierre lisse. Leur chef s'avança, croisa les bras et prononça d'une voix grave deux mots étranges : « Sésame, ouvre-toi ! » À l'instant même, dans un roulement de pierre, la roche s'écarta comme une porte secrète, dévoilant une vaste caverne illuminée par des torches.\n\n"
+            "Ali Baba retint son souffle en voyant les hommes y déposer de lourds coffres en bois, des étoffes de soie et des sacs de pièces d'or volés aux caravanes. Puis le chef cria : « Sésame, referme-toi ! », la paroi se referma sans laisser aucune fissure, et la bande repartit au grand galop vers l'horizon.\n\n"
+            "Après avoir longuement attendu pour s'assurer que la montagne était redevenue silencieuse, Ali Baba descendit prudemment de son arbre. Le cœur battant, il s'approcha de la falaise et murmura la formule magique. La porte s'ouvrit devant lui ! Ébloui par tant de richesses, il ne céda pourtant pas à la cupidité : il ne prit qu'un petit sac de pièces pour soulager la misère de sa famille et aider les pauvres de son quartier.\n\n"
+            "De retour au village, les brigands tentèrent bien de retrouver celui qui connaissait leur secret, mais grâce à l'intelligence, à la vigilance et au sang-froid de la fidèle Morgiane, tous leurs plans furent déjoués. Les trésors volés purent être restitués aux marchands, et Ali Baba comprit que la sagesse et l'honnêteté protègent toujours mieux que l'or."
         ),
-        "vocab": [("Bûcheron", "حَطَّابٌ"), ("Caverne", "مَغَارَةٌ"), ("Vigilance", "يَقَظَةٌ"), ("Restituer", "يُعِيدُ")],
+        "vocab": [("Bûcheron", "حَطَّابٌ"), ("Caverne", "مَغَارَةٌ"), ("Cupidité", "طَمَعٌ"), ("Vigilance", "يَقَظَةٌ")],
         "questions": [
-            ("Quel est le métier d'Ali Baba ?", "Bûcheron."),
-            ("Quelle formule ouvre la porte de pierre ?", "« Sésame, ouvre-toi ! »"),
-            ("Qui aide à déjouer les plans des voleurs ?", "La fidèle et intelligente Morgiane."),
+            ("Que fait Ali Baba en entendant arriver les quarante cavaliers ?", "Il cache son âne et grimpe dans les branches d'un vieux chêne."),
+            ("Pourquoi Ali Baba ne prend-il qu'un petit sac de pièces ?", "Parce qu'il n'est pas cupide et veut juste aider sa famille et les pauvres."),
+            ("Qui permet de déjouer les pièges des brigands au village ?", "La fidèle et intelligente Morgiane."),
         ],
         "lang_q": "Conjugue au présent : « Ali Baba (observer) ___ les voleurs, puis nous (écouter) ___ l'histoire. »",
         "lang_a": "observe · écoutons",
@@ -25,15 +28,18 @@ STORIES_3AP_FR_EXTRA = [
         "ar": "مَلِكَةُ الثُّلُوجِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_02_reine_neiges.jpg",
         "text": (
-            "Dans une petite ville aux toits pointus, deux voisins inséparables, Gerda et Kay, cultivent des rosiers sur leurs balcons fleuris. L'hiver venu, un éclat de glace magique refroidit le cœur de Kay, qui s'éloigne sans prévenir vers le grand palais blanc du Nord.\n\n"
-            "Décidée à retrouver son ami, la courageuse Gerda entreprend un long voyage à travers les rivières, les forêts enneigées et les montagnes glacées. En chemin, elle rencontre une gentille dame aux fleurs, des corbeaux bavards, une princesse généreuse qui lui prête un manteau chaud, et un renne rapide qui la porte jusqu'aux terres polaires.\n\n"
-            "Arrivée dans la grande salle de cristal où Kay tente d'assembler des morceaux de glace sans sourire, Gerda lui parle avec tant de tendresse et d'amitié que la glace fond aussitôt dans son cœur ! Tous deux rentrent main dans la main retrouver leur jardin où les roses refleurissent au soleil."
+            "Dans une jolie ville du Nord aux toits pointus couverts d'ardoise, deux enfants voisins et inséparables, Gerda et Kay, partageaient tous leurs jeux. Entre leurs deux fenêtres sous les combles, leurs parents avaient installé des caisses en bois remplies de rosiers rouges et blancs qui embaumaient toute la ruelle dès le printemps.\n\n"
+            "Mais lorsque l'hiver recouvrit la cité d'un épais manteau de neige, un minuscule éclat de glace enchantée tomba dans l'œil et le cœur de Kay. Aussitôt, le garçon autrefois si doux devint froid et moqueur : il ne trouvait plus les roses jolies et préférait suivre un grand traîneau blanc qui l'emporta loin vers les étendues glacées du Grand Nord.\n\n"
+            "Gerda refusa d'abandonner son ami. Dès les premiers rayons du printemps, elle mit ses petites bottes, serra sa cape chaude autour de ses épaules et partit seule à la recherche de Kay. Son chemin la conduisit le long d'une rivière chantante, puis dans le jardin d'une vieille dame qui aimait tant les fleurs qu'elle avait fait oublier l'hiver à tout son verger.\n\n"
+            "Poursuivant sa route courageusement, Gerda rencontra des corbeaux bavards qui lui indiquèrent le château d'une jeune princesse généreuse. Touchée par la fidélité de la fillette, la princesse lui offrit des moufles fourrées, des bottes neuves et un carrosse doré pour traverser la grande forêt sombre sans craindre le froid.\n\n"
+            "Plus loin encore, dans les plaines polaires éclairées par les aurores boréales, un grand renne au pelage doux accepta de la porter sur son dos jusqu'au palais de cristal. Là, dans une immense salle étincelante, Kay était assis tout seul, immobile, essayant d'assembler des morceaux de glace sans parvenir à sourire.\n\n"
+            "Gerda courut vers lui, le prit dans ses bras et lui rappela leurs rosiers fleuris, leurs chansons d'enfance et la chaleur de leur amitié. Une larme chaude tomba sur le cœur de Kay et fit fondre l'éclat de glace ! Retrouvant aussitôt sa joie, le garçon serra la main de son amie, et tous deux prirent le chemin du retour où les attendait le doux soleil du printemps."
         ),
-        "vocab": [("Éclat", "شَظِيَّةٌ"), ("Courageuse", "شُجَاعَةٌ"), ("Cristal", "بَلُّورٌ"), ("Tendresse", "حَنَانٌ")],
+        "vocab": [("Éclat", "شَظِيَّةٌ"), ("Fidélité", "وَفَاءٌ"), ("Cristal", "بَلُّورٌ"), ("Tendresse", "حَنَانٌ")],
         "questions": [
-            ("Comment s'appellent les deux amis ?", "Gerda et Kay."),
-            ("Quel animal aide Gerda à atteindre le grand Nord ?", "Un renne rapide."),
-            ("Qu'est-ce qui fait fondre la glace dans le cœur de Kay ?", "La tendresse et l'amitié sincère de Gerda."),
+            ("Qu'est-ce que Gerda et Kay cultivaient entre leurs fenêtres ?", "Des rosiers rouges et blancs."),
+            ("Comment la princesse aide-t-elle Gerda dans son voyage ?", "Elle lui offre des moufles, des bottes chaudes et un carrosse."),
+            ("Qu'est-ce qui fait fondre l'éclat de glace dans le cœur de Kay ?", "La chaleur de l'amitié et les souvenirs rappelés par Gerda."),
         ],
         "lang_q": "Indique le temps de chaque verbe : « Gerda voyagea longtemps. Elle retrouve son ami. »",
         "lang_a": "voyagea (passé simple) · retrouve (présent)",
@@ -43,323 +49,377 @@ STORIES_3AP_FR_EXTRA = [
         "ar": "عَازِفُ النَّايِ فِي هَامِلِين",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_03_flute_hamelin.jpg",
         "text": (
-            "La jolie ville de Hamelin est envahie par des centaines de souris malicieuses qui grignotent les réserves de blé et empêchent les habitants de dormir. Le maire promet une belle récompense à quiconque délivrera la cité.\n\n"
-            "Un jeune musicien vêtu d'une cape colorée se présente avec une simple flûte en bois. Dès qu'il joue une mélodie douce et rythmée dans les rues, toutes les souris sortent des maisons et le suivent joyeusement jusqu'à une prairie lointaine, de l'autre côté du fleuve !\n\n"
-            "Mais le maire refuse de tenir sa promesse et ne paie pas le musicien. Pour donner une leçon de justice aux adultes, le joueur de flûte joue un air si merveilleux que tous les enfants du village le suivent dans une grotte fleurie de la colline, et ne reviennent que lorsque les habitants promettent solennellement de toujours respecter leur parole."
+            "Il y a bien longtemps, la jolie cité de Hamelin, bâtie au bord d'un large fleuve tranquille, vivait dans l'abondance grâce à ses greniers remplis de blé doré. Mais un été, des centaines de souris malicieuses envahirent les maisons, les boulangeries et les marchés, grignotant tout sur leur passage.\n\n"
+            "Affolés, les habitants se rassemblèrent devant l'hôtel de ville pour réclamer une solution. Le maire, très inquiet, monta sur les marches de pierre et promit solennellement mille pièces d'or à quiconque réussirait à débarrasser la ville de ce fléau.\n\n"
+            "Le lendemain matin, un mystérieux voyageur vêtu d'une cape multicolore entra dans Hamelin. Il ne portait ni piège ni bâton, mais seulement une petite flûte en bois poli. « Si vous tenez votre promesse, dit-il au maire, ce soir même votre ville sera délivrée. »\n\n"
+            "Le musicien s'avança sur la grande place et porta la flûte à ses lèvres. Aussitôt s'éleva une mélodie si vive et si entraînante que toutes les souris sortirent des caves, des greniers et des ruelles, formant un long cortège derrière lui jusqu'à une prairie verdoyante de l'autre côté du fleuve !\n\n"
+            "Mais lorsque le joueur de flûte revint réclamer la récompense promise, le maire éclata de rire et refusa de le payer, pensant que le travail avait été trop facile. Indigné par ce manque d'honneur, le musicien leva à nouveau son instrument et joua cette fois un air si doux et si merveilleux que tous les enfants de la ville accoururent derrière lui.\n\n"
+            "Il les conduisit joyeusement dans une grotte fleurie de la colline voisine, où ils jouèrent en sécurité. Comprenant enfin leur erreur, les adultes accoururent présenter leurs excuses, remirent au musicien sa juste récompense et jurèrent devant leurs enfants de ne jamais plus manquer à leur parole."
         ),
-        "vocab": [("Récompense", "مُكَافَأَةٌ"), ("Mélodie", "لَحْنٌ"), ("Promesse", "وَعْدٌ"), ("Parole", "كَلِمَةٌ / عَهْدٌ")],
+        "vocab": [("Abondance", "وَفْرَةٌ"), ("Fléau", "آفَةٌ"), ("Cortège", "مَوْكِبٌ"), ("Parole", "عَهْدٌ / كَلِمَةٌ")],
         "questions": [
-            ("Quel problème touche la ville de Hamelin ?", "Elle est envahie par des souris."),
-            ("Comment le musicien éloigne-t-il les souris ?", "En jouant une mélodie à la flûte."),
-            ("Quelle morale enseigne ce récit ?", "Il faut toujours tenir ses promesses."),
+            ("Quelle promesse fait le maire devant l'hôtel de ville ?", "Donner mille pièces d'or à qui délivrera la ville des souris."),
+            ("Comment le musicien attire-t-il les souris hors de la cité ?", "En jouant une mélodie vive avec sa flûte en bois."),
+            ("Quelle leçon reçoivent les adultes à la fin de l'histoire ?", "Qu'il faut toujours respecter sa parole et ses promesses."),
         ],
-        "lang_q": "Complète avec « a » ou « à » : « Le maire ___ promis une récompense ___ ce musicien. »",
-        "lang_a": "a · à",
+        "lang_q": "Mets au futur : « Aujourd'hui, tu (tenir) ___ ta promesse et nous (respecter) ___ notre parole. »",
+        "lang_a": "tiendras · respecterons",
     },
     {
         "title": "Le Rossignol et l'Empereur",
-        "ar": "الْعَنْدَلِيبُ وَالْإِمْبَرَاطُورُ",
+        "ar": "الْعَنْدَلِيبُ وَالْإِمْبِرَاطُورُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_04_rossignol.jpg",
         "text": (
-            "Dans un magnifique palais de porcelaine entouré de jardins parfumés, l'Empereur apprend que la plus belle merveille de son royaume n'est pas son trône d'or, mais le chant pur d'un petit rossignol gris qui vit libre dans la forêt.\n\n"
-            "Invité au palais, l'oiseau chante avec tant de beauté que l'Empereur en pleure d'émotion. Peu après, on offre au souverain un oiseau mécanique couvert de rubis qui répète toujours la même chanson. L'Empereur délaisse alors le vrai rossignol, qui s'envole retrouver ses arbres.\n\n"
-            "Des mois plus tard, l'oiseau mécanique se casse et l'Empereur tombe malade de tristesse. Le vrai rossignol revient aussitôt à la fenêtre et chante librement toute la nuit : son chant sincère redonne force et joie au souverain, qui comprend que rien ne remplace la nature vivante."
+            "Au cœur d'un immense empire d'Asie, s'élevait un palais de porcelaine si fragile et si brillant que les voyageurs venaient du monde entier pour l'admirer. Tout autour s'étendait un jardin merveilleux bordé par une forêt profonde descendant jusqu'à la mer bleue.\n\n"
+            "Dans les branches de cette forêt vivait un petit rossignol au plumage gris tout simple, mais dont le chant était d'une pureté extraordinaire. Les pêcheurs s'arrêtaient en pleine nuit dans leurs barques juste pour écouter ses trilles cristallins qui consolaient les cœurs fatigués.\n\n"
+            "Lorsque l'empereur apprit dans un livre que le plus beau trésor de son empire était le chant de ce petit oiseau, il ordonna qu'on l'invite au palais. Le rossignol chanta devant toute la cour avec tant d'émotion que des larmes de joie brillèrent dans les yeux du souverain.\n\n"
+            "Quelques mois plus tard, l'empereur reçut un cadeau étonnant : un oiseau mécanique couvert de diamants et de rubis, capable de répéter toujours la même valse dès qu'on tournait sa clé en or. Séduit par cet objet brillant, tout le palais délaissa le vrai rossignol, qui repartit discrètement retrouver sa liberté dans les bois.\n\n"
+            "Hélas, à force de tourner trop souvent, le mécanisme de l'oiseau doré finit par se casser, et le silence envahit le grand palais. L'empereur tomba gravement malade de tristesse, sans que personne ne parvienne à lui redonner le sourire.\n\n"
+            "C'est alors que, par la fenêtre ouverte, le fidèle rossignol revint se poser sur un rameau et chanta de toute son âme. Sa voix vivante et libre rendit aussitôt ses forces à l'empereur, qui comprit qu'aucune machine dorée ne remplacera jamais la beauté authentique de la nature."
         ),
-        "vocab": [("Rossignol", "عَنْدَلِيبٌ"), ("Porcelaine", "خَزَفٌ"), ("Mécanique", "آلِيٌّ"), ("Sincère", "صَادِقٌ")],
+        "vocab": [("Porcelaine", "خَزَفٌ"), ("Mécanique", "آلِيٌّ"), ("Rameau", "غُصْنٌ"), ("Authentique", "أَصِيلٌ")],
         "questions": [
-            ("Où vit le petit rossignol gris ?", "Libre dans la forêt."),
-            ("Pourquoi le rossignol quitte-t-il le palais ?", "Parce que l'Empereur lui préfère un oiseau mécanique."),
-            ("Qu'est-ce qui guérit la tristesse de l'Empereur ?", "Le retour et le chant libre du vrai rossignol."),
+            ("Où vivait le petit rossignol au début de l'histoire ?", "Dans une forêt profonde au bord de la mer."),
+            ("Pourquoi le vrai rossignol quitte-t-il le palais ?", "Parce qu'on lui préfère un oiseau mécanique couvert de diamants."),
+            ("Comment l'empereur retrouve-t-il la santé et le sourire ?", "Grâce au chant libre et sincère du vrai rossignol revenu à sa fenêtre."),
         ],
-        "lang_q": "Trouve l'intrus dans cette liste de noms d'oiseaux : « rossignol · hirondelle · dauphin · colombe ».",
-        "lang_a": "dauphin",
+        "lang_q": "Souligne les deux adjectifs qualificatifs : « Le petit rossignol offre un chant merveilleux. »",
+        "lang_a": "petit · merveilleux",
     },
     {
         "title": "Les Habits neufs de l'Empereur",
-        "ar": "الْمَلَابِسُ الْجَدِيدَةُ لِلْإِمْبَرَاطُورِ",
+        "ar": "الْمَلَابِسُ الْجَدِيدَةُ لِلْحَاكِمِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_05_habits_empereur.jpg",
         "text": (
-            "Un empereur qui passe beaucoup trop de temps devant son miroir reçoit la visite de deux faux tisserands très malins. Ils prétendent tisser une étoffe extraordinaire, invisible aux yeux des personnes peu intelligentes !\n\n"
-            "En réalité, leurs métiers à tisser sont complètement vides ! Pourtant, aucun ministre n'ose avouer qu'il ne voit rien, de peur de passer pour un sot. L'empereur lui-même fait semblant d'admirer ces habits imaginaires et part défiler dans la rue.\n\n"
-            "Dans la foule silencieuse, un petit garçon franc et spontané s'écrie tout haut : « Mais l'empereur est en tenue de maison, il n'a pas de manteau ! » Tout le monde éclate de rire, et l'empereur comprend qu'il vaut mieux écouter la vérité simple plutôt que la flatterie."
+            "Il était une fois un empereur qui aimait tellement les vêtements somptueux qu'il passait toutes ses journées à essayer de nouveaux manteaux brodés d'argent et de soie. Au lieu de s'occuper des écoles et des routes de son pays, il ne parlait que de tissus et de chapeaux.\n\n"
+            "Un jour, deux habiles farceurs arrivèrent dans la capitale et prétendirent être les meilleurs tisserands du monde. Ils racontèrent partout qu'ils savaient tisser une étoffe extraordinaire, dotée d'un pouvoir magique : elle restait totalement invisible aux yeux des personnes paresseuses ou peu intelligentes !\n\n"
+            "Ravi, l'empereur leur paya une fortune et installa deux grands métiers à tisser dans une salle du palais. Les deux compères firent semblant de travailler jour et nuit avec des navettes vides, sans utiliser le moindre fil de soie ni la moindre bobine.\n\n"
+            "Quand le vieux ministre vint inspecter leur travail, il ouvrit de grands yeux... et ne vit rien du tout ! Mais par peur de passer pour incapable, il s'écria : « Oh, quelles couleurs magnifiques ! » Tous les courtisans firent de même, n'osant avouer la vérité.\n\n"
+            "Le jour du grand défilé, l'empereur s'avança fièrement sous son dais doré, vêtu de ses habits imaginaires. Dans la foule, chacun murmurait en applaudissant : « Comme c'est beau ! », car personne ne voulait admettre ne rien voir.\n\n"
+            "Soudain, au milieu du silence, la voix claire d'un petit garçon s'éleva : « Mais l'empereur n'a rien sur lui ! Il est en chemise ! » Un grand rire libéra aussitôt toute la foule. L'empereur, rouge de honte mais guéri de sa vanité, comprit qu'il vaut mille fois mieux écouter la vérité toute simple que les flatteries intéressées."
         ),
-        "vocab": [("Tisserand", "نَسَّاجٌ"), ("Étoffe", "قُمَاشٌ"), ("Défiler", "يَسِيرُ فِي مَوْكِبٍ"), ("Spontané", "عَفْوِيٌّ")],
+        "vocab": [("Tisserand", "نَسَّاجٌ"), ("Étoffe", "قُمَاشٌ"), ("Vanité", "غُرُورٌ"), ("Flatterie", "مُجَامَلَةٌ كَاذِبَةٌ")],
         "questions": [
-            ("Que prétendent fabriquer les deux faux tisserands ?", "Une étoffe invisible aux yeux des personnes peu intelligentes."),
-            ("Pourquoi les ministres n'osent-ils rien dire ?", "Par peur de paraître sots."),
-            ("Qui ose dire la vérité dans la foule ?", "Un petit garçon."),
+            ("Quel pouvoir magique les farceurs attribuent-ils à leur tissu ?", "D'être invisible aux yeux des personnes paresseuses ou peu intelligentes."),
+            ("Pourquoi les ministres prétendent-ils voir le tissu ?", "Par peur de paraître incapables devant les autres."),
+            ("Qui ose dire la vérité lors du grand défilé ?", "Un petit garçon dans la foule."),
         ],
-        "lang_q": "Écris le pluriel de : « un manteau » -> « des ___ » ; « un journal » -> « des ___ ».",
-        "lang_a": "manteaux · journaux",
+        "lang_q": "Mets à la forme négative : « Les ministres osent dire la vérité. »",
+        "lang_a": "Les ministres n'osent pas dire la vérité.",
     },
     {
         "title": "Hansel et Gretel (version douce)",
-        "ar": "هَانْسِلُ وَغْرِيتِلُ",
+        "ar": "هَانْسِل وَغْرِيتِل فِي الْغَابَةِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_06_hansel_gretel.jpg",
         "text": (
-            "Hansel et sa petite sœur Gretel aiment explorer les sentiers boisés près de la maison de leur père bûcheron. Un jour où ils s'éloignent un peu trop pour cueillir des mûres, la nuit tombe doucement et ils perdent leur chemin.\n\n"
-            "Suivant une lueur dorée entre les sapins, ils découvrent une étonnante maisonnette dont le toit est en pain d'épices, les murs en gaufres sucrées et les fenêtres en sucre d'orge ! Une vieille dame un peu grincheuse veut les garder pour faire le ménage.\n\n"
-            "Mais Gretel reste calme et astucieuse : pendant que la dame regarde ailleurs, les deux enfants s'échappent discrètement, suivent les cailloux blancs que Hansel avait semés sur le sentier, et retrouvent leur père inquiet qui les serre très fort dans ses bras."
+            "À l'orée d'une vaste forêt de sapins vivait une famille modeste de bûcherons. Le frère et la sœur, Hansel et Gretel, s'aimaient tendrement et veillaient toujours l'un sur l'autre. Un matin d'automne, alors qu'ils cueillaient des champignons et des baies sauvages dans les bois, un épais brouillard descendit entre les arbres et leur fit perdre le chemin de la maison.\n\n"
+            "La nuit approchait et le vent fraîchissait, mais Hansel serra la main de sa petite sœur pour lui donner du courage : « Ne t'inquiète pas, Gretel, nous resterons ensemble et nous retrouverons notre chemin dès le lever du jour. » Ils s'abritèrent sous un grand chêne tapis de mousse douce.\n\n"
+            "Au petit matin, guidés par le chant d'un bel oiseau blanc qui voletait devant eux de branche en branche, les deux enfants arrivèrent dans une clairière ensoleillée. Là se dressait une étonnante maisonnette dont les murs semblaient faits de pain d'épices doré, le toit de biscuits croquants et les fenêtres de sucre cristallisé !\n\n"
+            "Affamés, ils goûtèrent un tout petit morceau du rebord de la fenêtre. Aussitôt, une vieille dame à l'air mystérieux ouvrit la porte et les invita à entrer, mais les deux enfants remarquèrent bien vite qu'elle voulait les retenir pour lui faire toutes ses corvées sans jamais les laisser rentrer chez eux.\n\n"
+            "Loin de paniquer, Hansel et Gretel unirent leur ruse et leur calme. Tandis que la vieille dame préparait ses fourneaux, Gretel réussit habilement à l'enfermer dans le garde-manger et libéra son frère. Avant de partir, ils remplirent leurs poches de noisettes et de quelques pièces anciennes cachées dans un vieux coffre abandonné.\n\n"
+            "Sur la rive d'un étang brillant au soleil, un grand cygne blanc les aida à traverser vers le sentier familier de leur village. Quand ils aperçurent la fumée de leur cheminée et coururent dans les bras de leur père inquiet, la famille promit de ne plus jamais se séparer dans la forêt."
         ),
-        "vocab": [("Mûres", "تُوتٌ بَرِّيٌّ"), ("Gaufre", "فَطِيرَةٌ"), ("Astucieuse", "ذَكِيَّةٌ"), ("Caillou", "حَصَاةٌ")],
+        "vocab": [("Orée", "حَافَّةُ الْغَابَةِ"), ("Clairière", "فُسْحَةٌ"), ("Ruse", "ذَكَاءٌ / حِيلَةٌ"), ("Cygne", "بَجَعَةٌ")],
         "questions": [
-            ("En quoi est fabriquée la maisonnette dans la forêt ?", "En pain d'épices, gaufres et sucre d'orge."),
-            ("Comment les enfants retrouvent-ils leur chemin ?", "En suivant les cailloux blancs semés par Hansel."),
-            ("Quelle qualité montrent Hansel et Gretel ?", "Le calme, l'entraide et l'intelligence."),
+            ("Pourquoi Hansel et Gretel se perdent-ils dans la forêt ?", "À cause d'un épais brouillard tombé entre les arbres."),
+            ("Comment réussissent-ils à s'échapper de la maisonnette ?", "En restant calmes et en s'entraidant avec intelligence."),
+            ("Quel oiseau les aide à traverser l'étang sur le chemin du retour ?", "Un grand cygne blanc."),
         ],
-        "lang_q": "Mets à la forme négative : « Hansel retrouve le chemin. » -> « Hansel ___ ».",
-        "lang_a": "Hansel ne retrouve pas le chemin.",
+        "lang_q": "Trouve le sujet et le verbe : « Un grand cygne blanc aide les deux enfants. »",
+        "lang_a": "Sujet : Un grand cygne blanc | Verbe : aide",
     },
     {
         "title": "Le Vaillant Petit Tailleur",
         "ar": "الْخَيَّاطُ الصَّغِيرُ الشُّجَاعُ",
-        "img": "../assets/illustrations_3AP/lectures/fr_3ap_07_petit_tailleur.jpg",
+        "img": "../assets/illustrations_3AP/lectures/fr_3ap_07_tailleur.jpg",
         "text": (
-            "Dans sa petite boutique bien rangée, un jeune tailleur coud des vestes avec patience. Un matin, il achète un pot de confiture de fraises et en étale sur une tartine. Attirées par le sucre, sept mouches se posent dessus ; d'un seul coup de torchon, il les fait toutes fuir !\n\n"
-            "Fier de son adresse, il brode sur sa ceinture « Sept d'un coup ! » et part voyager. Sur la montagne, un géant lit sa ceinture et le croit invincible ! Grâce à des ruses pleines d'humour — comme presser un fromage blanc au lieu d'une pierre ou laisser le géant porter le gros bout de l'arbre — le petit tailleur l'emporte sans se battre.\n\n"
-            "Le roi, admirant son esprit vif, lui confie une grande mission de paix dans le royaume."
+            "Assis sur sa table près de la fenêtre ensoleillée, un petit tailleur cousait avec entrain tout en goûtant une tartine de confiture parfumée aux figues. Lorsqu'une dizaine de mouches vinrent se poser sur son pain, il les chassa d'un seul coup de chiffon et s'amusa de sa propre adresse en brodant sur sa ceinture : « Sept d'un coup ! »\n\n"
+            "Tout fier de sa devise, le petit tailleur décida de partir découvrir le vaste monde. Il glissa dans sa poche un morceau de fromage blanc et un petit oiseau apprivoisé qu'il venait de recueillir, puis s'élança d'un pas léger sur la grande route bordée de chênes.\n\n"
+            "En traversant la montagne, il rencontra un géant impressionnant qui le regarda de haut. Le géant, lisant « Sept d'un coup », crut que le minuscule voyageur avait terrassé sept chevaliers ! Pour le mettre à l'épreuve, le géant serra une pierre dans sa main jusqu'à en faire sortir quelques gouttes d'eau.\n\n"
+            "Sans se démonter, le tailleur sortit discrètement son fromage frais de sa poche et le pressa si fort que le petit-lait coula aussitôt ! Puis, quand le géant lança une pierre très haut dans le ciel, le tailleur lâcha son petit oiseau qui s'envola bien au-dessus des nuages sans jamais retomber !\n\n"
+            "Impressionné par cet esprit vif, le roi du pays voisin demanda au petit tailleur de capturer deux brigands qui effrayaient la forêt. Grâce à son sens de l'observation et à une simple corde habilement tendue, le tailleur neutralisa les fauteurs de troubles sans aucune violence.\n\n"
+            "Acclamé par les villageois, il prouva à tout le royaume que l'intelligence, l'humour et le sang-froid triomphent toujours bien plus sûrement que la force brute."
         ),
-        "vocab": [("Tailleur", "خَيَّاطٌ"), ("Ceinture", "حِزَامٌ"), ("Adresse", "مَهَارَةٌ"), ("Humour", "فُكَاهَةٌ")],
+        "vocab": [("Adresse", "مَهَارَةٌ"), ("Devise", "شِعَارٌ"), ("Épreuve", "اخْتِبَارٌ"), ("Sang-froid", "رَبَاطَةُ جَأْشٍ")],
         "questions": [
-            ("Que brode le tailleur sur sa ceinture ?", "« Sept d'un coup ! »"),
-            ("Que presse le tailleur à la place d'une pierre ?", "Un fromage blanc."),
-            ("Qu'est-ce qui rend le petit tailleur plus fort que le géant ?", "Son intelligence et son humour."),
+            ("Que brode le petit tailleur sur sa ceinture ?", "« Sept d'un coup ! »"),
+            ("Avec quoi trompe-t-il le géant lors de l'épreuve de la pierre ?", "Avec un morceau de fromage blanc et un petit oiseau."),
+            ("Quelle qualité principale permet au tailleur de réussir ?", "Son intelligence et son sang-froid."),
         ],
-        "lang_q": "Souligne le sujet et encadre le verbe : « Le petit tailleur coud une veste bleue. »",
-        "lang_a": "Sujet: Le petit tailleur | Verbe: coud",
+        "lang_q": "Classe les mots : (cousait · ceinture · vif) -> nom / verbe / adjectif.",
+        "lang_a": "cousait (verbe) · ceinture (nom) · vif (adjectif)",
     },
     {
         "title": "Le Petit Soldat de plomb",
-        "ar": "الْجُنْدِيُّ الصَّغِيرُ مِنْ رَصَاصٍ",
+        "ar": "الْجُنْدِيُّ الصَّغِيرُ الصَّامِدُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_08_soldat_plomb.jpg",
         "text": (
-            "Dans une belle boîte en bois vivent vingt-cinq petits soldats de plomb peints à la main. Le vingt-cinquième n'a qu'une seule jambe, car il manquait un peu de métal à la fin, mais il se tient aussi droit et courageux que tous les autres.\n\n"
-            "Un matin d'orage, une rafale de vent pousse le petit soldat par la fenêtre dans la rue mouillée. Deux enfants le trouvent, fabriquent un joli bateau en papier et le posent sur le ruisseau qui coule vers le canal !\n\n"
-            "Tout au long de ce voyage mouvementé sous un pont et face aux grosses vagues, le petit soldat garde son calme et son courage. Finalement récupéré par un gentil pêcheur, il est ramené dans la chambre d'enfants où ses amis célèbrent son retour."
+            "Pour son anniversaire, le petit Paul reçut une magnifique boîte en carton remplie de vingt-cinq soldats de plomb peints de couleurs vives. Tous portaient un bel uniforme bleu et rouge, sauf le dernier qui n'avait qu'une seule jambe parce que le métal avait manqué au moment de sa fabrication. Pourtant, il se tenait aussi droit et fier que ses frères.\n\n"
+            "Sur la table de la chambre, juste en face de la boîte, se dressait un joli château en papier avec une petite danseuse en robe de tulle blanche ornée d'une paillette dorée. Dès qu'il l'aperçut, le petit soldat admira sa grâce et décida de veiller sur elle durant toute la nuit.\n\n"
+            "Mais un matin, un courant d'air soudain ouvrit la fenêtre et fit tomber le soldat dans la rue pavée, trois étages plus bas. Deux enfants qui passaient par là le ramassèrent, plièrent une grande feuille de journal en forme de bateau et le posèrent sur l'eau qui coulait le long du trottoir après l'averse.\n\n"
+            "Le fragile esquif de papier s'engouffra dans un tunnel sombre sous la rue, tourbillonna dans les remous et finit sa course dans une grande rivière. Sans jamais perdre son calme ni incliner la tête, le petit soldat resta bien droit sur son embarcation jusqu'à ce que le papier se déchire.\n\n"
+            "Par un hasard extraordinaire, un gros poisson argenté l'avala, fut pêché le jour même au marché et acheté précisément par la cuisinière de la maison de Paul ! En ouvrant le poisson sur la table de la cuisine, elle poussa un cri de surprise en reconnaissant le jouet disparu.\n\n"
+            "Replacé sur l'étagère de la chambre face au château de papier, le petit soldat de plomb retrouva tous ses compagnons et la danseuse, prouvant que la persévérance et le courage permettent de traverser toutes les tempêtes."
         ),
-        "vocab": [("Plomb", "رَصَاصٌ"), ("Rafale", "عَصْفَةُ رِيحٍ"), ("Ruisseau", "جَدْوَلٌ"), ("Calme", "هُدُوءٌ")],
+        "vocab": [("Uniforme", "زِيٌّ رَسْمِيٌّ"), ("Esquif", "قَارِبٌ صَغِيرٌ"), ("Remous", "دَوَّامَةُ مَاءٍ"), ("Persévérance", "مُثَابَرَةٌ")],
         "questions": [
-            ("Combien y a-t-il de soldats dans la boîte ?", "Vingt-cinq soldats."),
-            ("Dans quoi voyage-t-il sur l'eau ?", "Dans un bateau en papier."),
-            ("Revient-il dans la chambre d'enfants à la fin ?", "Oui, grâce à un gentil pêcheur."),
+            ("Pourquoi le dernier soldat n'a-t-il qu'une jambe ?", "Parce qu'il avait manqué un peu de plomb à la fabrication."),
+            ("Comment les deux enfants de la rue font-ils naviguer le soldat ?", "Dans un petit bateau plié en papier journal."),
+            ("Comment le soldat revient-il finalement dans la chambre de Paul ?", "La cuisinière le retrouve dans un poisson acheté au marché."),
         ],
-        "lang_q": "Complète avec « on » ou « ont » : « Les enfants ___ fabriqué un bateau et ___ regarde l'eau couler. »",
-        "lang_a": "ont · on",
+        "lang_q": "Accorde : « Les petits (soldat) ___ restent (courageux) ___ devant les (vague) ___. »",
+        "lang_a": "soldats · courageux · vagues",
     },
     {
         "title": "Le Géant Égoïste",
-        "ar": "الْعِمْلَاقُ الْأَنَانِيُّ",
+        "ar": "الْعِمْلَاقُ وَالْحَدِيقَةُ الْمُزْهِرَةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_09_geant_egoiste.jpg",
         "text": (
-            "Chaque après-midi après l'école, les enfants du village adorent jouer dans le grand jardin fleuri d'un château dont le géant est parti voyager. Les pêchers sont couverts de fleurs roses et les oiseaux chantent gaiement.\n\n"
-            "Mais un jour, le géant revient et chasse les enfants en construisant un haut mur autour du jardin avec un panneau : « Entrée interdite ». Aussitôt, le printemps s'attriste ! La neige et le gel restent dans son jardin alors que le soleil brille partout ailleurs.\n\n"
-            "Un matin, les enfants se glissent par un petit trou du mur et les fleurs éclosent immédiatement sous leurs rires ! Touché, le géant abat lui-même le mur avec un grand marteau : « Désormais, ce jardin est à vous tous ! » Le printemps et la joie reviennent pour toujours."
+            "Chaque après-midi, à la sortie de l'école, les enfants du village adoraient courir dans le grand jardin du Géant. L'herbe y était douce comme du velours, douze pêchers s'y couvraient de fleurs roses au printemps, et les oiseaux chantaient joyeusement dans chaque branche.\n\n"
+            "Un jour, après sept années passées chez un ami lointain, le Géant revint dans son château. En voyant les enfants rire sur ses pelouses, il fronça les sourcils et tonna d'une grosse voix : « Mon jardin est à moi tout seul ! » Il bâtit aussitôt un haut mur de pierre tout autour et accrocha un panneau interdisant l'entrée.\n\n"
+            "Les pauvres enfants n'eurent plus que la route poussiéreuse pour jouer. Mais chose étrange, lorsque le printemps revint sur tout le pays, les fleurs refusèrent d'éclore dans le jardin du Géant ! La Neige et le Givre s'y installèrent, les arbres restèrent gris et le Vent du Nord siffla sans répit autour du château.\n\n"
+            "« Je ne comprends pas pourquoi le printemps tarde tant à venir chez moi », soupirait le Géant triste devant sa fenêtre gelée. Un matin pourtant, il entendit le chant mélodieux d'une linotte : par un petit trou dans le mur, les enfants s'étaient glissés dans le jardin !\n\n"
+            "À l'instant même où ils grimpèrent sur les branches, les arbres se couvrirent de fleurs blanches et roses, l'herbe reverdit et le soleil revint réchauffer la terre. Seul un tout petit garçon, trop petit pour atteindre la branche d'un arbre, pleurait dans un coin encore couvert de givre.\n\n"
+            "Le cœur du Géant s'attendrit aussitôt. Il sortit doucement, hissa le petit garçon dans l'arbre qui fleurit immédiatement, puis prit sa hache pour abattre le mur. Dès lors, son jardin redevint pour toujours le royaume joyeux du partage et de l'amitié."
         ),
-        "vocab": [("Égoïste", "أَنَانِيٌّ"), ("Pêcher", "شَجَرَةُ خَوْخٍ"), ("Gel", "صَقِيعٌ"), ("Partage", "مُشَارَكَةٌ")],
+        "vocab": [("Pelouse", "مَرْجٌ أَخْضَرُ"), ("Givre", "صَقِيعٌ"), ("S'attendrir", "رَقَّ قَلْبُهُ"), ("Partage", "مُشَارَكَةٌ")],
         "questions": [
-            ("Pourquoi le géant construit-il un haut mur ?", "Pour empêcher les enfants d'entrer dans son jardin."),
-            ("Que se passe-t-il dans le jardin quand les enfants partent ?", "L'hiver et le gel s'installent et le printemps ne vient plus."),
-            ("Que fait le géant à la fin ?", "Il abat le mur et partage le jardin avec les enfants."),
+            ("Pourquoi le Géant fait-il construire un haut mur ?", "Parce qu'il veut garder le jardin pour lui tout seul."),
+            ("Que se passe-t-il dans le jardin quand les enfants n'y viennent plus ?", "L'hiver reste bloqué : plus de fleurs ni de chants d'oiseaux."),
+            ("Que fait le Géant après avoir aidé le petit garçon ?", "Il détruit le mur pour ouvrir son jardin à tous les enfants."),
         ],
-        "lang_q": "Trouve le contraire de : « égoïste » ≠ ___ ; « triste » ≠ ___ ; « interdit » ≠ ___.",
-        "lang_a": "généreux · joyeux · autorisé",
+        "lang_q": "Trouve un synonyme de « content » et le contraire de « égoïste ».",
+        "lang_a": "joyeux / heureux · généreux",
     },
     {
         "title": "Le Vent dans les saules",
-        "ar": "الرِّيحُ فِي أَشْجَارِ الصَّفْصَافِ",
+        "ar": "الرِّيحُ بَيْنَ أَشْجَارِ الصَّفْصَافِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_10_vent_saules.jpg",
         "text": (
-            "Au bord d'une rivière calme bordée de grands saules pleureurs, la petite Taupe sort de son terrier après avoir fait le grand ménage de printemps. Elle rencontre Rat d'Eau, qui rame doucement dans une jolie barque bleue et blanche.\n\n"
-            "« Viens naviguer avec moi ! » propose Rat d'Eau avec un grand panier de pique-nique rempli de pain frais, de fruits et de limonade. Ensemble, ils rendent visite à leur ami Crapaud, passionné d'automobiles, qui conduit parfois un peu trop vite et a besoin de bons conseils.\n\n"
-            "Grâce au sage Blaireau et à leur solide amitié, les quatre compagnons protègent le Manoir de Crapaud et célèbrent les plaisirs simples de la nature et de l'entraide."
+            "Au fond de son terrier propre et bien rangé, la petite Taupe avait passé toute la matinée à nettoyer et à blanchir ses murs à la chaux. Mais soudain, une douce brise printanière traversa la terre et l'appela dehors. La Taupe posa son pinceau, grimpa à la surface et découvrit les prairies baignées de soleil !\n\n"
+            "En longeant une rivière étincelante bordée de grands saules pleureurs, elle rencontra Rat d'Eau, confortablement installé dans sa jolie barque peinte en bleu et blanc. « Rien au monde ne vaut une promenade en bateau ! » s'écria Rat d'Eau en invitant sa nouvelle amie à monter à bord.\n\n"
+            "Ils glissèrent paisiblement au fil de l'eau claire, écoutant le clapotis contre la coque et observant les nénuphars, les hérons immobiles et les roseaux qui murmuraient au vent. Rat d'Eau ouvrit un grand panier d'osier rempli de pains frais, de fromage et de fruits juteux pour un pique-nique sur la berge.\n\n"
+            "Plus loin dans la campagne, ils retrouvèrent le sage Blaireau et l'enthousiaste Crapaud, qui rêvait toujours de nouvelles folies : d'abord une roulotte jaune tirée par un cheval, puis des voyages rapides à travers les routes poussiéreuses. Mais Crapaud se mettait vite dans de fâcheuses situations !\n\n"
+            "Lorsque Crapaud fut chassé de son propre manoir par des belettes mal élevées, ses trois amis fidèles — Rat d'Eau, Taupe et le sage Blaireau — ne l'abandonnèrent pas. Ils préparèrent ensemble un plan ingénieux et récupérèrent sa maison dans l'ordre et la bonne humeur.\n\n"
+            "Devenu plus sage et plus humble, Crapaud remercia chaleureusement ses compagnons. Et les quatre amis poursuivirent leurs paisibles aventures le long de la rivière, sachant que la véritable richesse est l'amitié loyale."
         ),
-        "vocab": [("Saule", "صَفْصَافٌ"), ("Barque", "قَارِبٌ"), ("Ramer", "يُجَدِّفُ"), ("Compagnon", "رَفِيقٌ")],
+        "vocab": [("Saule", "صَفْصَافٌ"), ("Berge", "ضِفَّةٌ"), ("Roulotte", "عَرَبَةٌ"), ("Humble", "مُتَوَاضِعٌ")],
         "questions": [
-            ("De quelle couleur est la barque de Rat d'Eau ?", "Bleue et blanche."),
-            ("Qui donne de bons conseils à Crapaud ?", "Taupe, Rat d'Eau et le sage Blaireau."),
-            ("Que contient le panier de pique-nique ?", "Du pain frais, des fruits et de la limonade."),
+            ("Que décide de faire la Taupe au début du printemps ?", "De laisser son ménage et de monter découvrir la prairie et la rivière."),
+            ("Avec quel ami fait-elle une promenade en barque ?", "Avec Rat d'Eau."),
+            ("Comment les amis montrent-ils leur solidarité envers Crapaud ?", "Ils s'unissent pour l'aider à récupérer sa maison et le conseillent."),
         ],
-        "lang_q": "Conjugue à l'imparfait : « Autrefois, Taupe (vivre) ___ sous terre et ils (aimer) ___ ramer. »",
-        "lang_a": "vivait · aimaient",
+        "lang_q": "Complète avec on / ont : « ___ écoute la rivière. Les amis ___ préparé un pique-nique. »",
+        "lang_a": "On · ont",
     },
     {
         "title": "Le Jardin secret",
         "ar": "الْحَدِيقَةُ السِّرِّيَّةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_11_jardin_secret.jpg",
         "text": (
-            "Arrivée dans un grand manoir ancien entouré de landes sauvages, la jeune Mary s'ennuie toute seule dans les longs couloirs silencieux. Un matin, un petit rouge-gorge familier lui montre une vieille clé en fer enfouie dans la terre, puis une porte cachée sous le lierre !\n\n"
-            "Derrière la porte s'étend un jardin secret abandonné depuis dix ans ! Avec l'aide de Dickon, un garçon qui connaît tous les secrets des plantes et des animaux, Mary désherbe les allées, plante des graines de roses et arrose les bourgeons.\n\n"
-            "Bientôt, ils invitent Colin, un garçon fragile qui n'osait plus sortir de sa chambre. Au grand air pur du jardin fleuri, Colin retrouve le sourire, la force et l'envie de courir."
+            "À son arrivée dans l'immense manoir gris de son oncle, entouré de landes sauvages balayées par le vent, la petite Mary était pâle, triste et souvent renfermée. Elle n'avait ni amis ni jeux, et passait ses heures à regarder la pluie tomber contre les hautes fenêtres.\n\n"
+            "Un matin pourtant, la gouvernante lui parla d'un jardin clos par un haut mur recouvert de lierre, dont la porte était fermée à clé depuis dix longues années. Intriguée, Mary sortit dans le parc et se lia d'amitié avec un petit rouge-gorge au plastron vif qui sautillait devant elle.\n\n"
+            "En grattant la terre près d'un vieux rosier, le rouge-gorge montra du bec un anneau rouillé : c'était la clé du jardin secret ! Le cœur battant, Mary souleva le lierre épais, trouva la serrure cachée, tourna la clé et poussa lentement la porte de bois.\n\n"
+            "À l'intérieur régnait un silence magique. Tout semblait endormi sous des lianes sèches, mais en regardant de plus près, Mary aperçut de minuscules pointes vertes perçant la terre humide. Avec l'aide de Dickon, un garçon gentil qui connaissait le langage des animaux et des plantes, elle désherba, arrosa et tailla les rosiers.\n\n"
+            "Bientôt, les deux amis invitèrent aussi le jeune Colin, cousin de Mary, qui n'osait plus sortir de sa chambre. En respirant l'air pur du jardin, en observant les tulipes éclore et les bourgeons s'ouvrir, Colin reprit confiance et fit même ses premiers pas sous les arbres en fleurs !\n\n"
+            "Lorsque l'oncle revint de voyage, il découvrit avec émerveillement un jardin éclatant de roses et trois enfants heureux, guéris par le grand air, la patience et l'amitié."
         ),
-        "vocab": [("Lierre", "لَبْلَابٌ"), ("Bourgeon", "بُرْعُمٌ"), ("Désherber", "يُنَقِّي الْأَعْشَابَ"), ("Air pur", "هَوَاءٌ نَقِيٌّ")],
+        "vocab": [("Lierre", "لَبْلَابٌ"), ("Serrure", "قُفْلٌ"), ("Bourgeon", "بُرْعُمٌ"), ("Émerveillement", "انْبِهَارٌ")],
         "questions": [
-            ("Quel oiseau aide Mary à trouver la clé ?", "Un petit rouge-gorge."),
-            ("Depuis combien de temps le jardin était-il fermé ?", "Depuis dix ans."),
-            ("Comment le jardin secret aide-t-il Colin ?", "Il lui redonne le sourire, la force et l'envie de sortir."),
+            ("Quel oiseau aide Mary à trouver la clé du jardin ?", "Un petit rouge-gorge."),
+            ("Qui aide Mary à remettre les rosiers et les fleurs en vie ?", "Le jeune Dickon."),
+            ("Quel bienfait le jardin apporte-t-il au cousin Colin ?", "Il reprend des forces, retrouve confiance et réussit à marcher."),
         ],
-        "lang_q": "Complète avec « son » ou « sont » : « Mary et Dickon ___ dans ___ jardin secret. »",
-        "lang_a": "sont · son",
+        "lang_q": "Mets au passé composé : « Mary (trouver) ___ la clé et les enfants (planter) ___ des roses. »",
+        "lang_a": "a trouvé · ont planté",
     },
     {
         "title": "Princesse Sara",
         "ar": "الْأَمِيرَةُ سَارَةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_12_princesse_sara.jpg",
         "text": (
-            "La jeune Sara Crewe aime lire, inventer des histoires merveilleuses et traiter tout le monde avec douceur et respect. À l'école, même lorsqu'elle traverse une période très difficile où elle doit vivre dans une petite mansarde froide et travailler dur, elle ne perd jamais sa dignité ni sa gentillesse.\n\n"
-            "Elle partage son peu de pain avec une petite fille plus pauvre qu'elle devant la boulangerie et console ses camarades par ses récits pleins d'espoir. Sara répète souvent : « Une vraie princesse se reconnaît à son bon cœur, jamais à ses robes. »\n\n"
-            "Un jour, un ami fidèle de son père retrouve sa trace, lui rend justice et rétablit sa situation. Sara continue aussitôt d'aider tous ceux qui sont dans le besoin."
+            "Élevée avec tendresse par un père aimant, la jeune Sara entre dans un grand pensionnat de Londres où elle séduit toutes ses camarades par sa politesse, sa générosité et ses histoires merveilleuses. Elle considère que chaque être humain mérite respect et douceur, quelle que soit sa situation.\n\n"
+            "Mais un jour terrible, on lui annonce que son père a disparu et que ses biens sont perdus. Aussitôt, la sévère directrice lui retire sa belle chambre, lui demande de travailler dur dans les cuisines et l'installe tout en haut de la maison, dans un grenier froid aux poutres sombres.\n\n"
+            "Malgré les corvées épuisantes sous la pluie et les moqueries de certaines personnes injustes, Sara ne perd ni sa dignité ni sa bonté. Elle partage le peu de pain qu'elle possède avec la petite servante Becky et continue de lire, de s'instruire et de réconforter ses amies.\n\n"
+            "« Même dans un grenier, se dit-elle chaque soir en regardant les étoiles par sa lucarne, une vraie princesse se reconnaît à la noblesse de son cœur et à sa gentillesse envers les plus faibles. »\n\n"
+            "Sans qu'elle le sache, le généreux voisin d'à côté, qui était un vieil ami de son père, la cherche partout et découvre bientôt son histoire. Ému par son courage, il fait transformer en secret son grenier glacial en une pièce chaude ornée de couvertures douces, de livres neufs et d'un bon feu de cheminée.\n\n"
+            "Peu après, la vérité éclate et la fortune familiale est retrouvée ! Sara retrouve sa place légitime, mais n'oublie jamais Becky ni celles qui l'ont soutenue dans l'épreuve, devenant pour tous un exemple lumineux de bonté."
         ),
-        "vocab": [("Mansarde", "غُرْفَةٌ عَلْوِيَّةٌ"), ("Dignité", "كَرَامَةٌ"), ("Camarade", "زَمِيلٌ"), ("Justice", "عَدْلٌ")],
+        "vocab": [("Pensionnat", "مَدْرَسَةٌ دَاخِلِيَّةٌ"), ("Dignité", "كَرَامَةٌ"), ("Lucarne", "كُوَّةٌ / نَافِذَةٌ"), ("Noblesse", "نُبْلٌ")],
         "questions": [
-            ("Où vit Sara pendant sa période difficile ?", "Dans une petite mansarde."),
-            ("Que partage-t-elle devant la boulangerie ?", "Son pain avec une petite fille plus pauvre."),
-            ("À quoi reconnaît-on une vraie princesse selon Sara ?", "À son bon cœur."),
+            ("Où Sara doit-elle vivre après la perte de ses biens ?", "Dans un grenier froid tout en haut de la maison."),
+            ("Comment Sara reste-t-elle généreuse malgré la pauvreté ?", "Elle partage son pain avec Becky et réconforte ses amies."),
+            ("Comment est récompensée la patience de Sara ?", "Un ami de son père la retrouve et rétablit sa situation."),
         ],
-        "lang_q": "Accorde l'adjectif : « Une histoire (merveilleux) ___ · des camarades (fidèle) ___. »",
-        "lang_a": "merveilleuse · fidèles",
+        "lang_q": "Mets au féminin : « Un garçon poli et généreux devient un ami fidèle. »",
+        "lang_a": "Une fille polie et généreuse devient une amie fidèle.",
     },
     {
         "title": "Pollyanna et le jeu du bonheur",
         "ar": "بُولِيَانَا وَلُعْبَةُ السَّعَادَةِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_13_pollyanna.jpg",
         "text": (
-            "Lorsque Pollyanna arrive chez sa tante Polly dans un village très calme, tout semble un peu triste et sérieux. Mais la jeune fille connaît un secret précieux que son père lui a appris : le « jeu du bonheur » ! Le principe est simple : dans chaque situation, même difficile, il faut chercher une raison de dire merci.\n\n"
-            "Quand il pleut, Pollyanna se réjouit que les fleurs reçoivent de l'eau ; quand sa chambre est petite, elle admire la vue magnifique sur les collines vertes ! Peu à peu, sa joie communicative transforme tout le village : les voisins se parlent de nouveau et sourient davantage.\n\n"
-            "Un jour où Pollyanna se blesse à la jambe, ce sont tous les habitants du village qui viennent lui rendre visite et lui rappeler de jouer encore au jeu du bonheur."
+            "Orpheline à onze ans, la petite Pollyanna arrive chez sa tante Polly, une dame très stricte qui vit seule dans une grande maison silencieuse et qui oublie parfois de sourire. Pour accueillir sa nièce, la tante lui attribue une petite chambre tout en haut sans rideaux ni tableaux.\n\n"
+            "Mais Pollyanna garde dans son cœur un merveilleux secret que son père lui a appris : le « jeu du bonheur » ! La règle est simple : dans chaque situation, même difficile, il faut chercher quelque chose dont on peut se réjouir et remercier Dieu.\n\n"
+            "« Regarde comme la vue par cette fenêtre est superbe, dit-elle avec enthousiasme à la servante étonnée, et au moins il n'y a pas de miroir dans cette chambre pour me montrer mes taches de rousseur ! » Son sourire contagieux commence aussitôt à adoucir l'atmosphère de la maison.\n\n"
+            "Bientôt, Pollyanna se promène dans tout le village et partage son jeu avec les voisins : un monsieur grognon finit par adopter un petit garçon orphelin, une dame malade retrouve goût à la lecture et même la sévère tante Polly découvre la tendresse.\n\n"
+            "Un jour, après un accident qui l'oblige à rester alitée plusieurs semaines, Pollyanna trouve à son tour le jeu très difficile. Mais tout le village vient frapper à sa porte avec des fleurs, des dessins et des lettres pour lui rappeler combien elle les a aidés à voir la vie du bon côté.\n\n"
+            "Soutenu par tant d'affection, le moral de Pollyanna revient plus fort que jamais : elle guérit complètement et apprend à toute la ville que la gratitude éclaire même les jours gris."
         ),
-        "vocab": [("Bonheur", "سَعَادَةٌ"), ("Communicative", "مُعْدِيَةٌ / مُؤَثِّرَةٌ"), ("Gratitude", "شُكْرٌ وَامْتِنَانٌ"), ("Colline", "تَلَّةٌ")],
+        "vocab": [("Stricte", "صَارِمَةٌ"), ("Contagieux", "مُعْدٍ (يَنْتَقِلُ بِسُرْعَةٍ)"), ("Gratitude", "امْتِنَانٌ / شُكْرٌ"), ("Moral", "مَعْنَوِيَّاتٌ")],
         "questions": [
-            ("En quoi consiste le « jeu du bonheur » ?", "Chercher une raison de se réjouir et de remercier dans chaque situation."),
-            ("Quel effet a ce jeu sur les habitants du village ?", "Ils deviennent plus souriants et solidaires."),
-            ("Qui vient encourager Pollyanna quand elle est blessée ?", "Tous les habitants du village."),
+            ("En quoi consiste le « jeu du bonheur » appris par Pollyanna ?", "À chercher quelque chose de positif dans chaque situation."),
+            ("Comment réagissent les habitants du village grâce à ce jeu ?", "Ils deviennent plus joyeux, solidaires et bienveillants."),
+            ("Qui vient soutenir Pollyanna quand elle est malade ?", "Tous les habitants du village venus la remercier."),
         ],
-        "lang_q": "Écris au futur : « Demain, Pollyanna (sourire) ___ et nous (jouer) ___ ensemble. »",
-        "lang_a": "sourira · jouerons",
+        "lang_q": "Complète avec a / à : « Pollyanna ___ appris un beau jeu ___ sa tante. »",
+        "lang_a": "a · à",
     },
     {
         "title": "La Tortue et les Deux Canards",
         "ar": "السُّلَحْفَاةُ وَالْبَطَّتَانِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_14_tortue_canards.jpg",
         "text": (
-            "Une tortue curieuse qui n'a jamais quitté son étang rêve de voir les montagnes et les grandes vallées d'en haut. Deux gentils canards lui proposent une idée originale : ils tiendront chacun un bout d'un bâton solide dans leur bec, et la tortue serrera le milieu du bâton avec sa bouche !\n\n"
-            "« Mais attention ! avertissent les canards. Ne dis pas un seul mot pendant tout le vol, sinon tu tomberas ! » La tortue promet de garder le silence, et les trois amis s'élèvent au-dessus des nuages.\n\n"
-            "En bas, des enfants s'écrient avec admiration : « Regardez cette tortue volante ! » Tout fière, la tortue veut répondre... mais heureusement, elle se souvient juste à temps du conseil de ses amis, serre le bâton plus fort et atterrit doucement sur l'herbe verte après un vol inoubliable !"
+            "Près d'un bel étang bordé de roseaux vivait une tortue curieuse qui rêvait depuis toujours de voir ce qu'il y avait derrière les grandes montagnes bleues. Mais avec ses courtes pattes et sa lourde carapace, elle savait qu'elle n'arriverait jamais à marcher si loin.\n\n"
+            "Un matin d'automne, deux canards voyageurs, ses meilleurs amis, s'apprêtèrent à s'envoler vers les pays chauds. La tortue leur confia son grand souhait, et les deux oiseaux eurent une idée très ingénieuse pour l'emmener avec eux.\n\n"
+            "« Nous allons tenir chacun un bout d'un bâton solide avec notre bec, expliquèrent-ils, et toi, tu mordras fermement le milieu du bâton ! Mais attention : quoi qu'il arrive en vol, il ne faudra jamais ouvrir la bouche pour parler ! »\n\n"
+            "La tortue promit solennellement de garder le silence. Bientôt, les deux canards battirent des ailes et s'élevèrent très haut dans le ciel bleu, emportant la tortue émerveillée au-dessus des collines, des rivières et des villages minuscules !\n\n"
+            "En les voyant passer dans les nuages, les habitants d'un village levèrent la tête en criant : « Oh ! Regardez cette tortue volante ! Quelle merveille ! » Flattée, la tortue voulut répondre fièrement : « C'est moi la reine des tortues ! »\n\n"
+            "À peine ouvrit-elle la bouche qu'elle lâcha le bâton... Heureusement, elle atterrit juste dans une grosse botte de foin bien douce au bord du pré ! Mais elle comprit pour toujours qu'il faut savoir maîtriser sa langue et écouter les conseils de prudence."
         ),
-        "vocab": [("Bâton", "عَصًا"), ("Avertir", "يُحَذِّرُ"), ("Silence", "صَمْتٌ"), ("Inoubliable", "لَا يُنْسَى")],
+        "vocab": [("Carapace", "صَدَفَةٌ"), ("Ingénieuse", "ذَكِيَّةٌ"), ("Flattée", "مَغْرُورَةٌ بِالْمَدْحِ"), ("Prudence", "حَذَرٌ")],
         "questions": [
-            ("De quoi rêve la tortue ?", "De voir les montagnes et les vallées depuis le ciel."),
-            ("Quelle condition donnent les canards ?", "De ne pas parler pendant le vol."),
-            ("Pourquoi est-il important d'écouter un bon conseil ?", "Pour éviter un danger et réussir."),
+            ("Comment les deux canards transportent-ils la tortue dans le ciel ?", "En tenant un bâton solide qu'elle mord au milieu."),
+            ("Quel conseil crucial les canards donnent-ils avant le départ ?", "De ne jamais ouvrir la bouche pendant le vol."),
+            ("Quelle leçon retient-on de cette fable ?", "Qu'il faut maîtriser sa parole et éviter la vanité."),
         ],
-        "lang_q": "Complète avec « et » ou « est » : « Le bâton ___ solide ___ la tortue ___ prudente. »",
-        "lang_a": "est · et · est",
+        "lang_q": "Écris au pluriel : « un canard voyageur · un beau village · une tortue curieuse ».",
+        "lang_a": "des canards voyageurs · des beaux villages · des tortues curieuses",
     },
     {
         "title": "Le Singe et la Tortue",
         "ar": "الْقِرْدُ وَالسُّلَحْفَاةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_15_singe_tortue.jpg",
         "text": (
-            "Au bord d'une rivière tropicale, un singe malicieux et une tortue sage deviennent amis. Un jour, ils trouvent un jeune bananier flottant sur l'eau et décident de le partager en deux.\n\n"
-            "Le singe, impatient, prend la moitié supérieure avec les belles feuilles vertes, pensant qu'elle poussera vite. La tortue prend patiemment la moitié inférieure avec les racines et la plante dans la terre humide.\n\n"
-            "Quelques semaines plus tard, la partie du singe sèche, tandis que le bananier de la tortue pousse haut et donne de délicieuses bananes dorées ! Quand le singe grimpe en haut pour tout manger tout seul, la tortue lui rappelle que le partage juste entretient l'amitié. Honteux, le singe s'excuse et lui lance les plus beaux fruits."
+            "Au bord d'une grande rivière tropicale ombragée par des manguiers et des cocotiers, un singe malin et une sage tortue avaient noué une belle amitié. Chaque après-midi, ils se retrouvaient sur le sable chaud pour partager des fruits sucrés et se raconter des histoires.\n\n"
+            "Un jour, après une forte pluie, ils découvrirent un jeune bananier déraciné qui flottait près de la berge. Ils décidèrent de le planter pour avoir leurs propres bananes ! Mais le singe, un peu trop pressé et gourmand, voulut le couper en deux : il prit le haut avec les belles feuilles vertes, laissant le bas avec les racines à la tortue.\n\n"
+            "La tortue ne se fâcha pas : elle creusa patiemment un trou dans la terre humide, planta les racines, les arrosa matin et soir et attendit avec confiance. Pendant ce temps, le haut du bananier du singe, privé de racines, sécha rapidement sous le soleil.\n\n"
+            "Quelques mois plus tard, le bananier de la tortue devint grand et porta un magnifique régime de bananes dorées ! Mais comment grimper tout en haut de l'arbre pour les cueillir ? La tortue demanda gentiment à son ami le singe de monter l'aider.\n\n"
+            "Le singe grimpa en un éclair, mais au lieu de lancer les fruits en bas, il se mit à manger les meilleures bananes tout seul en riant. La tortue, patiente mais maligne, plaça alors quelques branches épineuses autour du tronc, si bien que le singe comprit qu'il ne pouvait pas redescendre sans s'excuser.\n\n"
+            "Honteux de son égoïsme, le singe descendit prudemment après que la tortue eut dégagé le passage, lui offrit les plus belles bananes mûres et promit de toujours partager équitablement à l'avenir."
         ),
-        "vocab": [("Bananier", "شَجَرَةُ مَوْزٍ"), ("Racine", "جَذْرٌ"), ("Impatient", "مُتَعَجِّلٌ"), ("Partage", "مُقَاسَمَةٌ")],
+        "vocab": [("Déraciné", "مُقْتَلَعٌ مِنَ الْجُذُورِ"), ("Régime de bananes", "عُرْجُونُ مَوْزٍ"), ("Égoïsme", "أَنَانِيَّةٌ"), ("Équitablement", "بِعَدْلٍ")],
         "questions": [
-            ("Quelle partie du bananier choisit la tortue ?", "La partie inférieure avec les racines."),
-            ("Pourquoi le bananier de la tortue pousse-t-il bien ?", "Parce qu'il a des racines et qu'elle le plante avec patience."),
-            ("Que fait le singe à la fin ?", "Il s'excuse et partage les bananes."),
+            ("Pourquoi le bananier du singe finit-il par sécher ?", "Parce qu'il avait pris les feuilles sans les racines."),
+            ("Comment la tortue réussit-elle à faire pousser son arbre ?", "Avec patience, arrosage et soin de la terre."),
+            ("Que comprend le singe à la fin de l'histoire ?", "Qu'il faut toujours partager honnêtement avec ses amis."),
         ],
-        "lang_q": "Remets les mots en ordre : « plante / La / racines. / tortue / les / patiemment »",
-        "lang_a": "La tortue plante patiemment les racines.",
+        "lang_q": "Mets à l'imparfait : « La tortue (arroser) ___ l'arbre et les deux amis (partager) ___ les fruits. »",
+        "lang_a": "arrosait · partageaient",
     },
     {
         "title": "Les Deux Pigeons",
-        "ar": "الْحَمَامَتَانِ",
+        "ar": "الْحَمَامَتَانِ وَالْوَفَاءُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_16_deux_pigeons.jpg",
         "text": (
-            "Deux pigeons frères vivent heureux dans un beau colombier blanchi à la chaux. Un jour, l'un d'eux annonce : « Je veux partir explorer les pays lointains ! » L'autre pigeon essaie doucement de le retenir : « Le voyage est long, attends au moins le beau temps. »\n\n"
-            "Mais le voyageur s'envole dès le matin. Sur sa route, il essuie une forte pluie, évite de justesse le filet d'un chasseur et se blesse légèrement une aile contre une branche. Fatigué et trempé, il décide enfin de rentrer.\n\n"
-            "À son retour, son frère l'accueille avec une immense tendresse, le réchauffe et partage ses meilleures graines avec lui. Ils comprennent que l'amitié fidèle rend la maison plus douce que tous les voyages."
+            "Deux pigeons blancs vivaient heureux ensemble dans un pigeonnier confortable, abrité sous le toit d'une ferme entourée de champs de blé. Ils ne manquaient ni de grains dorés ni d'eau fraîche, mais l'un d'eux, très curieux, rêvait sans cesse de partir découvrir des pays lointains.\n\n"
+            "« Pourquoi veux-tu quitter notre doux foyer ? lui demanda son ami inquiet. Les voyages réservent parfois des tempêtes, des filets cachés et bien des fatigues ! Reste près de moi jusqu'au printemps. »\n\n"
+            "Mais le voyageur insista en promettant de revenir dans trois jours seulement. Dès l'aube, il déploya ses ailes blanches et s'élança au-dessus des collines. Au début, le ciel était radieux et le vent le portait joyeusement vers l'horizon.\n\n"
+            "Soudain, de gros nuages noirs s'amoncelèrent et une pluie battante mouilla ses plumes, l'obligeant à se réfugier sous un vieil arbre isolé. Le lendemain, affamé, il descendit picorer quelques grains dans un champ, sans voir qu'un filet était dissimulé sous la paille !\n\n"
+            "Prisonnier, le pauvre pigeon se débattit courageusement, parvint à déchirer quelques mailles usées et s'envola à tire-d'aile malgré une plume cassée. Après bien des efforts, il reconnut enfin le toit familier de sa ferme.\n\n"
+            "Son fidèle ami l'accueillit avec une joie immense, l'aida à se reposer et le réchauffa de ses ailes. Le voyageur comprit alors que si la curiosité est belle, la prudence et l'amitié fidèle restent les plus sûrs abris du monde."
         ),
-        "vocab": [("Colombier", "بُرْجُ الْحَمَامِ"), ("Filet", "شَبَكَةٌ"), ("Aile", "جَنَاحٌ"), ("Fidèle", "وَفِيٌّ")],
+        "vocab": [("Pigeonnier", "بُرْجُ الْحَمَامِ"), ("Radieux", "مُشْرِقٌ"), ("Dissimulé", "مَخْفِيٌّ"), ("Abri", "مَأْوًى")],
         "questions": [
-            ("Pourquoi l'un des pigeons veut-il partir ?", "Pour explorer les pays lointains."),
-            ("Cite deux difficultés rencontrées pendant son voyage.", "La forte pluie, le filet du chasseur, une aile blessée."),
-            ("Comment son frère l'accueille-t-il au retour ?", "Avec tendresse, en le réchauffant et en partageant ses graines."),
+            ("Pourquoi le premier pigeon veut-il partir en voyage ?", "Par curiosité, pour voir des pays lointains."),
+            ("Quelles deux épreuves rencontre-t-il en chemin ?", "Une pluie battante et un filet caché dans un champ."),
+            ("Que retient-on de cette fable de La Fontaine ?", "La valeur de l'amitié fidèle et de la prudence."),
         ],
-        "lang_q": "Trouve le COD dans la phrase : « Le pigeon retrouve son frère fidèle. »",
-        "lang_a": "son frère fidèle",
+        "lang_q": "Trouve l'infinitif et le groupe de : « il déploya · il comprit · ils finissent ».",
+        "lang_a": "déployer (1er) · comprendre (3e) · finir (2e)",
     },
     {
         "title": "Djeha et le pot qui accouche",
-        "ar": "جُحَا وَالْقِدْرُ",
+        "ar": "جُحَا وَالْقِدْرُ الْعَجِيبَةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_17_djeha_pot.jpg",
         "text": (
-            "Un jour, Djeha emprunte une grande marmite en cuivre à son voisin très avare. Deux jours plus tard, il lui rend sa grande marmite... avec une toute petite casserole à l'intérieur !\n\n"
-            "« Que fait cette petite casserole ici ? » demande le voisin surpris. « Bonne nouvelle ! répond Djeha très sérieusement. Ta marmite a accouché d'une petite fille cette nuit ! » Tout heureux de gagner une casserole gratuite, le voisin l'accepte sans poser de questions.\n\n"
-            "Une semaine plus tard, Djeha emprunte de nouveau la grande marmite. Mais cette fois, il revient les mains vides : « Quel malheur, voisin ! Ta marmite est partie voyager très loin et n'est pas revenue ! » Le voisin comprend la leçon avec humour : celui qui croit aux choses impossibles par avidité ne doit pas s'étonner ensuite !"
+            "Dans un village animé où tout le monde aimait rire et bavarder sous les oliviers, vivait le célèbre Djeha, toujours prêt à donner une leçon pleine d'esprit aux gens trop avares. Juste en face de chez lui habitait un voisin très riche mais fort peu partageur.\n\n"
+            "Un matin, devant préparer un grand couscous pour des invités, Djeha frappa à la porte de ce voisin et lui demanda poliment : « Cher voisin, peux-tu me prêter ta grande marmite en cuivre pour aujourd'hui ? Je te la rendrai dès demain matin bien propre. » Le voisin accepta en soupirant.\n\n"
+            "Le lendemain, Djeha revint avec la marmite brillant comme un sou neuf... et posa juste à l'intérieur une toute petite casserole en cuivre toute mignonne ! Surpris, le voisin demanda ce que faisait là ce petit ustensile.\n\n"
+            "« Oh, c'est une bonne nouvelle ! répondit Djeha le plus sérieusement du monde. Cette nuit, ta grande marmite a donné naissance à un bébé casserole ! Puisque la mère est à toi, l'enfant t'appartient aussi ! » Ravi de ce gain inespéré, le voisin avare prit les deux récipients sans poser de question.\n\n"
+            "Quelques semaines plus tard, Djeha emprunta de nouveau la grande marmite. Mais cette fois, deux jours passèrent, puis trois, sans que Djeha ne revienne. Impatient, le voisin alla frapper à sa porte pour réclamer son bien.\n\n"
+            "Djeha ouvrit avec un air très triste et soupira : « Hélas, cher voisin, j'ai une terrible nouvelle : cette nuit, ta marmite est morte de vieillesse ! » Comme le voisin protestait qu'une marmite ne peut pas mourir, Djeha sourit malicieusement : « Celui qui croit qu'une marmite peut avoir un bébé doit bien accepter qu'elle puisse aussi mourir ! »"
         ),
-        "vocab": [("Marmite", "قِدْرٌ"), ("Cuivre", "نُحَاسٌ"), ("Avare", "بَخِيلٌ"), ("Humour", "طَرَافَةٌ")],
+        "vocab": [("Avare", "بَخِيلٌ"), ("Marmite", "قِدْرٌ"), ("Ustensile", "إِنَاءٌ"), ("Malicieusement", "بِذَكَاءٍ وَمَرَحٍ")],
         "questions": [
-            ("Que rend Djeha avec la grande marmite la première fois ?", "Une petite casserole."),
-            ("Pourquoi le voisin accepte-t-il sans discuter ?", "Par avidité, pour gagner une casserole gratuite."),
-            ("Quelle qualité utilise Djeha pour donner une leçon au voisin ?", "L'humour et l'esprit vif."),
+            ("Que rend Djeha avec la grande marmite la première fois ?", "Une toute petite casserole qu'il dit être son bébé."),
+            ("Pourquoi le voisin accepte-t-il sans discuter la première fois ?", "Parce qu'il est avare et content de gagner une casserole."),
+            ("Quelle leçon malicieuse Djeha donne-t-il à la fin ?", "Que l'avarice et la crédulité finissent toujours par se retourner contre soi."),
         ],
-        "lang_q": "Indique le type de phrase : « Rendras-tu la marmite demain ? » / « Quelle bonne nouvelle ! »",
-        "lang_a": "interrogative · exclamative",
+        "lang_q": "Souligne le COD dans : « Djeha emprunte la grande marmite. »",
+        "lang_a": "la grande marmite",
     },
     {
         "title": "Loundja, la princesse aux cheveux d'or",
-        "ar": "لُونْجَةُ ذَاتُ الشَّعْرِ الذَّهَبِيِّ",
+        "ar": "لُونْجَةُ وَالْأَمْلُ الْمُنْتَظَرُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_18_loundja.jpg",
         "text": (
-            "Dans un célèbre conte du patrimoine algérien, la jeune Loundja vit dans une haute tour cachée au milieu des montagnes verdoyantes. Chaque matin, les oiseaux du verger viennent écouter ses chants doux tandis qu'elle coiffe ses longs cheveux brillants comme l'or du soleil.\n\n"
-            "Un jeune cavalier noble et respectueux entend parler de sa bonté et de son intelligence. Pour mériter de la rencontrer, il doit résoudre trois énigmes difficiles posées par les sages de la région : protéger la source d'eau du village, planter cent oliviers et partager la récolte avec les voyageurs.\n\n"
-            "Après avoir réussi chaque épreuve avec patience et générosité, il libère Loundja de sa tour silencieuse et ils retournent ensemble célébrer les traditions et la joie au village."
+            "Dans le folklore traditionnel de notre chère Algérie, les grands-mères racontent le soir autour d'un bon thé à la menthe l'histoire merveilleuse de Loundja, la jeune fille au cœur pur dont les longs cheveux brillaient comme des fils d'or au soleil couchant.\n\n"
+            "Loundja vivait dans une haute tour cachée au cœur des montagnes verdoyantes, protégée des regards par une gardienne sévère qui ne lui permettait jamais de descendre vers les villages de la vallée. Pourtant, depuis sa fenêtre sculptée, la jeune fille aimait écouter les chants des bergers et observer les aigles planer au-dessus des cèdres.\n\n"
+            "Un jour, un jeune prince courageux et respectueux, passant dans la vallée à la recherche d'une source claire, entendit le chant doux de Loundja porté par la brise. Levant les yeux vers la tour, il comprit qu'elle rêvait de retrouver sa vraie famille et la liberté.\n\n"
+            "Mais la gardienne surveillait chaque sentier et posait des épreuves difficiles à tous ceux qui approchaient. Loundja fit alors preuve d'une grande ruse : elle confia au prince les secrets des plantes de la montagne et lui indiqua les trois objets qui briseraient les obstacles sur le chemin du retour.\n\n"
+            "Grâce à l'entraide, au courage du prince et à la vivacité d'esprit de Loundja, ils réussirent à franchir les ravins et les forêts sans se faire rattraper, guidés par la lumière de la lune sur les sommets du Djurdjura.\n\n"
+            "Accueillie avec des chants de fête et des youyous joyeux dans son village natal, Loundja prouva que l'intelligence, l'espoir et la solidarité permettent toujours de surmonter les plus hauts murs."
         ),
-        "vocab": [("Patrimoine", "تُرَاثٌ"), ("Cavalier", "فَارِسٌ"), ("Olivier", "شَجَرَةُ زَيْتُونٍ"), ("Énigme", "لُغْزٌ")],
+        "vocab": [("Folklore", "تُرَاثٌ شَعْبِيٌّ"), ("Cèdre", "شَجَرَةُ الْأَرْزِ"), ("Ravin", "وَادٍ سَحِيقٌ"), ("Solidarité", "تَضَامُنٌ")],
         "questions": [
-            ("De quel patrimoine vient le conte de Loundja ?", "Du patrimoine algérien."),
-            ("Cite une des trois épreuves du cavalier.", "Protéger la source d'eau, planter cent oliviers, partager la récolte."),
-            ("Quelles qualités permettent au cavalier de réussir ?", "La patience, la générosité et le respect."),
+            ("De quel patrimoine culturel vient le conte de Loundja ?", "Du folklore traditionnel algérien."),
+            ("Comment Loundja aide-t-elle le prince à réussir ?", "Par son intelligence, en lui indiquant les secrets pour franchir les obstacles."),
+            ("Quelles qualités permettent à Loundja de retrouver sa famille ?", "Le courage, l'intelligence et l'entraide."),
         ],
-        "lang_q": "Complète avec un adjectif : « Un conte ___ · des montagnes ___ · des cheveux ___. »",
-        "lang_a": "algérien / célèbre · verdoyantes · dorés",
+        "lang_q": "Complète avec sont / son : « Les villages ___ joyeux de fêter ___ retour. »",
+        "lang_a": "sont · son",
     },
     {
         "title": "Le Cheval volant d'ébène",
-        "ar": "الْحِصَانُ الطَّائِرُ مِنَ الْآبَنُوسِ",
+        "ar": "الْحِصَانُ الطَّائِرُ مِنَ الْأَبَنُوسِ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_19_cheval_ebene.jpg",
         "text": (
-            "Un jour de fête dans un grand royaume, un savant ingénieur offre au roi une invention prodigieuse : un cheval sculpté dans du bois d'ébène noir, équipé de petits leviers cachés qui lui permettent de s'élever dans les airs et de voler comme un oiseau !\n\n"
-            "Curieux de découvrir comment fonctionne cette merveille, le jeune prince monte sur la selle, tourne le levier de droite et s'envole aussitôt au-dessus des nuages jusqu'à une cité lointaine entourée de jardins suspendus.\n\n"
-            "Là, grâce à sa politesse et à ses connaissances en astronomie et en mécanique, le prince se fait des amis précieux, apprend les secrets de l'horlogerie et ramène le cheval d'ébène sain et sauf dans son pays."
+            "Lors d'une grande fête célébrant les sciences et les arts dans une ancienne cité d'Orient, un savant ingénieur se présenta devant le roi avec une invention stupéfiante : un cheval grandeur nature sculpté dans du bois d'ébène noir, orné d'une selle en velours et de fines chevilles en cuivre.\n\n"
+            "« Sire, expliqua l'inventeur, il ne s'agit pas d'une simple statue ! En tournant cette petite cheville sur son épaule droite, ce cheval s'élève dans les airs plus vite qu'un faucon ! » Tout le monde retint son souffle devant une telle prouesse mécanique.\n\n"
+            "Curieux et audacieux, le jeune prince monta aussitôt en selle, tourna la cheville droite et... aussitôt, le cheval d'ébène décolla dans le ciel bleu sous les applaudissements de la foule ! Mais dans son enthousiasme, le prince avait oublié de demander comment on le faisait redescendre.\n\n"
+            "Pendant des heures, il survola des rivières argentées, des déserts dorés et des montagnes enneigées, observant les commandes en cuivre avec calme et réflexion. Il finit par repérer une seconde cheville plus discrète sur l'épaule gauche : en la tournant doucement, le cheval descendit en douceur sur une terrasse fleurie !\n\n"
+            "Grâce à sa maîtrise de soi, le prince apprit à piloter l'appareil à la perfection et vécut de passionnantes découvertes scientifiques à travers les cieux avant de rentrer sain et sauf au palais de son père.\n\n"
+            "Cette merveilleuse histoire des Mille et Une Nuits rappelle aux jeunes lecteurs qu'avant même l'invention des avions modernes, l'imagination humaine rêvait déjà de voler grâce à la science et à l'ingéniosité."
         ),
-        "vocab": [("Ébène", "آبَنُوسٌ"), ("Ingénieur", "مُهَنْدِسٌ"), ("Levier", "رَافِعَةٌ"), ("Astronomie", "عِلْمُ الْفَلَكِ")],
+        "vocab": [("Ébène", "خَشَبُ الْأَبَنُوسِ"), ("Cheville", "مِسْمَارٌ / مِقْبَضٌ"), ("Prouesse", "إِنْجَازٌ بَاهِرٌ"), ("Ingéniosité", "ابْتِكَارٌ")],
         "questions": [
-            ("En quel bois est sculpté le cheval volant ?", "En bois d'ébène noir."),
-            ("Comment fait-on voler le cheval ?", "En tournant de petits leviers cachés."),
-            ("Quelles sciences aident le prince dans son voyage ?", "L'astronomie et la mécanique."),
+            ("En quel matériau est fabriqué le cheval volant ?", "En bois d'ébène noir avec des chevilles en cuivre."),
+            ("Comment le prince réussit-il à faire atterrir le cheval ?", "En observant les commandes et en tournant la cheville sur l'épaule gauche."),
+            ("Que symbolise ce conte des Mille et Une Nuits ?", "Le rêve humain de voler grâce à la science et à l'ingéniosité."),
         ],
-        "lang_q": "Donne l'infinitif et le groupe des verbes : « il s'envole · nous applaudissons · ils prennent ».",
-        "lang_a": "s'envoler (1er) · applaudir (2e) · prendre (3e)",
+        "lang_q": "Trouve le contraire de : « monter · rapide · bruyant ».",
+        "lang_a": "descendre · lent · silencieux / calme",
     },
     {
         "title": "Le Petit Lord Fauntleroy",
-        "ar": "اللُّورْد الصَّغِيرُ فُونْتْلَرُوي",
+        "ar": "اللُّورْد الصَّغِيرُ وَأَخْلَاقُهُ النَّبِيلَةُ",
         "img": "../assets/illustrations_3AP/lectures/fr_3ap_20_petit_lord.jpg",
         "text": (
-            "Le jeune Cédric vit modestement avec sa maman dans une rue animée où il connaît tout le monde : l'épicier, le cireur de chaussures et les enfants du quartier. Il est toujours poli, souriant et prêt à rendre service.\n\n"
-            "Un jour, il apprend qu'il est le petit-fils d'un grand comte solitaire qui vit dans un immense château en Angleterre. Le vieux comte est sévère et personne n'ose lui parler. Mais dès que Cédric arrive au château avec sa gentillesse naturelle et sa confiance spontanée, le cœur du grand-père s'adoucit !\n\n"
-            "Encouragé par les paroles pleines de bonté du petit garçon, le vieux comte répare les toits des maisons des fermiers, aide les familles pauvres et retrouve enfin le bonheur d'être aimé."
+            "Dans une rue modeste de New York, le petit Cedric vivait heureux avec sa maman aimante. Toujours souriant, poli avec le marchand de journaux, le cireur de chaussures et l'épicier du coin, il traitait tout le monde avec la même gentillesse naturelle et ne méprisait jamais personne.\n\n"
+            "Un jour, une grande nouvelle bouleversa leur vie : le grand-père de Cedric, un riche seigneur anglais au caractère très dur et sévère, invitait son petit-fils à venir vivre dans son immense château pour devenir un jour le nouveau comte.\n\n"
+            "En arrivant dans ce château impressionnant rempli de tableaux anciens et de domestiques intimidés, Cedric ne changea rien à sa simplicité. Il salua chaleureusement chaque employé, joua avec le grand chien de garde et vint chaque matin tenir compagnie à son grand-père bougon.\n\n"
+            "« Grand-père, lui disait-il avec une confiance sincère, vous êtes tellement bon et généreux que je suis sûr que vous allez adorer aider les familles pauvres du village dont les toits fuient sous la pluie ! »\n\n"
+            "Le vieux seigneur, d'abord très surpris qu'on le croie si généreux, finit par réparer les maisons du village pour ne pas décevoir son petit-fils ! Peu à peu, le sourire franc et la bienveillance de Cedric transformèrent le cœur glacé de son grand-père.\n\n"
+            "Réconcilié avec la mère de Cedric et aimé de tout le village, le vieux seigneur comprit grâce à un enfant de huit ans que la vraie noblesse ne tient ni aux titres ni aux châteaux, mais à la bonté que l'on sème autour de soi."
         ),
-        "vocab": [("Épicier", "بَقَّالٌ"), ("Solitaire", "وَحِيدٌ"), ("Sévère", "صَارِمٌ"), ("Générosité", "كَرَمٌ")],
+        "vocab": [("Modeste", "بَسِيطٌ"), ("Bougon", "عَبُوسٌ"), ("Bienveillance", "لُطْفٌ"), ("Semer", "يَزْرَعُ")],
         "questions": [
-            ("Comment s'appelle le petit garçon ?", "Cédric."),
-            ("Comment est le vieux comte au début de l'histoire ?", "Solitaire et sévère."),
-            ("Comment Cédric transforme-t-il son grand-père ?", "Par sa gentillesse, sa politesse et sa confiance."),
+            ("Comment Cedric traite-t-il les habitants et les employés ?", "Avec politesse, simplicité et respect pour chacun."),
+            ("Pourquoi le vieux grand-père décide-t-il d'aider les villageois ?", "Pour ne pas décevoir la confiance que Cedric a en lui."),
+            ("En quoi consiste la « vraie noblesse » selon ce roman ?", "Dans la bonté et le respect envers les autres."),
         ],
-        "lang_q": "Complète avec « ces » ou « ses » : « Cédric aide ___ voisins et admire ___ grands arbres. »",
-        "lang_a": "ses · ces",
+        "lang_q": "Rédaction courte (3AP) : Écris 3 phrases pour raconter un geste gentil que tu as fait.",
+        "lang_a": "Production libre (majuscules, points et verbes bien conjugués).",
     },
 ]

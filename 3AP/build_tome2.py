@@ -12,8 +12,11 @@ from stories_tome2_extra import STORIES_3AP_FR_EXTRA  # noqa: E402
 
 
 def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
-    """1 page récit CE2/3AP illustrée + 1 page pack d'exercices (compréhension, lexique FR/AR, grammaire 3AP)."""
-    paras = "".join(f'<p class="chapter-text" style="font-size:10.4pt; line-height:1.58; margin-bottom:2.5mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
+    """2 pages de lecture fluide (3AP) illustrées + 1 page pack d'exercices (3 pages par histoire)."""
+    all_paras = [p.strip() for p in st["text"].split("\n\n") if p.strip()]
+    mid = max(1, (len(all_paras) + 1) // 2)
+    p1_paras = "".join(f'<p class="chapter-text" style="font-size:10.6pt; line-height:1.68; margin-bottom:2.8mm; text-indent:6mm;">{html.escape(p)}</p>' for p in all_paras[:mid])
+    p2_paras = "".join(f'<p class="chapter-text" style="font-size:10.6pt; line-height:1.68; margin-bottom:2.8mm; text-indent:6mm;">{html.escape(p)}</p>' for p in all_paras[mid:])
     p1_body = f"""
     <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
       <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
@@ -22,9 +25,17 @@ def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
         <div class="story-ar ar" dir="rtl">{st['ar']}</div>
       </div>
     </div>
-    <div class="chapter-card" style="padding:3.5mm 4.5mm;">{paras}</div>
+    <div class="chapter-card" style="padding:4mm 5mm; flex:1;">{p1_paras}</div>
     """
-    p1 = make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (3AP)", "Lecture CE2 (1/2)", p1_body, start_pg)
+    p1 = make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (3AP)", "Lecture CE2 (1/3)", p1_body, start_pg)
+
+    p2_img_uri = st["img"].replace(".jpg", "_p2.jpg")
+    p2_read_body = f"""
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite du récit</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
+    <div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:1.5px solid var(--tome-border); margin-bottom:3mm;"><img src="{p2_img_uri}" alt="{html.escape(st['title'])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="chapter-card" style="padding:4mm 5mm; flex:1;">{p2_paras}</div>
+    """
+    p2_read = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE (3AP)", "Lecture CE2 (2/3)", p2_read_body, start_pg + 1)
 
     vocab_html = "".join(
         f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" dir="rtl" style="color:var(--tome-primary);">{ar}</span></div>'
@@ -34,14 +45,11 @@ def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
         f'<div style="margin-bottom:2.6mm;"><b>{i}.</b> {html.escape(q)}<div class="work-area" style="min-height:14mm; margin-top:1mm;"></div></div>'
         for i, (q, _) in enumerate(st["questions"], 1)
     )
-    p2_body = f"""
+    p3_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Exercices</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
-    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm;">
-      <div class="lexicon-box" style="flex:1; margin-bottom:0;">
-        <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
-        <div class="lexicon-grid">{vocab_html}</div>
-      </div>
-      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="lexicon-box" style="margin-bottom:3mm;">
+      <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
+      <div class="lexicon-grid">{vocab_html}</div>
     </div>
     <div class="ex-card">
       <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Compréhension du texte</span></div>
@@ -52,9 +60,9 @@ def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
       <div class="work-area" style="min-height:16mm;">Réponse :</div>
     </div>
     """
-    p2 = make_page("BIBLIOTHÈQUE · EXERCICES DE LECTURE (3AP)", "Exercices (2/2)", p2_body, start_pg + 1)
+    p3 = make_page("BIBLIOTHÈQUE · EXERCICES DE LECTURE (3AP)", "Exercices (3/3)", p3_body, start_pg + 2)
     ans = " | ".join(f"Q{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | Langue: {st['lang_a']}"
-    return [p1, p2], (f"{st['title']} (p.{start_pg+1})", ans)
+    return [p1, p2_read, p3], (f"{st['title']} (p.{start_pg+2})", ans)
 
 
 def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:
@@ -222,33 +230,33 @@ def build_story_pages(st: tuple, start_pg: int) -> tuple[list[str], tuple[str, s
         img_html = f'<div class="story-banner" style="padding:2.5mm; margin-bottom:2.5mm;"><div class="story-banner-img" style="width:36mm; height:48mm;"><img src="../assets/illustrations_3AP/tome2/{img_fn}" alt="{html.escape(title)}" /></div><div class="story-meta"><p style="margin:0; font-size:9.6pt;"><b>Présentation :</b> {html.escape(summary)}</p></div></div>'
     else:
         img_html = f'<div class="tip-box"><b>Présentation :</b> {html.escape(summary)}</div>'
-    ch1_2 = "".join(
-        f'<div class="chapter-card" style="padding:3.5mm 4.5mm; margin-bottom:3mm;"><div class="chapter-title">{html.escape(ct)}</div>'
-        + "".join(f'<p class="chapter-text" style="font-size:10.8pt; line-height:1.65; margin-bottom:2mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
-        + "</div>"
-        for ct, txt in chapters[:2]
-    )
+    ch1_2_paras = []
+    for _, txt in chapters[:2]:
+        for p in txt.split("\n"):
+            if p.strip():
+                ch1_2_paras.append(f'<p class="chapter-text" style="font-size:10.6pt; line-height:1.68; margin-bottom:2.8mm; text-indent:6mm;">{html.escape(p.strip())}</p>')
+    ch1_2 = f'<div class="chapter-card" style="padding:4mm 5mm; flex:1;">{"".join(ch1_2_paras)}</div>'
     p1_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">{ar}</span></div>
     {img_html}
-    <div style="display:flex; flex-direction:column; gap:2.5mm;">{ch1_2}</div>
+    {ch1_2}
     """
     p1 = make_page("BIBLIOTHÈQUE · MES GRANDES AVENTURES (3AP)", "Lecture CE2 (1/3)", p1_body, start_pg)
 
-    ch3_5 = "".join(
-        f'<div class="chapter-card" style="padding:3.5mm 4.5mm; margin-bottom:3mm;"><div class="chapter-title">{html.escape(ct)}</div>'
-        + "".join(f'<p class="chapter-text" style="font-size:10.8pt; line-height:1.65; margin-bottom:2mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
-        + "</div>"
-        for ct, txt in chapters[2:]
-    )
+    ch3_5_paras = []
+    for _, txt in chapters[2:]:
+        for p in txt.split("\n"):
+            if p.strip():
+                ch3_5_paras.append(f'<p class="chapter-text" style="font-size:10.6pt; line-height:1.68; margin-bottom:2.8mm; text-indent:6mm;">{html.escape(p.strip())}</p>')
+    ch3_5 = f'<div class="chapter-card" style="padding:4mm 5mm; flex:1;">{"".join(ch3_5_paras)}</div>'
     p2_img = STORY_IMGS_3AP_P2.get(title)
     p2_img_html = ""
     if p2_img and (ROOT / "assets" / "illustrations_3AP" / "tome2" / p2_img).exists():
         p2_img_html = f'<div style="width:100%; height:42mm; border-radius:10px; overflow:hidden; border:2px solid var(--tome-border); margin-bottom:2.5mm;"><img src="../assets/illustrations_3AP/tome2/{p2_img}" alt="{html.escape(title)} — suite" style="width:100%; height:100%; object-fit:cover;" /></div>'
     p2_body = f"""
-    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)} — Suite et fin</h2><span class="sheet-title-ar ar">{ar}</span></div>
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)} — Suite du récit</h2><span class="sheet-title-ar ar">{ar}</span></div>
     {p2_img_html}
-    <div style="display:flex; flex-direction:column; gap:2.5mm;">{ch3_5}</div>
+    {ch3_5}
     """
     p2 = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture CE2 (2/3)", p2_body, start_pg + 1)
 
