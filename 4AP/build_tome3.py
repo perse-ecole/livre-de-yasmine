@@ -101,10 +101,7 @@ def main() -> None:
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <h2 class="cover-subtitle">Arabe Officiel 4AP & Anglais (Let's Go 4)</h2>
         <div class="cover-badges"><span class="badge">Programme Officiel Arabe 4AP</span><span class="badge">Anglais : Let's Go 4</span><span class="badge badge-accent">الإعراب & Corrigés</span></div>
-        <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
-          <div style="font-size:32pt; font-weight:900;">4AP · عَرَبِيّ & Let's Go 4</div>
-          <div style="font-size:13pt; font-weight:800;">كان وإن، المضاف إليه، الهمزات، الإعراب & English</div>
-        </div>
+        <div class="cover-art-frame"><img src="../assets/illustrations_4AP/cover_tome3.jpg" alt="Couverture 4AP Tome 3" /></div>
         <p class="cover-desc">12 fiches officielles de langue arabe 4AP, 6 fiches d'anglais Let's Go 4 et corrigés complets.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>

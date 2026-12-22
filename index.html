@@ -656,33 +656,43 @@
         jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 4AP", 3], ["Histoire Algérie", 6], ["Diplôme 4AP", 9], ["Corrigés", 10]]
       },
       "5AP-1": {
-        desc: "32 pages A4 : 24 fiches Maths 5AP (pourcentages, vitesse, échelles, volumes), 3 sujets تقييم المكتسبات & corrigés.",
-        html: "5AP/tome1_5ap.html",
-        pdf: "5AP/Tome1_5AP_Mathematiques_et_Geometrie.pdf",
+        desc: "31 pages A4 : 24 fiches Maths 5AP (pourcentages, vitesse, échelles, volumes), 3 sujets تقييم المكتسبات & corrigés.",
+        html: "5AP/tome1_5ap.html?v=4",
+        pdf: "5AP/Tome1_5AP_Mathematiques_et_Geometrie.pdf?v=4",
+        pdfImprimeur: "5AP/imprimeur/Tome1_5AP_Interieur_Imprimeur.pdf?v=4",
+        pdfCorriges: "5AP/imprimeur/Tome1_5AP_Corriges_Parents.pdf?v=4",
         jumps: [["Couverture", 1], ["Sommaire", 2], ["T1", 3], ["T2 (% / Vitesse)", 11], ["T3 (Volumes)", 19], ["تقييم المكتسبات", 27], ["Corrigés", 30]]
       },
       "5AP-2": {
-        desc: "20 pages A4 : 4 grands récits 5AP, 12 fiches Français niveau CM2 (voix passive, subjonctif, rédaction) & corrigés.",
-        html: "5AP/tome2_5ap.html",
-        pdf: "5AP/Tome2_5AP_Mes_grandes_aventures.pdf",
-        jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits", 3], ["Français CM2", 7], ["Corrigés", 19]]
+        desc: "61 pages A4 : 24 grands récits littéraires 5AP (dont 20 romans & contes avec exercices), 12 fiches Français CM2 & corrigés.",
+        html: "5AP/tome2_5ap.html?v=4",
+        pdf: "5AP/Tome2_5AP_Mes_grandes_aventures.pdf?v=4",
+        pdfImprimeur: "5AP/imprimeur/Tome2_5AP_Interieur_Imprimeur.pdf?v=4",
+        pdfCorriges: "5AP/imprimeur/Tome2_5AP_Corriges_Parents.pdf?v=4",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits (24)", 3], ["Français CM2", 47], ["Corrigés", 59]]
       },
       "5AP-3": {
-        desc: "21 pages A4 : 12 fiches Arabe 5AP (تقييم المكتسبات : الأفعال/الأسماء الخمسة، الصحيح والمعتل), 6 fiches Let's Go 5 & corrigés.",
-        html: "5AP/tome3_5ap.html",
-        pdf: "5AP/Tome3_5AP_Arabe_et_Anglais.pdf",
-        jumps: [["Couverture", 1], ["Sommaire", 2], ["Arabe 5AP", 3], ["Let's Go 5", 15], ["Corrigés", 21]]
+        desc: "63 pages A4 : 20 récits arabes illustrés + exercices (الإعراب & التحرير), 12 fiches Arabe 5AP (تقييم المكتسبات), 6 fiches Let's Go 5 & corrigés.",
+        html: "5AP/tome3_5ap.html?v=4",
+        pdf: "5AP/Tome3_5AP_Arabe_et_Anglais.pdf?v=4",
+        pdfImprimeur: "5AP/imprimeur/Tome3_5AP_Interieur_Imprimeur.pdf?v=4",
+        pdfCorriges: "5AP/imprimeur/Tome3_5AP_Corriges_Parents.pdf?v=4",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits Arabe (20)", 3], ["Arabe 5AP", 43], ["Let's Go 5", 55], ["Corrigés", 61]]
       },
       "5AP-4": {
         desc: "11 pages A4 (100 % arabe) : Sourates complètes (العلق، البينة، الفجر، البلد), حجة الوداع، عقبة، طارق، ابن خلدون & corrigés.",
-        html: "5AP/tome4_5ap.html",
-        pdf: "5AP/Tome4_5AP_Mon_Islam_et_son_histoire.pdf",
+        html: "5AP/tome4_5ap.html?v=4",
+        pdf: "5AP/Tome4_5AP_Mon_Islam_et_son_histoire.pdf?v=4",
+        pdfImprimeur: "5AP/imprimeur/Tome4_5AP_Interieur_Imprimeur.pdf?v=4",
+        pdfCorriges: "5AP/imprimeur/Tome4_5AP_Corriges_Parents.pdf?v=4",
         jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran intégral", 3], ["Sîra & Savants", 7], ["Corrigés", 11]]
       },
       "5AP-5": {
         desc: "10 pages A4 : Sciences 5AP, Histoire contemporaine d'Algérie (Émir Abdelkader, 1er Nov, 5 Juillet), Diplôme 5AP → CEM.",
-        html: "5AP/tome5_5ap.html",
-        pdf: "5AP/Tome5_5AP_Je_decouvre_je_joue_je_cree.pdf",
+        html: "5AP/tome5_5ap.html?v=4",
+        pdf: "5AP/Tome5_5AP_Je_decouvre_je_joue_je_cree.pdf?v=4",
+        pdfImprimeur: "5AP/imprimeur/Tome5_5AP_Interieur_Imprimeur.pdf?v=4",
+        pdfCorriges: "5AP/imprimeur/Tome5_5AP_Corriges_Parents.pdf?v=4",
         jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 5AP", 3], ["Histoire Algérie", 6], ["Diplôme CEM", 9], ["Corrigés", 10]]
       }
     };
@@ -697,6 +707,11 @@
       5: "assets/illustrations_2AP/tome5/cover_tome5.jpg"
     };
 
+    function getTomeCover(lvl, id) {
+      if (lvl === "2AP") return TOME_COVERS[id];
+      return `assets/illustrations_${lvl}/cover_tome${id}.jpg?v=4`;
+    }
+
     function renderTomes() {
       document.getElementById("lbl-level").textContent = currentLevel;
       const list = document.getElementById("tome-list");
@@ -704,7 +719,7 @@
         const done = Boolean(READY_BOOKS[`${currentLevel}-${t.id}`]);
         return `
           <div class="tome-item ${t.id === currentTome ? 'active' : ''}" onclick="selectTome(${t.id})">
-            <img class="tome-thumb" src="${TOME_COVERS[t.id]}" alt="${t.title}" loading="lazy" />
+            <img class="tome-thumb" src="${getTomeCover(currentLevel, t.id)}" alt="${t.title}" loading="lazy" />
             <div style="flex:1; min-width:0;">
               <div class="tome-item-head">
                 <span>${t.title}</span>

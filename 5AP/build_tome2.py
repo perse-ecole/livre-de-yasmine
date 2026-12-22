@@ -8,6 +8,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "generateur"))
 from build_pdf import html_to_pdf  # noqa: E402
+from stories_tome2_extra import STORIES_5AP_FR_EXTRA  # noqa: E402
+
+
+def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
+    """1 page récit CM2/5AP illustrée + 1 page pack d'exercices."""
+    paras = "".join(f'<p class="chapter-text" style="font-size:10.3pt; line-height:1.58; margin-bottom:2.4mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
+    p1_body = f"""
+    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
+      <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+      <div class="story-meta">
+        <h2>{html.escape(st['title'])}</h2>
+        <div class="story-ar ar" dir="rtl">{st['ar']}</div>
+      </div>
+    </div>
+    <div class="chapter-card" style="padding:3.5mm 4.5mm;">{paras}</div>
+    """
+    p1 = make_page("BIBLIOTHÈQUE · 5AP (CM2)", "Lecture (1/2)", p1_body, start_pg)
+
+    vocab_html = "".join(
+        f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" dir="rtl" style="color:var(--tome-primary);">{ar}</span></div>'
+        for fr, ar in st["vocab"]
+    )
+    qs_html = "".join(
+        f'<div style="margin-bottom:2.5mm;"><b>{i}.</b> {html.escape(q)}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
+        for i, (q, _) in enumerate(st["questions"], 1)
+    )
+    p2_body = f"""
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Exercices</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
+    <div class="lexicon-box" style="margin-bottom:3mm;">
+      <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
+      <div class="lexicon-grid">{vocab_html}</div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Compréhension du texte</span></div>
+      <div style="font-size:9.8pt;">{qs_html}</div>
+    </div>
+    <div class="ex-card" style="margin-bottom:0;">
+      <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Langue &amp; Production écrite (5AP) : {html.escape(st['lang_q'])}</span></div>
+      <div class="work-area" style="min-height:18mm;">Réponse :</div>
+    </div>
+    """
+    p2 = make_page("BIBLIOTHÈQUE · EXERCICES 5AP", "Exercices (2/2)", p2_body, start_pg + 1)
+    ans = " | ".join(f"Q{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | Langue: {st['lang_a']}"
+    return [p1, p2], (f"{st['title']} (p.{start_pg+1})", ans)
 
 
 def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:
@@ -55,10 +99,7 @@ def main() -> None:
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <h2 class="cover-subtitle">Mes Grandes Aventures & Français (CM2)</h2>
         <div class="cover-badges"><span class="badge">Littérature & Culture</span><span class="badge">Français : Niveau CM2</span><span class="badge badge-accent">Préparation CEM & Corrigés</span></div>
-        <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
-          <div style="font-size:36pt; font-weight:900;">5AP · CM2</div>
-          <div style="font-size:14pt; font-weight:800;">Phrase complexe, Voix passive, Subjonctif & Rédaction 12 lignes</div>
-        </div>
+        <div class="cover-art-frame"><img src="../assets/illustrations_5AP/cover_tome2.jpg" alt="Couverture 5AP Tome 2" /></div>
         <p class="cover-desc">Grands récits littéraires 5AP, 12 fiches avancées de Français CM2 (T1–T3), sujet blanc et corrigés.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>
@@ -77,6 +118,12 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", " | ".join(a for _, a in qs)))
         pg += 1
 
+    for st in STORIES_5AP_FR_EXTRA:
+        sp, sa = build_extra_fr_story_pages(st, pg)
+        pages.extend(sp)
+        all_answers.append(sa)
+        pg += len(sp)
+
     pg_fr = pg
     for idx, (trim, title, q, a) in enumerate(FRENCH_CM2):
         body = f"""<div class="sheet-title-row"><h2 class="sheet-title">Français CM2 · {idx+1} — {html.escape(title)}</h2></div><div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">{html.escape(q)}</span></div><div class="work-area" style="min-height:48mm;">Réponse :</div></div>"""
@@ -85,10 +132,13 @@ def main() -> None:
         pg += 1
 
     pg_ans = pg
-    cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in all_answers)
-    pages.append(make_page("CORRIGÉS · 5AP TOME 2", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
+    for i in range(0, len(all_answers), 16):
+        chunk = all_answers[i:i + 16]
+        cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in chunk)
+        pages.append(make_page("CORRIGÉS · 5AP TOME 2", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
+        pg += 1
 
-    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 2", f'<h2 class="toc-title">Sommaire — Tome 2 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>4 Grands récits littéraires 5AP</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>12 fiches de Français niveau CM2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
+    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 2", f'<h2 class="toc-title">Sommaire — Tome 2 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>24 Grands récits littéraires 5AP (avec exercices)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>12 fiches de Français niveau CM2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
 
     full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 2 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>"""
     out_dir = ROOT / "5AP"

@@ -116,10 +116,7 @@ def main() -> None:
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <h2 class="cover-subtitle">Mes Grandes Aventures & Français (CM1)</h2>
         <div class="cover-badges"><span class="badge">5 Grands Récits Littéraires</span><span class="badge">Français : Niveau CM1</span><span class="badge badge-accent">Corrigés inclus</span></div>
-        <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
-          <div style="font-size:36pt; font-weight:900;">4AP · CM1</div>
-          <div style="font-size:14pt; font-weight:800;">Littérature, Passé simple, Accords complexes & Rédaction</div>
-        </div>
+        <div class="cover-art-frame"><img src="../assets/illustrations_4AP/cover_tome2.jpg" alt="Couverture 4AP Tome 2" /></div>
         <p class="cover-desc">Grands classiques adaptés 4AP avec lexique trilingue et compréhension, 18 fiches de Français niveau CM1 (T1–T3) et corrigés.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>

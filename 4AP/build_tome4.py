@@ -35,10 +35,7 @@ def main() -> None:
         <h1 class="cover-title ar">كِتَابُ يَاسْمِينَ الْكَبِيرُ</h1>
         <h2 class="cover-subtitle ar">إِسْلَامِي وَتَارِيخُهُ (٤ ابْتِدَائِيّ)</h2>
         <div class="cover-badges"><span class="badge">الْقُرْآنُ الْكَرِيمُ</span><span class="badge">السِّيرَةُ وَالْفُتُوحَاتُ</span><span class="badge badge-accent">الْعُلَمَاءُ + التَّصْحِيحُ</span></div>
-        <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
-          <div class="ar" style="font-size:32pt; font-weight:800;">٤ ابْتِدَائِيّ · إِسْلَامِي</div>
-          <div class="ar" style="font-size:15pt; font-weight:700;">الْأَعْلَى وَالشَّمْسُ وَاللَّيْلُ · بَدْرٌ وَأُحُدٌ · صَلَاحُ الدِّينِ وَابْنُ بَطُّوطَةَ</div>
-        </div>
+        <div class="cover-art-frame"><img src="../assets/illustrations_4AP/cover_tome4.jpg" alt="Couverture 4AP Tome 4" /></div>
         <p class="cover-desc ar">سُوَرُ الْمُقَرَّرِ، السِّيرَةُ النَّبَوِيَّةُ فِي الْمَدِينَةِ، قَصَصُ الْأَنْبِيَاءِ وَالْعُلَمَاءِ، وَدُرُوسُ التَّرْبِيَةِ الْإِسْلَامِيَّةِ ٤ ابْتِدَائِيّ.</p>
         <div class="owner-box"><span>هَذَا الْكِتَابُ مِلْكٌ لِـ :</span><span class="owner-line" style="margin-left:0; margin-right:10px;"></span></div>
       </div>

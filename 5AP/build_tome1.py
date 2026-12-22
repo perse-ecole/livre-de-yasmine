@@ -32,10 +32,7 @@ def main() -> None:
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <h2 class="cover-subtitle">Mathématiques & Géométrie (5AP)</h2>
         <div class="cover-badges"><span class="badge">Pourcentages · Échelles · Volumes</span><span class="badge">Fractions & Décimaux avancés</span><span class="badge badge-accent">Sujets تقييم المكتسبات & Corrigés</span></div>
-        <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
-          <div style="font-size:38pt; font-weight:900;">5AP · % · cm³ · km/h</div>
-          <div style="font-size:14pt; font-weight:800;">Maîtrise complète du programme 5AP & Préparation au CEM</div>
-        </div>
+        <div class="cover-art-frame"><img src="../assets/illustrations_5AP/cover_tome1.jpg" alt="Couverture 5AP Tome 1" /></div>
         <p class="cover-desc">24 fiches progressives (T1–T3), 3 sujets complets types تقييم المكتسبات et cahier des corrigés détaillés.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>

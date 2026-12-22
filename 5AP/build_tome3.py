@@ -8,6 +8,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "generateur"))
 from build_pdf import html_to_pdf  # noqa: E402
+from stories_tome3_extra import STORIES_5AP_AR_EXTRA  # noqa: E402
+
+
+def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
+    """صفحة قصّة عربيّة (٥ ابتدائي) مصوّرة + صفحة تمارين الفهم والإعراب."""
+    paras = "".join(f'<p class="ar" dir="rtl" style="font-size:12.6pt; line-height:2.05; margin-bottom:2.2mm; text-align:right;">{p}</p>' for p in st["text"].split("\n\n"))
+    p1_body = f"""
+    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm; direction:rtl;">
+      <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+      <div class="story-meta" style="text-align:right;">
+        <h2 class="ar" dir="rtl" style="font-size:17pt;">{st['title']}</h2>
+        <div style="font-size:10.5pt; color:var(--text-muted);">مُطَالَعَةٌ مُوَجَّهَةٌ · السَّنَةُ الْخَامِسَةُ ابْتِدَائِيّ</div>
+      </div>
+    </div>
+    <div class="ar-story-box" dir="rtl">{paras}</div>
+    """
+    p1 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · ٥ ابْتِدَائِيّ", "مُطَالَعَةٌ (١/٢)", p1_body, start_pg)
+
+    vocab_html = "".join(
+        f'<div class="lex-item" style="direction:rtl; text-align:right;"><span class="ar" dir="rtl" style="font-size:11.5pt; color:var(--tome-primary); font-weight:700;">{ar}</span><br/><small>{html.escape(fr)}</small></div>'
+        for ar, fr in st["vocab"]
+    )
+    qs_html = "".join(
+        f'<div style="margin-bottom:2.4mm; direction:rtl; text-align:right;" class="ar"><b>{i}.</b> {q}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
+        for i, (q, _) in enumerate(st["questions"], 1)
+    )
+    p2_body = f"""
+    <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — التَّمَارِينُ</h2></div>
+    <div class="lexicon-box" style="direction:rtl; text-align:right; margin-bottom:3mm;">
+      <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
+      <div class="lexicon-grid">{vocab_html}</div>
+    </div>
+    <div class="ex-card" style="direction:rtl; text-align:right;">
+      <div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" dir="rtl">أَسْئِلَةُ الْفَهْمِ</span></div>
+      {qs_html}
+    </div>
+    <div class="ex-card" style="direction:rtl; text-align:right; margin-bottom:0;">
+      <div class="ex-head"><span class="ex-num">٢</span><span class="ex-consigne ar" dir="rtl">الْقَوَاعِدُ وَالْإِعْرَابُ (٥ ابْتِدَائِيّ) : {st['lang_q']}</span></div>
+      <div class="work-area" style="min-height:16mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
+    </div>
+    """
+    p2 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · التَّمَارِينُ", "تَمَارِينُ (٢/٢)", p2_body, start_pg + 1)
+    ans = " | ".join(f"س{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | إعراب/قواعد: {st['lang_a']}"
+    return [p1, p2], (f"{st['title']} (ص {start_pg+1})", ans)
 
 
 def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:
@@ -57,10 +101,7 @@ def main() -> None:
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <h2 class="cover-subtitle">Arabe Officiel 5AP & Anglais (Let's Go 5)</h2>
         <div class="cover-badges"><span class="badge">Programme Officiel 5AP</span><span class="badge">Anglais : Let's Go 5</span><span class="badge badge-accent">تقييم المكتسبات & Corrigés</span></div>
-        <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
-          <div style="font-size:32pt; font-weight:900;">5AP · عَرَبِيّ & Let's Go 5</div>
-          <div style="font-size:13pt; font-weight:800;">الْأَفْعَالُ الْخَمْسَةُ، الصَّحِيحُ وَالْمُعْتَلُّ، الْإِعْرَابُ & English</div>
-        </div>
+        <div class="cover-art-frame"><img src="../assets/illustrations_5AP/cover_tome3.jpg" alt="Couverture 5AP Tome 3" /></div>
         <p class="cover-desc">12 fiches officielles d'arabe 5AP (préparation تقييم المكتسبات), 6 fiches Let's Go 5 et corrigés complets.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>
@@ -71,6 +112,13 @@ def main() -> None:
     pages.append("<!-- TOC_PLACEHOLDER -->")
 
     pg = 3
+    pg_ar_lib = pg
+    for st in STORIES_5AP_AR_EXTRA:
+        sp, sa = build_extra_ar_story_pages(st, pg)
+        pages.extend(sp)
+        all_answers.append(sa)
+        pg += len(sp)
+
     pg_ar = pg
     for idx, (trim, title, q, a) in enumerate(AR_LESSONS_5AP):
         body = f"""<div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar">بِطَاقَةُ {idx+1} — {title}</h2></div><div class="ex-card" style="direction:rtl; text-align:right; margin-bottom:0;"><div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" style="font-size:12pt;">{html.escape(q)}</span></div><div class="work-area" style="min-height:48mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div></div>"""
@@ -86,10 +134,13 @@ def main() -> None:
         pg += 1
 
     pg_ans = pg
-    cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in all_answers)
-    pages.append(make_page("CORRIGÉS · 5AP TOME 3", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
+    for i in range(0, len(all_answers), 16):
+        chunk = all_answers[i:i + 16]
+        cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in chunk)
+        pages.append(make_page("CORRIGÉS · 5AP TOME 3", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
+        pg += 1
 
-    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 3", f'<h2 class="toc-title">Sommaire — Tome 3 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>12 fiches officielles Arabe 5AP (تقييم المكتسبات)</span><span class="toc-pg">p. {pg_ar}</span></div><div class="toc-row"><span>6 fiches English Workshop (Let\'s Go 5)</span><span class="toc-pg">p. {pg_en}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
+    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 3", f'<h2 class="toc-title">Sommaire — Tome 3 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>20 récits arabes 5AP (تقييم المكتسبات &amp; تمارين)</span><span class="toc-pg">p. {pg_ar_lib}</span></div><div class="toc-row"><span>12 fiches officielles Arabe 5AP (تقييم المكتسبات)</span><span class="toc-pg">p. {pg_ar}</span></div><div class="toc-row"><span>6 fiches English Workshop (Let\'s Go 5)</span><span class="toc-pg">p. {pg_en}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
 
     full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 3 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>"""
     out_dir = ROOT / "5AP"
