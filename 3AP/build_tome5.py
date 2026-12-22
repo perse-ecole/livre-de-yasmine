@@ -71,7 +71,7 @@ def main() -> None:
         ("Trimestre 2", "La reproduction et le cycle des plantes", "Graine -> germination -> plante adulte -> fleur -> fruit avec de nouvelles graines.", "Quelle partie de la plante donne le fruit ?", "La fleur."),
         ("Trimestre 2", "Le cycle de l'eau dans la nature", "Évaporation (soleil) -> condensation (nuages) -> précipitations (pluie/neige) -> rivières et mers.", "Comment se forment les nuages ?", "Par condensation de la vapeur d'eau."),
         ("Trimestre 3", "Les sources d'énergie propres", "L'énergie solaire (Soleil) et l'énergie éolienne (vent) sont renouvelables et protègent notre planète.", "Cite deux énergies renouvelables abondantes en Algérie.", "L'énergie solaire et l'énergie éolienne."),
-        ("Trimestre 3", "Le système solaire (intro)", "8 planètes tournent autour du Soleil : Mercure, Vénus, la Terre, Mars, Jupiter, Saturne, Uranus, Neptune.", "Quelle est la 3e planète à partir du Soleil ?", "La Terre."),
+        ("Trimestre 3", "Les états de la matière et les mélanges (3AP)", "La matière existe à l'état solide (glace, bois) ou liquide (eau, huile). Certains solides comme le sel se dissolvent dans l'eau.", "Cite deux solides solubles dans l'eau et un liquide non miscible avec l'eau.", "Solubles : sel, sucre. Non miscible : l'huile."),
     ]
     for trim, title, tip, q, a in sciences:
         body = f"""
