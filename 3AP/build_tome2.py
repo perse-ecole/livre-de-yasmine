@@ -61,11 +61,11 @@ STORIES_3AP = [
         "Le Magicien d'Oz", "سَاحِرُ أُوز",
         "Emportée par un tourbillon vers un pays merveilleux, Dorothée se lie d'amitié avec l'Épouvantail, le Bûcheron et le Lion pour retrouver sa maison.",
         [
-            ("Chapitre 1 — La route de briques jaunes", "Après un grand coup de vent, la petite Dorothée se réveille dans un pays coloré rempli de vergers et de fleurs. Pour rentrer chez elle auprès de sa famille, on lui conseille de suivre la route de briques jaunes jusqu'à la Cité d'Émeraude."),
-            ("Chapitre 2 — L'Épouvantail qui voulait réfléchir", "En chemin, elle rencontre un Épouvantail gentil qui rêve d'avoir plus d'intelligence. « Viens avec moi ! » lui dit Dorothée. Tous deux deviennent vite amis."),
-            ("Chapitre 3 — Le Bûcheron et le Lion", "Plus loin, ils aident un Bûcheron en fer blanc qui souhaite avoir un cœur plein d'amour, puis un Lion timide qui rêve d'être courageux. Les quatre compagnons avancent ensemble sur la route jaune."),
-            ("Chapitre 4 — La Cité d'Émeraude", "Arrivés dans la belle Cité d'Émeraude, ils découvrent que chacun d'eux possédait déjà ce qu'il cherchait : l'Épouvantail avait de bonnes idées, le Bûcheron était déjà plein de tendresse et le Lion avait protégé ses amis avec courage !"),
-            ("Chapitre 5 — Rien n'est plus doux que la maison", "Dorothée retrouve enfin sa maison et sa famille. Elle n'oubliera jamais que l'amitié, l'intelligence et le courage sont déjà en nous quand nous aidons les autres."),
+            ("Chapitre 1 — La route de briques jaunes", "Après un grand coup de vent qui soulève sa petite maison au-dessus des nuages, Dorothée se réveille au milieu d'un pays éclatant de couleurs. Partout poussent des vergers fleuris, des rivières scintillent au soleil et des oiseaux bleus chantent dans les haies.\n« Pour retrouver ta famille, lui explique une bonne fée souriante, suis cette longue route de briques jaunes jusqu'à la Cité d'Émeraude. » Le cœur rempli d'espoir, Dorothée attache ses souliers argentés et se met en route."),
+            ("Chapitre 2 — L'Épouvantail qui voulait réfléchir", "En traversant un grand champ de blé doré, Dorothée entend une petite voix polie : « Bonjour ! Peux-tu m'aider à descendre de ce poteau ? » C'est un Épouvantail en paille au visage doux et rieur.\n« Je rêve d'avoir plus d'intelligence pour comprendre le monde », confie-t-il. « Viens avec moi ! » répond Dorothée avec enthousiasme. Dès les premiers pas, l'Épouvantail trouve déjà des astuces malignes pour éviter les flaques et choisir les meilleurs sentiers."),
+            ("Chapitre 3 — Le Bûcheron et le Lion", "Dans une forêt silencieuse, les deux amis entendent un bruit métallique : un Bûcheron en fer blanc est bloqué par la rouille ! Dorothée huile ses articulations avec soin, et le Bûcheron les remercie les larmes aux yeux : « J'aimerais tant avoir un cœur plein de tendresse ! »\nPlus loin surgit un grand Lion qui pousse un rugissement... mais avoue vite en rougissant qu'il est très timide ! « Accompagne-nous », sourit Dorothée. Les quatre compagnons forment désormais une équipe soudée."),
+            ("Chapitre 4 — La Cité d'Émeraude", "Au bout de longs jours de marche, les hautes tours vertes de la Cité d'Émeraude brillent devant eux ! En chemin, chacun a déjà prouvé sa valeur : l'Épouvantail a résolu toutes les énigmes, le Bûcheron a consolé tous les animaux blessés, et le Lion a courageusement protégé ses amis face aux ravins profonds.\nDans le grand palais, le sage d'Oz leur révèle en souriant ce qu'ils avaient déjà compris : l'intelligence, la bonté du cœur et le courage étaient en eux depuis le premier jour !"),
+            ("Chapitre 5 — Rien n'est plus doux que la maison", "Même si la Cité d'Émeraude est splendide, Dorothée pense tendrement à sa tante, à son oncle et à son jardin familier. En fermant les yeux et en formulant un vœu sincère, elle est ramenée doucement chez elle par une brise chaude.\nSur le seuil de sa maison, elle serre sa famille dans ses bras et promet de ne jamais oublier ses trois fidèles amis."),
         ],
         "L'entraide révèle nos plus belles qualités : intelligence, cœur et courage.",
         [("Chemin", "طَرِيقٌ", "Road"), ("Courage", "شَجَاعَةٌ", "Courage"), ("Cœur", "قَلْبٌ", "Heart"), ("Cité", "مَدِينَةٌ", "City"), ("Émeraude", "زُمُرُّدٌ", "Emerald"), ("Maison", "بَيْتٌ", "Home")],
@@ -75,11 +75,11 @@ STORIES_3AP = [
         "Le Chat Botté", "الْقِطُّ ذُو الْحِذَاءِ",
         "Un chat malin muni de belles bottes aide son jeune maître modeste grâce à son intelligence et sa politesse.",
         [
-            ("Chapitre 1 — Un drôle d'héritage", "Un jeune meunier très gentil ne reçoit qu'un chat pour tout héritage. « Ne soyez pas triste, maître ! » dit le chat. « Donnez-moi juste un sac et une paire de bottes solides, et vous verrez ! »"),
-            ("Chapitre 2 — L'intelligence au service du bien", "Le Chat Botté est si poli et si rusé qu'il offre au roi de beaux paniers de légumes et de fruits de la part de son maître, en disant qu'il s'agit d'un jeune seigneur généreux."),
-            ("Chapitre 3 — L'amitié du roi", "Le roi, touché par tant de prévenance, invite le jeune meunier à monter dans son carrosse royal pour visiter les campagnes dorées et les champs de blé."),
-            ("Chapitre 4 — Le vieux château", "En chemin, le Chat Botté réussit par son astuce à libérer un vieux château d'un géant vaniteux qui effrayait tout le village, et y accueille le roi avec un grand banquet de fruits et de gâteaux."),
-            ("Chapitre 5 — La gentillesse récompensée", "Le jeune homme devient un dirigeant juste et aimé des villageois, et le Chat Botté continue de veiller sur le château avec humour et fidélité."),
+            ("Chapitre 1 — Un drôle d'héritage", "À la mort d'un vieux meunier, son plus jeune fils ne reçoit qu'un simple chat tigré pour tout héritage. Assis sur un sac de farine, le jeune homme soupire : « Que vais-je devenir sans moulin ? »\nÀ sa grande surprise, le chat se redresse sur ses deux pattes et lui répond d'une voix assurée : « Ne soyez pas triste, maître ! Donnez-moi seulement un sac en toile et une bonne paire de bottes en cuir, et je vous montrerai ce que vaut un esprit vif ! »"),
+            ("Chapitre 2 — L'intelligence au service du bien", "Une fois chaussé de ses magnifiques bottes cirées, le Chat Botté parcourt les vergers et les jardins. Il cueille les plus belles figues, les grappes de raisin dorées et les melons parfumés, puis se présente au palais royal avec une révérence parfaite.\n« Sire, dit-il au roi, mon généreux maître vous offre ces fruits frais de ses vergers ! » Pendant plusieurs semaines, le roi s'émerveille de la politesse et de la prévenance de ce mystérieux visiteur."),
+            ("Chapitre 3 — L'amitié du roi", "Un bel après-midi d'été, le roi et sa fille partent se promener en carrosse le long de la rivière. Le Chat Botté, qui a tout prévu, invite son maître à saluer le cortège royal. Touché par la gentillesse et la modestie du jeune meunier, le roi le fait monter à ses côtés pour admirer les collines dorées et les grands champs de blé."),
+            ("Chapitre 4 — Le vieux château", "Tout au bout de la vallée se dresse un grand château appartenant à un géant vaniteux et colérique qui effrayait les paysans. Le Chat Botté frappe poliment à la porte et lance un défi au géant : « On raconte que vous savez vous transformer en lion ! Mais saurez-vous devenir une toute petite souris ? »\nPiqué dans son orgueil, le géant se change en souris... et le chat malin l'enferme aussitôt dans une cage dorée avant d'offrir le château libéré aux villageois et au roi !"),
+            ("Chapitre 5 — La gentillesse récompensée", "Le roi, admirant la bonté du jeune meunier et l'ingéniosité de son compagnon, les nomme gardiens de toute la vallée. Les paysans travaillent désormais dans la joie, et le Chat Botté continue de veiller sur la paix du royaume avec humour et fidélité."),
         ],
         "L'intelligence, la politesse et la fidélité ouvrent bien des portes.",
         [("Bottes", "حِذَاءٌ طَوِيلٌ", "Boots"), ("Meunier", "طَحَّانٌ", "Miller"), ("Blé", "قَمْحٌ", "Wheat"), ("Ruse", "ذَكَاءٌ", "Cleverness"), ("Roi", "مَلِكٌ", "King"), ("Village", "قَرْيَةٌ", "Village")],
@@ -89,11 +89,11 @@ STORIES_3AP = [
         "Alice au pays des merveilles", "أَلِيسُ فِي بِلَادِ الْعَجَائِبِ",
         "En suivant un lapin blanc pressé qui regarde sa montre, Alice découvre un jardin extraordinaire rempli d'énigmes.",
         [
-            ("Chapitre 1 — Le lapin à la montre", "Assise sous un grand arbre, Alice lit tranquillement quand passe un lapin blanc portant un gilet et regardant sa montre : « Oh là là, je vais être en retard ! » Curieuse, Alice le suit dans un terrier profond."),
-            ("Chapitre 2 — Le jardin fleuri", "Elle arrive devant une petite porte donnant sur un jardin magnifique aux roses blanches et rouges. Tout y semble étonnant : les fleurs parlent doucement et les chats sourient dans les branches !"),
-            ("Chapitre 3 — Le goûter du Chapelier", "Alice est invitée à une grande table sous les arbres où l'on sert du thé parfumé et des gâteaux. On lui pose des devinettes amusantes qui font réfléchir."),
-            ("Chapitre 4 — La partie de croquet", "Dans le parc royal, Alice garde son calme et sa politesse malgré l'agitation de la Reine qui veut tout commander trop vite."),
-            ("Chapitre 5 — Le réveil sous l'arbre", "Tout à coup, Alice rouvre les yeux sous son grand arbre : tout cela était un rêve merveilleux plein d'imagination ! Elle rentre raconter ses aventures à sa sœur."),
+            ("Chapitre 1 — Le lapin à la montre", "Par un après-midi tiède et paisible, Alice est assise sur l'herbe fraîche à l'ombre d'un grand saule pleureur. Tandis que sa grande sœur lit un livre sans images, Alice commence à s'ennuyer doucement.\nSoudain passe devant elle un lapin blanc vêtu d'un joli gilet à carreaux ! Il tire une grosse montre dorée de sa poche et s'écrie : « Oh là là ! Je vais être terriblement en retard ! » Étonnée de voir un lapin parler, Alice se lève d'un bond et le suit jusque dans un profond terrier."),
+            ("Chapitre 2 — Le jardin fleuri", "Après une longue descente douce comme une plume, Alice arrive dans une salle ronde éclairée par de petites lanternes. Sur une table de verre repose une minuscule clé dorée qui ouvre une porte pas plus haute qu'une tasse !\nEn se penchant, Alice aperçoit le plus beau jardin du monde : des fontaines d'eau claire, des parterres de tulipes multicolores, des fleurs qui chuchotent des poèmes et un gros chat rayé qui sourit tranquillement sur une branche."),
+            ("Chapitre 3 — Le goûter du Chapelier", "En suivant un sentier bordé de champignons géants, Alice découvre une longue table dressée sous les arbres. Le Chapelier fou et le Lièvre de Mars y servent du thé parfumé à la menthe et de délicieux petits gâteaux.\n« Prends place, jeune voyageuse ! » lui disent-ils. Pendant tout le goûter, ils lui posent des devinettes drôles et des jeux de mots qui font travailler son imagination et la font beaucoup rire."),
+            ("Chapitre 4 — La partie de croquet", "Plus loin s'étend le grand parc royal où la Reine organise une partie de croquet très agitée. Tout le monde court dans tous les sens sans respecter les règles ! Alice garde son calme, répond avec politesse et courage, et refuse de se laisser impressionner par les cris inutiles."),
+            ("Chapitre 5 — Le réveil sous l'arbre", "Alors que des feuilles dorées tourbillonnent autour d'elle, Alice sent une brise douce sur ses joues et rouvre les yeux... Elle est toujours allongée sous son grand saule, la tête posée sur les genoux de sa sœur ! Tout ce voyage extraordinaire était un merveilleux rêve plein de poésie et de fantaisie."),
         ],
         "L'imagination et la curiosité rendent la lecture passionnante.",
         [("Lapin", "أَرْنَبٌ", "Rabbit"), ("Montre", "سَاعَةٌ", "Watch"), ("Rêve", "حُلْمٌ", "Dream"), ("Thé", "شَايٌ", "Tea"), ("Devinette", "لُغْزٌ", "Riddle"), ("Jardin", "حَدِيقَةٌ", "Garden")],
@@ -103,11 +103,11 @@ STORIES_3AP = [
         "Les Musiciens de Brême", "مُوسِيقِيُّو بْرِيمَن",
         "Un âne, un chien, un chat et un coq unis par l'amitié montrent que l'entraide donne une force invincible.",
         [
-            ("Chapitre 1 — La rencontre sur la route", "Un vieil âne fatigué décide de partir vers la ville de Brême pour jouer de la musique. En chemin, il rencontre un chien, puis un chat, puis un coq, tous désireux de trouver un nouveau départ."),
-            ("Chapitre 2 — Une troupe unie", "Au lieu de rester chacun dans son coin, les quatre animaux deviennent amis et marchent ensemble dans la forêt en partageant leurs forces."),
-            ("Chapitre 3 — La maison dans les bois", "À la tombée de la nuit, ils aperçoivent une maison éclairée occupée par des bandits qui se partagent des trésors volés."),
-            ("Chapitre 4 — Le grand concert", "L'âne se place devant la fenêtre, le chien monte sur son dos, le chat sur le chien et le coq tout en haut ! Tous ensemble, ils poussent un cri si fort que les voleurs s'enfuient aussitôt !"),
-            ("Chapitre 5 — Une maison chaleureuse", "Les quatre amis s'installent paisiblement dans la maison, rendent les objets volés aux villageois et vivent heureux dans la solidarité."),
+            ("Chapitre 1 — La rencontre sur la route", "Un vieil âne gris qui a travaillé dur toute sa vie apprend que son maître ne veut plus le nourrir. Sans se décourager, il prépare son baluchon et décide de partir vers la grande ville de Brême : « Là-bas, je deviendrai musicien et je jouerai du luth ! »\nSur la route poussiéreuse, il rencontre un chien de chasse essoufflé, puis un vieux chat tigré assis sur un muret, et enfin un coq qui chante à pleins poumons sur une barrière. « Venez avec moi à Brême ! propose l'âne avec chaleur. Ensemble, nous formerons un bel orchestre ! »"),
+            ("Chapitre 2 — Une troupe unie", "Les quatre compagnons se mettent en marche côte à côte sous les grands chênes de la forêt. Quand l'âne porte les sacs de provisions, le chien monte la garde, le chat repère les bons sentiers dans l'obscurité et le coq veille depuis les hautes branches.\nAu lieu de se plaindre de leurs vieux jours, ils chantent et se racontent des histoires joyeuses. Leur amitié rend le long chemin beaucoup plus léger et agréable."),
+            ("Chapitre 3 — La maison dans les bois", "À la tombée de la nuit, le vent devient frais. Perché en haut d'un sapin, le coq aperçoit une petite lumière chaude qui brille au milieu des bois. Les quatre amis s'approchent silencieusement d'une maison en pierre.\nL'âne regarde par la fenêtre éclairée et chuchote à ses amis : « À l'intérieur se trouvent des brigands attablés autour d'un grand feu, en train de se partager des sacs de pièces d'or et des objets volés aux villageois ! »"),
+            ("Chapitre 4 — Le grand concert", "Il faut chasser ces voleurs et rendre les biens aux habitants ! Les quatre amis mettent au point un plan ingénieux. Sans faire de bruit, l'âne pose ses sabots sur le rebord de la fenêtre, le chien grimpe sur le dos de l'âne, le chat saute sur le dos du chien, et le coq se perche tout en haut sur la tête du chat !\nAu signal « Trois ! », ils poussent ensemble leur plus belle musique : l'âne brait, le chien aboie, le chat miaule et le coq chante de toutes ses forces ! Effrayés par ce vacarme gigantesque, les brigands s'enfuient dans la nuit et ne reviennent jamais."),
+            ("Chapitre 5 — Une maison chaleureuse", "Les quatre musiciens entrent alors dans la maison bien chauffée. Dès le lendemain matin, ils rapportent tous les coffres et les objets volés aux villageois reconnaissants.\nPour les remercier de leur courage, tout le village leur offre la maison des bois, où les quatre amis vivent paisiblement dans la solidarité et la musique."),
         ],
         "L'union et la solidarité font la force.",
         [("Âne", "حِمَارٌ", "Donkey"), ("Coq", "دِيكٌ", "Rooster"), ("Musique", "مُوسِيقَى", "Music"), ("Forêt", "غَابَةٌ", "Forest"), ("Union", "اتِّحَادٌ", "Unity"), ("Amitié", "صَدَاقَةٌ", "Friendship")],
@@ -161,27 +161,27 @@ def build_story_pages(st: tuple, start_pg: int) -> tuple[list[str], tuple[str, s
     else:
         img_html = f'<div class="tip-box"><b>Présentation :</b> {html.escape(summary)}</div>'
     ch1_2 = "".join(
-        f'<div class="chapter-card" style="padding:2.6mm 3.8mm; margin-bottom:2.4mm;"><div class="chapter-title">{html.escape(ct)}</div>'
-        + "".join(f'<p class="chapter-text" style="font-size:9.4pt; line-height:1.38; margin-bottom:1.2mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
+        f'<div class="chapter-card" style="padding:3.5mm 4.5mm; margin-bottom:3mm;"><div class="chapter-title">{html.escape(ct)}</div>'
+        + "".join(f'<p class="chapter-text" style="font-size:10.8pt; line-height:1.65; margin-bottom:2mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
         + "</div>"
         for ct, txt in chapters[:2]
     )
     p1_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">{ar}</span></div>
     {img_html}
-    {ch1_2}
+    <div style="display:flex; flex-direction:column; gap:2.5mm;">{ch1_2}</div>
     """
     p1 = make_page("BIBLIOTHÈQUE · MES GRANDES AVENTURES (3AP)", "Lecture CE2 (1/3)", p1_body, start_pg)
 
     ch3_5 = "".join(
-        f'<div class="chapter-card" style="padding:2.8mm 4mm; margin-bottom:2.8mm;"><div class="chapter-title">{html.escape(ct)}</div>'
-        + "".join(f'<p class="chapter-text" style="font-size:9.6pt; line-height:1.4; margin-bottom:1.4mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
+        f'<div class="chapter-card" style="padding:3.5mm 4.5mm; margin-bottom:3mm;"><div class="chapter-title">{html.escape(ct)}</div>'
+        + "".join(f'<p class="chapter-text" style="font-size:10.8pt; line-height:1.65; margin-bottom:2mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
         + "</div>"
         for ct, txt in chapters[2:]
     )
     p2_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)} — Suite et fin</h2><span class="sheet-title-ar ar">{ar}</span></div>
-    {ch3_5}
+    <div style="display:flex; flex-direction:column; gap:2.5mm;">{ch3_5}</div>
     """
     p2 = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture CE2 (2/3)", p2_body, start_pg + 1)
 
