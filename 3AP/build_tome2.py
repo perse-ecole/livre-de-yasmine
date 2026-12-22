@@ -113,20 +113,62 @@ STORIES_3AP = [
         [("Âne", "حِمَارٌ", "Donkey"), ("Coq", "دِيكٌ", "Rooster"), ("Musique", "مُوسِيقَى", "Music"), ("Forêt", "غَابَةٌ", "Forest"), ("Union", "اتِّحَادٌ", "Unity"), ("Amitié", "صَدَاقَةٌ", "Friendship")],
         [("Quels sont les quatre animaux de l'histoire ?", "L'âne, le chien, le chat et le coq."), ("Vers quelle ville voulaient-ils aller ?", "Brême."), ("Comment chassent-ils les bandits ?", "En montant les uns sur les autres et en criant ensemble.")],
     ),
+    (
+        "Tarzan, l'enfant de la jungle", "طَرْزَانُ فَتَى الْغَابَةِ",
+        "Recueilli tout petit dans une forêt tropicale, Tarzan grandit au milieu des animaux et apprend le respect de la nature, l'agilité et le courage.",
+        [
+            ("Chapitre 1 — Une cabane au cœur de la forêt", "Au bord d'une grande forêt tropicale où chantent les oiseaux multicolores, une famille construit une cabane en bois perchée près des grands arbres. Après une tempête en mer, le petit garçon reste seul dans cette nature immense mais accueillante.\nDes animaux doux et protecteurs veillent sur lui comme sur leur propre petit. L'enfant apprend vite à écouter le bruissement des feuilles, à reconnaître les fruits comestibles et à grimper avec agilité."),
+            ("Chapitre 2 — L'école des arbres et des lianes", "En grandissant, le jeune garçon surnommé Tarzan court aussi vite que le vent et se balance de branche en branche grâce aux lianes solides. Il connaît chaque sentier, chaque cascade et chaque clairière.\nIl parle aux éléphants sages, aide les oiseaux blessés et ne fait jamais de mal aux créatures de la forêt."),
+            ("Chapitre 3 — L'arrivée des explorateurs", "Un jour, des voyageurs curieux débarquent sur la plage pour étudier les plantes rares de la forêt. Parmi eux se trouve Jane, une jeune scientifique passionnée qui dessine les fleurs et les papillons dans son carnet.\nCaché derrière les grandes fougères, Tarzan observe ces nouveaux venus avec étonnement."),
+            ("Chapitre 4 — Le sauvetage près de la rivière", "Alors qu'un orage éclate soudain, Jane et son père s'égarent près d'une rivière agitée. Sans hésiter, Tarzan bondit des branches, les guide par un chemin sûr jusqu'à la colline et les met à l'abri."),
+            ("Chapitre 5 — L'amitié et les livres", "Pour le remercier, Jane apprend à Tarzan à lire les beaux livres qu'elle a apportés. Tarzan découvre ainsi les mots, l'écriture et les histoires du monde entier, tout en restant le gardien fidèle de sa forêt."),
+        ],
+        "La force physique n'est vraiment grande que lorsqu'elle s'unit à la bonté, au respect de la nature et au savoir.",
+        [("Jungle", "غَابَةٌ اسْتِوَائِيَّةٌ", "Jungle"), ("Liane", "نَبَاتٌ مُتَسَلِّقٌ", "Vine"), ("Agilité", "خِفَّةٌ", "Agility"), ("Explorateur", "مُسْتَكْشِفٌ", "Explorer"), ("Nature", "طَبِيعَةٌ", "Nature"), ("Protéger", "يَحْمِي", "Protect")],
+        [("Où grandit Tarzan ?", "Dans une grande forêt tropicale au milieu des animaux."), ("Qui lui apprend à lire ?", "Jane, la jeune scientifique."), ("Quelle qualité montre Tarzan pendant l'orage ?", "Le courage et l'entraide.")],
+    ),
+    (
+        "Hercule et les exploits du courage", "هِرَقْلُ وَبُطُولَاتُ الشَّجَاعَةِ",
+        "Dans la Grèce antique, le jeune Hercule accomplit des épreuves difficiles non seulement par sa force, mais surtout par son intelligence et sa persévérance.",
+        [
+            ("Chapitre 1 — La force maîtrisée", "Dans les récits de la Grèce antique, Hercule est célèbre pour sa force extraordinaire. Mais son sage maître lui rappelle chaque jour : « Une grande force sans maîtrise et sans bonté ne sert à rien. Le vrai héros protège les plus faibles. »"),
+            ("Chapitre 2 — L'énigme du lion de Némée", "Lors de sa première épreuve, Hercule doit calmer un lion géant qui effraie tout un village. Au lieu d'utiliser des armes inutiles, Hercule observe calmement le terrain, bloque l'issue d'une grotte et réussit à maîtriser l'animal pour ramener la paix."),
+            ("Chapitre 3 — Détourner la rivière (les écuries d'Augias)", "Un autre jour, on lui demande de nettoyer d'immenses écuries en une seule journée — une tâche impossible à la main ! Hercule réfléchit : il creuse un canal pour détourner deux rivières voisines. L'eau claire traverse les écuries et les nettoie en quelques heures !"),
+            ("Chapitre 4 — Le jardin des pommes d'or", "Pour sa dernière grande mission, Hercule voyage jusqu'aux montagnes lointaines pour rapporter trois pommes d'or. Grâce à sa politesse, sa patience et son respect envers les gardiens rencontrés en chemin, il accomplit sa mission sans violence."),
+            ("Chapitre 5 — La leçon du vrai héros", "De retour chez lui, Hercule est applaudi par tous. Il a compris que l'intelligence, la patience et le calme résolvent des problèmes que la force seule ne peut jamais vaincre."),
+        ],
+        "L'intelligence et la patience sont toujours plus puissantes que la force brute.",
+        [("Courage", "شَجَاعَةٌ", "Courage"), ("Rivière", "نَهْرٌ", "River"), ("Sagesse", "حِكْمَةٌ", "Wisdom"), ("Épreuve", "امْتِحَانٌ", "Trial"), ("Paix", "سَلَامٌ", "Peace"), ("Patience", "صَبْرٌ", "Patience")],
+        [("Comment Hercule nettoie-t-il les immenses écuries ?", "En détournant l'eau de deux rivières."), ("Quelle est sa dernière mission ?", "Rapporter trois pommes d'or."), ("Que nous apprend l'histoire d'Hercule ?", "Que l'intelligence et la patience valent mieux que la force brute.")],
+    ),
 ]
+
+
+STORY_IMGS_3AP = {
+    "Vingt mille lieues sous les mers": "story_nautilus.jpg",
+    "Heidi dans les montagnes": "story_heidi.jpg",
+    "Le Magicien d'Oz": "story_oz.jpg",
+    "Les Musiciens de Brême": "story_breme.jpg",
+}
 
 
 def build_story_pages(st: tuple, start_pg: int) -> tuple[list[str], tuple[str, str]]:
     title, ar, summary, chapters, moral, lex, qs = st
+    img_fn = STORY_IMGS_3AP.get(title)
+    img_html = ""
+    if img_fn and (ROOT / "assets" / "illustrations_3AP" / "tome2" / img_fn).exists():
+        img_html = f'<div class="story-banner" style="padding:2.5mm; margin-bottom:2.5mm;"><div class="story-banner-img" style="width:36mm; height:48mm;"><img src="../assets/illustrations_3AP/tome2/{img_fn}" alt="{html.escape(title)}" /></div><div class="story-meta"><p style="margin:0; font-size:9.6pt;"><b>Présentation :</b> {html.escape(summary)}</p></div></div>'
+    else:
+        img_html = f'<div class="tip-box"><b>Présentation :</b> {html.escape(summary)}</div>'
     ch1_2 = "".join(
-        f'<div class="chapter-card" style="padding:2.8mm 4mm; margin-bottom:2.8mm;"><div class="chapter-title">{html.escape(ct)}</div>'
-        + "".join(f'<p class="chapter-text" style="font-size:9.6pt; line-height:1.4; margin-bottom:1.4mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
+        f'<div class="chapter-card" style="padding:2.6mm 3.8mm; margin-bottom:2.4mm;"><div class="chapter-title">{html.escape(ct)}</div>'
+        + "".join(f'<p class="chapter-text" style="font-size:9.4pt; line-height:1.38; margin-bottom:1.2mm;">{html.escape(p)}</p>' for p in txt.split("\n"))
         + "</div>"
         for ct, txt in chapters[:2]
     )
     p1_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">{ar}</span></div>
-    <div class="tip-box"><b>Présentation :</b> {html.escape(summary)}</div>
+    {img_html}
     {ch1_2}
     """
     p1 = make_page("BIBLIOTHÈQUE · MES GRANDES AVENTURES (3AP)", "Lecture CE2 (1/3)", p1_body, start_pg)
