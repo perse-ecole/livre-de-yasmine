@@ -341,6 +341,7 @@
 
     <div class="view-tabs">
       <button class="view-tab active" onclick="switchView('reader', this)">📖 Feuilleter le livre</button>
+      <button class="view-tab" onclick="switchView('tracker', this)">⭐ Carnet de suivi (Yasmine)</button>
       <button class="view-tab" onclick="switchView('gallery', this)">🎨 Illustrations générées</button>
       <button class="view-tab" onclick="switchView('specs', this)">📋 Programme & Cahier des charges</button>
     </div>
@@ -361,6 +362,25 @@
         </div>
       </div>
       <iframe id="book-frame" class="book-frame" src="2AP/tome1_2ap.html"></iframe>
+    </section>
+
+    <!-- Carnet de suivi -->
+    <section class="panel" id="panel-tracker">
+      <div class="specs-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; color:var(--primary);">⭐ Carnet de Suivi de Yasmine (<span id="trk-level">2AP</span>)</h2>
+            <div style="font-size:0.9rem; color:var(--muted);">Coche les trimestres terminés pour gagner tes étoiles (sauvegardé automatiquement sur cet appareil).</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.3rem; font-weight:900; color:var(--accent);" id="trk-stars">0 / 15 ⭐</div>
+            <div style="width:180px; height:10px; background:#e2ecf5; border-radius:999px; overflow:hidden; margin-top:4px;">
+              <div id="trk-bar" style="width:0%; height:100%; background:var(--ok); transition:0.3s;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="trk-grid" class="specs-grid"></div>
+      </div>
     </section>
 
     <!-- Galerie -->
@@ -688,10 +708,17 @@
       const frame = document.getElementById("book-frame");
 
       if (book) {
+        const corrJump = book.jumps.find(([lbl]) => lbl.toLowerCase().includes("corrig"));
+        const corrBtn = corrJump
+          ? `<button class="btn btn-outline" onclick="jumpToPage(${corrJump[1]})">🔑 Corrigés (Parents)</button>`
+          : "";
         document.getElementById("main-desc").textContent = book.desc;
         actions.innerHTML = `
-          <a class="btn btn-primary" href="${book.pdf}" target="_blank">📄 Ouvrir le PDF A4</a>
-          <a class="btn btn-accent" href="${book.html}" target="_blank">🔍 Plein écran HTML</a>
+          <a class="btn btn-primary" href="${book.pdf}" target="_blank">📄 PDF A4</a>
+          <a class="btn btn-accent" href="${book.html}" target="_blank">🔍 Plein écran</a>
+          <button class="btn btn-outline" id="btn-eco" onclick="toggleEcoMode()">🌿 Mode Éco N&amp;B</button>
+          <button class="btn btn-outline" onclick="printBook()">🖨️ Imprimer</button>
+          ${corrBtn}
         `;
         actions.style.display = "flex";
         jumpWrap.innerHTML = book.jumps.map(([lbl, pg]) => `<button class="jump-btn" onclick="jumpToPage(${pg})">${lbl}</button>`).join("");
@@ -701,8 +728,61 @@
         document.getElementById("main-desc").textContent = "Ce tome est planifié dans le cahier des charges et sera généré prochainement.";
         actions.style.display = "none";
         jumpWrap.innerHTML = "";
-        frame.srcdoc = `<div style="font-family:Nunito,sans-serif;padding:40px;text-align:center;color:#1e5b88;"><h2>${currentLevel} — ${t.title}</h2><p>Ce tome n'a pas encore été généré. Revenez sur <b>2AP · Tome 1</b> ou <b>2AP · Tome 2</b> pour feuilleter les livres prêts !</p></div>`;
+        frame.srcdoc = `<div style="font-family:Nunito,sans-serif;padding:40px;text-align:center;color:#1e5b88;"><h2>${currentLevel} — ${t.title}</h2><p>Ce tome n'a pas encore été généré.</p></div>`;
       }
+      renderTracker();
+    }
+
+    let ecoActive = false;
+    function toggleEcoMode() {
+      ecoActive = !ecoActive;
+      const frame = document.getElementById("book-frame");
+      try {
+        frame.contentDocument.body.classList.toggle("eco-mode", ecoActive);
+      } catch (e) {}
+      const btn = document.getElementById("btn-eco");
+      if (btn) btn.style.background = ecoActive ? "#d4f5e1" : "#ffffff";
+    }
+
+    function printBook() {
+      const frame = document.getElementById("book-frame");
+      try {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+      } catch (e) {
+        alert("Utilisez le bouton PDF A4 pour imprimer.");
+      }
+    }
+
+    function renderTracker() {
+      const lbl = document.getElementById("trk-level");
+      const grid = document.getElementById("trk-grid");
+      if (!lbl || !grid) return;
+      lbl.textContent = currentLevel;
+      const saved = JSON.parse(localStorage.getItem("yasmine_tracker_v1") || "{}");
+      let doneCount = 0;
+      const total = TOMES.length * 3;
+      grid.innerHTML = TOMES.map(t => {
+        const checks = [1, 2, 3].map(tr => {
+          const k = `${currentLevel}-T${t.id}-TR${tr}`;
+          const checked = Boolean(saved[k]);
+          if (checked) doneCount++;
+          return `<label style="display:flex; align-items:center; gap:8px; margin:6px 0; cursor:pointer; font-weight:700;">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleTrack('${k}', this.checked)" />
+            Trimestre ${tr} ${checked ? "⭐" : ""}
+          </label>`;
+        }).join("");
+        return `<div class="spec-card"><h3>${t.title}</h3>${checks}</div>`;
+      }).join("");
+      document.getElementById("trk-stars").textContent = `${doneCount} / ${total} ⭐`;
+      document.getElementById("trk-bar").style.width = `${Math.round((doneCount / total) * 100)}%`;
+    }
+
+    function toggleTrack(key, val) {
+      const saved = JSON.parse(localStorage.getItem("yasmine_tracker_v1") || "{}");
+      saved[key] = val;
+      localStorage.setItem("yasmine_tracker_v1", JSON.stringify(saved));
+      renderTracker();
     }
 
     function switchView(name, btn) {

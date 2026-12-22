@@ -50,7 +50,7 @@ html, body {
 .page {
   width: 210mm;
   height: 297mm;
-  padding: 15mm 15mm 16mm 18mm;
+  padding: 15mm 15mm 16mm 20mm;
   position: relative;
   page-break-after: always;
   break-after: page;
@@ -58,6 +58,10 @@ html, body {
   background: #ffffff;
   display: flex;
   flex-direction: column;
+}
+
+.page.ar[style*="rtl"] {
+  padding: 15mm 20mm 16mm 15mm;
 }
 
 .page:last-child {
@@ -943,4 +947,37 @@ html, body {
     font-size: 15.5pt;
     line-height: 2.1;
   }
+}
+
+/* ===== MODE IMPRESSION ÉCO / N&B ===== */
+body.eco-mode,
+body.eco-mode .page,
+body.eco-mode .ex-card,
+body.eco-mode .tip-box,
+body.eco-mode .toc-group,
+body.eco-mode .lexicon-box,
+body.eco-mode .quran-card,
+body.eco-mode .chapter-card,
+body.eco-mode .math-pill,
+body.eco-mode .op-box,
+body.eco-mode .ans-card,
+body.eco-mode .trace-hero {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: #555555 !important;
+  box-shadow: none !important;
+}
+
+body.eco-mode .page-trimestre-pill,
+body.eco-mode .ex-num,
+body.eco-mode .cover-top-bar {
+  background: #222222 !important;
+  color: #ffffff !important;
+}
+
+body.eco-mode .sheet-title,
+body.eco-mode .toc-title,
+body.eco-mode .page-kicker,
+body.eco-mode .ar-story-title {
+  color: #111111 !important;
 }
