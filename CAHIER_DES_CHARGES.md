@@ -34,10 +34,9 @@ Chaque année scolaire (2AP, 3AP, 4AP, 5AP) suit exactement la même structure e
 
 ---
 
-## 3. Progression pédagogique (Programme algérien + niveau bilingue/école privée — T1, T2, T3)
+## 3. Progression pédagogique — « Collection d'enrichissement bilingue — Programme officiel algérien (MEN) + Parcours Bilingue (Mot de passe / Let's Go) »
 
-Contrairement à l'ébauche 2AP précédente (qui démarrait directement au 2e trimestre), **chaque niveau couvre obligatoirement les 3 trimestres (T1, T2, T3)**.  
-En **Français** et en **Anglais**, la collection adopte un **niveau bilingue / école privée** (plus exigeant que le programme public algérien), tandis que les **Mathématiques**, l'**Arabe**, l'**Éducation islamique** et l'**Éveil** suivent le socle du **programme officiel algérien** enrichi.
+**Règle d'or éditoriale** : **Zéro régression** (aucune notion de classe inférieure) et **zéro saut de classe** (aucune notion de classe supérieure). Chaque niveau couvre obligatoirement les **3 trimestres (T1, T2, T3)** dans le strict respect du programme officiel algérien (MEN), complété par le **Parcours Bilingue** (*Mot de passe* en Français, *Let's Go* en Anglais).
 
 ### Règles transversales des langues (2AP → 5AP)
 - **Langues d'enseignement (conformité école algérienne)** :
@@ -45,35 +44,35 @@ En **Français** et en **Anglais**, la collection adopte un **niveau bilingue / 
 - **Arabe** : **100 % vocalisé (تشكيل كامل)** en **2AP** et **3AP**, puis vocalisation partielle/guidée en **4AP** et **5AP**.
 - **Récits (Tome 2 & Tome 3)** : Chaque récit est accompagné d'un **mini-lexique trilingue (Arabe / Français / Anglais)** et de **questions de compréhension**.
 
-### Niveau 2AP *(Priorité 1 — Refonte complète de zéro)*
-- **Maths & Graphisme (Tome 1)** :
-  - *T1* : Révision & graphisme complet des chiffres **0 à 9** (et pas seulement 6 et 7), nombres de 0 à 69, comparaison, rangement, additions/soustractions sans retenue, tracés à la règle.
+### Niveau 2AP *(Priorité 1 — Programme officiel 2AP + Parcours Bilingue)*
+- **Maths & Renforcement 2AP (Tome 1)** :
+  - *T1* : **Révision rapide du graphisme 0–9 réduite à 2 pages** (notions acquises en Grande Section / 1AP), suivie de **8 pages de renforcement 2AP** (calcul mental, additions et soustractions posées avec retenue, petits problèmes 2AP), avec **mini-encadrés de vocabulaire bilingue (FR / AR)** sur les notions clés (*unités / الوحدات, dizaines / العشرات, alignement / الترصيف, retenue / الاحتفاظ*) pour aider aux compositions en arabe ; nombres de 0 à 69, comparaison, rangement, tracés à la règle.
   - *T2* : Nombres jusqu'à 99/100+, dizaines et unités, addition posée avec retenue, soustraction, longueurs (cm) et masses, figures géométriques de base.
   - *T3* : Nombres jusqu'à 999, introduction à la multiplication (tables de 2, 5, 10), lecture de l'heure, problèmes à 1 ou 2 étapes, 3 examens blancs (T1, T2, T3).
-- **Français & Aventures (Tome 2)** *(Niveau « Mot de passe CE1 »)* : Lecture fluide et sons complexes, les 10+ récits illustrés + fables + mini-lexique & compréhension, grammaire/conjugaison CE1 (phrase, nom/verbe/adjectif, présent/futur/imparfait de base, accords simples), production d'écrit courte.
+- **Français & Aventures (Tome 2)** *(Parcours Bilingue — « Mot de passe CE1 »)* : Lecture fluide et sons complexes, les 13 grands récits illustrés + fables + mini-lexique & compréhension, grammaire/conjugaison CE1 (phrase, nom/verbe/adjectif, présent/futur/imparfait de base, accords simples), production d'écrit courte.
 - **Arabe & Anglais (Tome 3)** :
   - *Arabe* : Textes courts 100 % vocalisés adaptés 2AP, compréhension, *al-madd*, *tanwin*, *shadda*, dictée préparée et écriture.
-  - *Anglais* *(Niveau « Let's Go 2 »)* : Salutations, école, famille, métiers, nourriture, pluriels, *present simple*, *can/can't*, *there is/are*, prépositions de lieu, heure, lectures simples (*My English Library*).
-- **Islam & Histoire (Tome 4)** : Petites sourates 100 % vocalisées (Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, Al-Fil, Al-Nasr, Al-Masad...), Année de l'Éléphant, Khadija (RA), Nouh (AS), les 5 piliers, ablutions, prière, Ramadan, Ibn al-Haytham.
+  - *Anglais* *(Parcours Bilingue — « Let's Go 2 »)* : Salutations, école, famille, métiers, nourriture, pluriels, *present simple*, *can/can't*, *there is/are*, prépositions de lieu, heure, lectures simples (*My English Library*).
+- **Islam & Découverte (Tome 4)** : Récits conservés en enrichissement (Sîra, Prophètes, Savants) + intégration des **sourates, hadiths et notions d'éducation civique du programme officiel de 2AP**, 5 piliers, ablutions, prière, Ramadan.
 - **Découverte & Jeux (Tome 5)** : Le vivant, les 5 sens, l'eau, la nutrition, l'Algérie (drapeau, wilayas, monuments), jeux progressifs.
 
-### Niveau 3AP *(Niveau bilingue : Français CE2 + Anglais « Let's Go 3 »)*
-- **Maths** : Nombres jusqu'à 9 999, multiplication posée, introduction à la division/partage, mesures (m, km, kg, L, durée), symétrie et angles droits.
-- **Français** : Niveau CE2 (types de phrases, groupes du nom, verbes 1er/2e/3e groupe au présent/futur/imparfait/passé composé), récits + mini-lexique + rédaction guidée.
-- **Arabe & Anglais** : Arabe 100 % vocalisé (nom, verbe, particule, phrase nominale/verbale, conjugaison de base) ; Anglais *Let's Go 3* (routines, comparatifs, passé simple de *be*, lieux, météo).
-- **Islam & Découverte** : Sourates niveau 3AP, récits (Ibrahim, Moussa, Abou Bakr), sciences (corps humain, plantes, matière), géographie de l'Algérie (reliefs, régions).
+### Niveau 3AP *(Programme officiel 3AP + Parcours Bilingue : Français CE2 + Anglais « Let's Go 3 »)*
+- **Maths** : Nombres jusqu'à **99 999**, **multiplication posée** et **initiation à la division**, mesures (m, km, kg, L, durée), symétrie et angles droits.
+- **Français (Parcours Bilingue — CE2)** : Types de phrases, groupes du nom, verbes 1er/2e/3e groupe au présent/futur/imparfait/passé composé, récits + mini-lexique + rédaction guidée.
+- **Arabe & Anglais** : Arabe 100 % vocalisé (lecture vocalisée + **début de la grammaire et orthographe officielle 3AP** : phrase verbale/nominale, temps des verbes, *ta marbouta / maftouha*) ; Anglais **Parcours Bilingue « Let's Go 3 »** (routines, comparatifs, passé simple de *be*, lieux, météo).
+- **Islam & Éveil / Histoire-Géo** : Sourates niveau 3AP, récits (Médine, Savants), sciences (corps humain, plantes, matière), **Repères, ma commune et ma wilaya**, **Histoire 3AP (frise chronologique, Antiquité / Numidie)** et **Éducation Civique**.
 
-### Niveau 4AP *(Niveau bilingue : Français CM1 + Anglais « Let's Go 4 »)*
-- **Maths** : Grands nombres (jusqu'aux millions), fractions simples et nombres décimaux, proportionnalité simple, périmètres et aires (carré, rectangle), triangles et cercles.
-- **Français** : Niveau CM1 (COD/COI, compléments circonstanciels, accords complexes, temps composés), récits riches + compréhension + production écrite.
-- **Arabe & Anglais** : Arabe à vocalisation guidée (rédaction de paragraphes, *hamza*, *ta marbouta/maftouha*) ; Anglais *Let's Go 4* (passé simple, futur *going to*, adverbes, lectures autonomes).
-- **Islam & Découverte** : Sourates niveau 4AP, Sîra (Médine), savants (Al-Khwarizmi, Al-Biruni), électricité, système solaire, histoire de l'Algérie (Antiquité → époque islamique).
+### Niveau 4AP *(Programme officiel 4AP + Parcours Bilingue : Français CM1 + Anglais « Let's Go 4 »)*
+- **Maths** : **Grands nombres (millions)** et **division (T1–T2)**, puis **initiation aux fractions et nombres décimaux (T3)**, proportionnalité simple, périmètres et aires (carré, rectangle), triangles et cercles.
+- **Français (Parcours Bilingue — CM1)** : COD/COI, compléments circonstanciels, accords complexes, temps composés, récits riches + compréhension + production écrite.
+- **Arabe & Anglais** : Arabe à vocalisation guidée (**initiation à l'I'rab / الإعراب dès la 4AP**, rédaction de paragraphes, *hamza*, *ta marbouta/maftouha*) ; Anglais **Parcours Bilingue « Let's Go 4 »** (passé simple, futur *going to*, adverbes, lectures autonomes).
+- **Islam & Découverte** : Sourates niveau 4AP, Sîra, savants (Al-Khwarizmi, Al-Biruni), électricité, système solaire, histoire de l'Algérie.
 
-### Niveau 5AP *(Niveau bilingue : Français CM2 + Anglais « Let's Go 5 » + Préparation CEM)*
-- **Maths** : Grands nombres et décimaux avancés, opérations sur fractions, pourcentages, vitesse/échelle, volumes et géométrie complète, problèmes multi-étapes + sujets types examen 5AP.
-- **Français** : Niveau CM2 (textes narratifs/descriptifs/informatifs, valeurs des temps, voix active/passive simple, rédaction structurée 8–12 lignes).
-- **Arabe & Anglais** : Arabe à vocalisation guidée (analyse grammaticale *i'rab* de base, rédaction complète) ; Anglais *Let's Go 5* (temps du passé/futur, modaux, projets et compréhension de textes).
-- **Islam & Découverte** : Sourates niveau 5AP, valeurs citoyennes et morales, corps humain avancé, écologie/énergie, histoire contemporaine de l'Algérie (Résistance et Indépendance), examens blancs complets.
+### Niveau 5AP *(Programme officiel 5AP + Parcours Bilingue : Français CM2 + Anglais « Let's Go 5 » + Préparation CEM)*
+- **Maths** : Grands nombres et décimaux avancés, opérations sur fractions, pourcentages, vitesse/échelle, volumes et géométrie complète, problèmes multi-étapes + **Évaluation des Acquis (تقييم المكتسبات) & Préparation CEM**.
+- **Français (Parcours Bilingue — CM2)** : Textes narratifs/descriptifs/informatifs, valeurs des temps, voix active/passive simple, rédaction structurée 8–12 lignes.
+- **Arabe & Anglais** : Arabe à vocalisation guidée (analyse grammaticale *i'rab*, rédaction complète) ; Anglais **Parcours Bilingue « Let's Go 5 »** (temps du passé/futur, modaux, projets et compréhension de textes).
+- **Islam & Découverte** : Sourates niveau 5AP, valeurs citoyennes et morales, corps humain avancé, écologie/énergie, histoire contemporaine de l'Algérie (Résistance et Indépendance), **Évaluation des Acquis (تقييم المكتسبات) & Préparation CEM**.
 
 ---
 

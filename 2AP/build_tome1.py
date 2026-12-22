@@ -54,41 +54,174 @@ def make_page(
     """
 
 
-def build_digit_page(digit: str, ar_label: str, guide: str, page_num: int) -> str:
-    rows = []
-    for r in range(7):
-        if r < 2:
-            cells = "".join(f'<span class="trace-model"><span class="trace-dot"></span>{digit}</span>' for _ in range(8))
-        elif r < 5:
-            cells = f'<span class="trace-model">{digit}</span>' + "".join(
-                f'<span class="trace-ghost">{digit}</span>' for _ in range(7)
+def build_graphisme_review_pages(start_pg: int) -> list[str]:
+    """2 pages de révision rapide du graphisme 0–9 (acquis en GS / 1AP)."""
+    groups = [
+        ("Révision rapide : chiffres 0 à 4", "مُرَاجَعَةُ الْأَرْقَامِ ٠ – ٤", DIGIT_GUIDES[:5]),
+        ("Révision rapide : chiffres 5 à 9", "مُرَاجَعَةُ الْأَرْقَامِ ٥ – ٩", DIGIT_GUIDES[5:]),
+    ]
+    pages: list[str] = []
+    for idx, (title, ar_title, items) in enumerate(groups):
+        pg = start_pg + idx
+        blocks = []
+        for digit, ar_lbl, guide in items:
+            cells = (
+                f'<span class="trace-model"><span class="trace-dot"></span>{digit}</span>'
+                + f'<span class="trace-model">{digit}</span>'
+                + "".join(f'<span class="trace-ghost">{digit}</span>' for _ in range(6))
             )
-        else:
-            cells = f'<span class="trace-model">{digit}</span><span class="trace-ghost">{digit}</span>'
-        rows.append(f'<div class="trace-row">{cells}</div>')
+            blocks.append(f"""
+            <div style="margin-bottom:2.5mm;">
+              <div style="display:flex; justify-content:space-between; font-size:9.2pt; font-weight:700; color:var(--tome-primary); margin-bottom:1mm;">
+                <span>Chiffre {digit} — {html.escape(guide)}</span>
+                <span class="ar" dir="rtl">{ar_lbl}</span>
+              </div>
+              <div class="trace-row">{cells}</div>
+            </div>
+            """)
+        body = f"""
+        <div class="sheet-title-row">
+          <h2 class="sheet-title">{title}</h2>
+          <span class="sheet-title-ar ar" dir="rtl">{ar_title}</span>
+        </div>
+        <div class="tip-box">
+          <strong>Révision rapide 2AP :</strong> Tu connais déjà les chiffres depuis la 1AP ! Trace-les proprement sur chaque ligne avant de passer au calcul mental et aux opérations.
+        </div>
+        {''.join(blocks)}
+        <div class="ex-card" style="margin-top:2mm;">
+          <div class="ex-head"><span class="ex-num">★</span><span class="ex-consigne">Écris les nombres manquants : &nbsp; 0 · ___ · 2 · ___ · 4 · 5 · ___ · 7 · ___ · 9</span></div>
+        </div>
+        """
+        pages.append(make_page("RÉVISION GRAPHISME · مُرَاجَعَةُ الْأَرْقَامِ", "Trimestre 1", body, pg))
+    return pages
 
-    body = f"""
-    <div class="sheet-title-row">
-      <h2 class="sheet-title">Graphisme : le chiffre {digit}</h2>
-      <span class="sheet-title-ar ar">{ar_label}</span>
-    </div>
-    <div class="trace-hero">
-      <div class="trace-big-digit">{digit}</div>
-      <div>
-        <div style="font-weight:800; color:var(--tome-primary); margin-bottom:2px;">Comment bien tracer le {digit} :</div>
-        <div style="font-size:9.8pt;">{html.escape(guide)}</div>
-      </div>
-    </div>
-    {''.join(rows)}
-    <div class="ex-card" style="margin-top:2mm;">
-      <div class="ex-head"><span class="ex-num">★</span><span class="ex-consigne">Défi rapide : entoure tous les chiffres {digit} dans la ligne, puis écris le nombre juste avant et juste après.</span></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5pt; font-weight:800; padding:1mm 2mm;">
-        <span>{(int(digit)+2)%10} &nbsp; {digit} &nbsp; {(int(digit)+5)%10} &nbsp; {digit} &nbsp; {(int(digit)+7)%10} &nbsp; {digit} &nbsp; {(int(digit)+1)%10}</span>
-        <span>Avant : <span class="blank"></span> &nbsp; <b>{digit}</b> &nbsp; Après : <span class="blank"></span></span>
-      </div>
+
+def _bilingual_vocab_box(terms: list[tuple[str, str]]) -> str:
+    pills = " &nbsp;|&nbsp; ".join(
+        f'<span><b>{html.escape(fr)}</b> = <span class="ar" dir="rtl">{ar}</span></span>'
+        for fr, ar in terms
+    )
+    return f"""
+    <div class="tip-box" style="margin-top:auto; border-left:4px solid var(--tome-accent); background:#fffaf0;">
+      <strong>📚 Lexique bilingue (FR / AR) :</strong> {pills}
     </div>
     """
-    return make_page("GRAPHISME & ÉCRITURE · أَكْتُبُ أَرْقَامِي", "Trimestre 1", body, page_num)
+
+
+def build_renforcement_2ap_pages(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
+    """8 pages de renforcement 2AP remplaçant les 8 pages de graphisme libérées."""
+    pages: list[str] = []
+    answers: list[tuple[str, str]] = []
+
+    specs = [
+        (
+            "Calcul mental rapide (compléments à 10 & doubles)",
+            "الْحِسَابُ الذِّهْنِيُّ السَّرِيعُ",
+            [("Calcul mental", "الْحِسَابُ الذِّهْنِيُّ"), ("Complément à 10", "الْمُكَمِّلُ إِلَى ١٠"), ("Double", "الضِّعْفُ")],
+            [("6 + 4 =", "10"), ("7 + 3 =", "10"), ("8 + 8 =", "16"), ("9 + 9 =", "18"), ("25 + 10 =", "35"), ("47 - 10 =", "37")],
+            [(14, 15, "+", 29), (23, 16, "+", 39), (38, 12, "-", 26), (49, 17, "-", 32)],
+            "Yasmine a 7 billes. Combien lui en manque-t-il pour en avoir 10 ?",
+            "3 billes",
+        ),
+        (
+            "Numération : Unités, Dizaines, Centaines",
+            "الْوَحَدَاتُ وَالْعَشَرَاتُ وَالْمِئَاتُ",
+            [("Unité", "الْوَحْدَةُ"), ("Dizaine", "الْعَشَرَةُ"), ("Centaine", "الْمِئَةُ"), ("Alignement", "التَّرْصِيفُ")],
+            [("3 d + 5 u =", "35"), ("6 d + 8 u =", "68"), ("1 c + 2 d =", "120"), ("40 + 7 =", "47"), ("80 + 9 =", "89"), ("200 + 30 + 4 =", "234")],
+            [(24, 15, "+", 39), (32, 26, "+", 58), (57, 23, "-", 34), (68, 14, "-", 54)],
+            "Quel nombre contient 5 dizaines et 9 unités ?",
+            "59",
+        ),
+        (
+            "Addition posée sans et avec retenue (1/2)",
+            "الْجَمْعُ الْعَمُودِيُّ بِدُونِ وَبِالِاحْتِفَاظِ",
+            [("Addition", "الْجَمْعُ"), ("Retenue", "الِاحْتِفَاظُ"), ("Somme", "الْمَجْمُوعُ")],
+            [("18 + 5 =", "23"), ("27 + 6 =", "33"), ("35 + 8 =", "43"), ("49 + 4 =", "53"), ("56 + 7 =", "63"), ("64 + 9 =", "73")],
+            [(27, 15, "+", 42), (38, 24, "+", 62), (46, 19, "+", 65), (54, 28, "+", 82)],
+            "Dans une classe de 2AP, il y a 18 filles et 16 garçons. Combien d'élèves en tout ?",
+            "34 élèves",
+        ),
+        (
+            "Addition posée avec retenue : entraînement (2/2)",
+            "تَدْرِيبٌ عَلَى الْجَمْعِ بِالِاحْتِفَاظِ",
+            [("Poser l'opération", "وَضْعُ الْعَمَلِيَّةِ"), ("Aligner les unités", "تَرْصِيفُ الْوَحَدَاتِ")],
+            [("19 + 11 =", "30"), ("28 + 12 =", "40"), ("37 + 13 =", "50"), ("45 + 25 =", "70"), ("120 + 30 =", "150"), ("240 + 50 =", "290")],
+            [(47, 36, "+", 83), (58, 29, "+", 87), (136, 48, "+", 184), (245, 137, "+", 382)],
+            "Amine achète un cahier à 45 DA et un crayon à 28 DA. Combien paie-t-il ?",
+            "73 DA",
+        ),
+        (
+            "Soustraction posée (sans et avec échange) (1/2)",
+            "الطَّرْحُ الْعَمُودِيُّ",
+            [("Soustraction", "الطَّرْحُ"), ("Différence", "الْفَرْقُ"), ("Échange / Retenue", "الِاسْتِلَافُ")],
+            [("15 - 6 =", "9"), ("20 - 8 =", "12"), ("34 - 10 =", "24"), ("45 - 20 =", "25"), ("52 - 5 =", "47"), ("60 - 15 =", "45")],
+            [(48, 23, "-", 25), (67, 35, "-", 32), (42, 17, "-", 25), (53, 28, "-", 25)],
+            "Yasmine a 42 images. Elle en donne 17 à sa sœur. Combien lui en reste-t-il ?",
+            "25 images",
+        ),
+        (
+            "Soustraction posée : entraînement & vérification (2/2)",
+            "التَّحَقُّقُ مِنَ الطَّرْحِ",
+            [("Vérifier", "التَّحَقُّقُ"), ("Reste", "الْبَاقِي"), ("Égalité", "الْمُسَاوَاةُ")],
+            [("30 - 12 =", "18"), ("50 - 24 =", "26"), ("70 - 35 =", "35"), ("80 - 19 =", "61"), ("90 - 45 =", "45"), ("100 - 25 =", "75")],
+            [(74, 38, "-", 36), (81, 46, "-", 35), (92, 57, "-", 35), (165, 48, "-", 117)],
+            "Un marchand a 74 oranges. Il en vend 38 le matin. Combien en reste-t-il ?",
+            "36 oranges",
+        ),
+        (
+            "Petits problèmes de 2AP (1/2)",
+            "مَشَاكِلُ رِيَاضِيَّةٌ (١/٢)",
+            [("Énoncé", "نَصُّ الْمَسْأَلَةِ"), ("Question", "السُّؤَالُ"), ("Réponse", "الْجَوَابُ")],
+            [("12 + 8 =", "20"), ("24 + 6 =", "30"), ("35 - 5 =", "30"), ("48 + 12 =", "60"), ("65 - 15 =", "50"), ("90 + 10 =", "100")],
+            [(36, 27, "+", 63), (54, 19, "-", 35), (48, 25, "+", 73), (82, 34, "-", 48)],
+            "Maman achète 24 pommes rouges et 18 pommes vertes. Combien de pommes a-t-elle achetées ?",
+            "42 pommes",
+        ),
+        (
+            "Petits problèmes de 2AP & Bilan calcul mental (2/2)",
+            "مَشَاكِلُ رِيَاضِيَّةٌ وَحَصِيلَةٌ (٢/٢)",
+            [("Total", "الْمَجْمُوعُ الْكُلِّيُّ"), ("Dépense", "الْمَصْرُوفُ"), ("Monnaie rendue", "الْبَاقِي")],
+            [("15 + 15 =", "30"), ("25 + 25 =", "50"), ("50 + 50 =", "100"), ("300 + 200 =", "500"), ("450 - 50 =", "400"), ("100 - 40 =", "60")],
+            [(125, 68, "+", 193), (240, 85, "-", 155), (147, 56, "+", 203), (300, 125, "-", 175)],
+            "Karim a 80 DA. Il achète un jus à 35 DA et un gâteau à 25 DA. Combien lui reste-t-il ?",
+            "20 DA",
+        ),
+    ]
+
+    for idx, (title, ar_title, vocab, mental, ops_list, pb_txt, pb_ans) in enumerate(specs):
+        pg = start_pg + idx
+        pills = "".join(f'<div class="math-pill"><span>{html.escape(q)}</span><span class="blank"></span></div>' for q, _ in mental)
+        ops = "".join(f'<div class="op-box"><div>{x}</div><div>{op} {y}</div><div class="op-line">&nbsp;</div></div>' for x, y, op, _ in ops_list)
+        body = f"""
+        <div class="sheet-title-row">
+          <h2 class="sheet-title">{html.escape(title)}</h2>
+          <span class="sheet-title-ar ar" dir="rtl">{ar_title}</span>
+        </div>
+        <div class="ex-card">
+          <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Calcul mental rapide (écris le résultat sans poser) :</span></div>
+          <div class="grid-3">{pills}</div>
+        </div>
+        <div class="ex-card">
+          <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Calcule les opérations posées (aligne bien les unités sous les unités) :</span></div>
+          <div class="grid-4">{ops}</div>
+        </div>
+        <div class="ex-card">
+          <div class="ex-head"><span class="ex-num">3</span><span class="ex-consigne">Problème guidé :</span></div>
+          <p style="margin:0 0 2mm 0; font-size:10pt;">{html.escape(pb_txt)}</p>
+          <div class="work-area" style="height:24mm;"></div>
+          <div style="margin-top:2mm; font-weight:700; font-size:9.8pt;">Réponse : <span class="blank" style="min-width:45mm;"></span></div>
+        </div>
+        {_bilingual_vocab_box(vocab)}
+        """
+        pages.append(make_page("RENFORCEMENT 2AP · تَقْوِيَةٌ", "Trimestre 1", body, pg))
+        ans_str = (
+            "Mental : " + ", ".join(a for _, a in mental)
+            + " | Op. : " + ", ".join(str(res) for _, _, _, res in ops_list)
+            + f" | Pb : {pb_ans}"
+        )
+        answers.append((f"p.{pg} ({title})", ans_str))
+
+    return pages, answers
 
 
 def build_t1_sheets(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
@@ -466,7 +599,7 @@ def main() -> None:
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome1.jpg')}" alt="Yasmine étudiant les mathématiques" />
         </div>
-        <p class="cover-desc">Graphisme complet des chiffres 0 à 9, 60 fiches progressives sur toute l'année, 3 examens blancs trimestriels, cahier ligné et corrigés complets.</p>
+        <p class="cover-desc">Révision rapide des chiffres 0 à 9 (2 pages), renforcement calcul mental &amp; opérations posées avec lexique FR/AR, 60 fiches progressives T1–T3, 3 examens blancs, cahier ligné et corrigés.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>
@@ -499,7 +632,7 @@ def main() -> None:
         <div class="section-objectives">
           <h4>Au programme de ce trimestre :</h4>
           <ul>
-            <li>Tracer parfaitement les 10 chiffres de <b>0 à 9</b></li>
+            <li>Réviser rapidement le tracé des chiffres de <b>0 à 9</b> (2 pages) et renforcer le calcul mental</li>
             <li>Lire, écrire, comparer et ranger les nombres de <b>0 à 69</b></li>
             <li>Maîtriser les compléments à 10, doubles et additions/soustractions sans retenue</li>
           </ul>
@@ -513,9 +646,15 @@ def main() -> None:
     pg += 1
 
     pg_graph_start = pg
-    for digit, ar_lbl, guide in DIGIT_GUIDES:
-        pages.append(build_digit_page(digit, ar_lbl, guide, pg))
-        pg += 1
+    graph_pages = build_graphisme_review_pages(pg)
+    pages.extend(graph_pages)
+    pg += len(graph_pages)
+
+    pg_renf_start = pg
+    renf_pages, renf_ans = build_renforcement_2ap_pages(pg)
+    pages.extend(renf_pages)
+    all_answers.extend(renf_ans)
+    pg += len(renf_pages)
 
     pg_s1_start = pg
     s1_pages, s1_ans = build_t1_sheets(pg)
@@ -614,7 +753,8 @@ def main() -> None:
     <p class="toc-intro">Toute ton année de Mathématiques et d'Écriture, du 1er au 3e trimestre, avec les corrigés à la fin.</p>
     <div class="toc-group">
       <div class="toc-group-title"><span>Trimestre 1 · Premiers pas & Nombres de 0 à 69</span><span>p. {pg_t1_start}</span></div>
-      <div class="toc-row"><span>Graphisme complet : les chiffres de 0 à 9 (10 fiches)</span><span class="toc-pg">p. {pg_graph_start}</span></div>
+      <div class="toc-row"><span>Révision rapide Graphisme 0–9 (2 fiches)</span><span class="toc-pg">p. {pg_graph_start}</span></div>
+      <div class="toc-row"><span>Renforcement 2AP : Calcul mental, Opérations posées &amp; Problèmes + Lexique FR/AR (8 fiches)</span><span class="toc-pg">p. {pg_renf_start}</span></div>
       <div class="toc-row"><span>Mathématiques Série 1 (20 fiches progressives T1)</span><span class="toc-pg">p. {pg_s1_start}</span></div>
     </div>
     <div class="toc-group">
