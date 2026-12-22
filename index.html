@@ -356,7 +356,7 @@
           <button class="jump-btn" onclick="jumpToPage(1)">Couverture</button>
           <button class="jump-btn" onclick="jumpToPage(2)">Sommaire</button>
           <button class="jump-btn" onclick="jumpToPage(3)">Trimestre 1 (0–69)</button>
-          <button class="jump-btn" onclick="jumpToPage(4)">Graphisme 0–9</button>
+          <button class="jump-btn" onclick="jumpToPage(4)">Révision 0–9 &amp; Renforcement</button>
           <button class="jump-btn" onclick="jumpToPage(34)">Trimestre 2 (100, DA)</button>
           <button class="jump-btn" onclick="jumpToPage(55)">Trimestre 3 (999, ×)</button>
           <button class="jump-btn" onclick="jumpToPage(76)">Examens blancs</button>
@@ -394,7 +394,7 @@
         </div>
         <div class="art-card">
           <img src="assets/illustrations_2AP/tome1/t1_ouverture.jpg" alt="Ouverture Trimestre 1" />
-          <div class="art-card-body"><strong>Ouverture Trimestre 1</strong><br/>Tracé des chiffres 0 à 9, boulier et formes simples.</div>
+          <div class="art-card-body"><strong>Ouverture Trimestre 1</strong><br/>Révision chiffres 0–9, calcul mental et opérations posées.</div>
         </div>
         <div class="art-card">
           <img src="assets/illustrations_2AP/tome1/t2_ouverture.jpg" alt="Ouverture Trimestre 2" />
@@ -576,34 +576,44 @@
         ]
       },
       "3AP-1": {
-        desc: "54 pages A4 : 45 fiches Maths 3AP (0–9 999, × posée, ÷ partage, périmètres, durées), 3 examens blancs & corrigés.",
+        desc: "54 pages A4 : 45 fiches Maths 3AP (jusqu'à 99 999, × posée, initiation ÷, périmètres, durées, lexique FR/AR), 3 examens blancs & corrigés.",
         html: "3AP/tome1_3ap.html",
         pdf: "3AP/Tome1_3AP_Mathematiques_et_Geometrie.pdf",
-        jumps: [["Couverture", 1], ["Sommaire", 2], ["T1 (9 999)", 3], ["T2 (×, Périmètres)", 18], ["T3 (÷, Durées)", 33], ["Examens", 48], ["Corrigés", 51]]
+        pdfImprimeur: "3AP/imprimeur/Tome1_3AP_Interieur_Imprimeur.pdf",
+        pdfCorriges: "3AP/imprimeur/Tome1_3AP_Corriges_Parents.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["T1 (99 999)", 3], ["T2 (×, Périmètres)", 18], ["T3 (÷, Durées)", 33], ["Examens", 48], ["Corrigés", 51]]
       },
       "3AP-2": {
-        desc: "47 pages A4 : 6 grands récits immersifs + lexique trilingue, 24 fiches Français niveau CE2 (T1–T3) & corrigés.",
+        desc: "47 pages A4 : 6 grands récits immersifs + lexique trilingue, 24 fiches Français CE2 (Parcours Bilingue T1–T3) & corrigés.",
         html: "3AP/tome2_3ap.html",
         pdf: "3AP/Tome2_3AP_Mes_grandes_aventures.pdf",
+        pdfImprimeur: "3AP/imprimeur/Tome2_3AP_Interieur_Imprimeur.pdf",
+        pdfCorriges: "3AP/imprimeur/Tome2_3AP_Corriges_Parents.pdf",
         jumps: [["Couverture", 1], ["Sommaire", 2], ["Nautilus", 3], ["Heidi", 6], ["Français CE2", 21], ["Corrigés", 45]]
       },
       "3AP-3": {
-        desc: "72 -> 41 pages A4 : 6 récits arabes 100 % vocalisés, 12 fiches grammaire arabe 3AP, 6 stories & 12 worksheets Let's Go 3 + corrigés.",
+        desc: "41 pages A4 : 6 récits arabes 100 % vocalisés, 12 fiches grammaire/orthographe arabe 3AP, 6 stories & 12 worksheets Let's Go 3 (Parcours Bilingue) + corrigés.",
         html: "3AP/tome3_3ap.html",
         pdf: "3AP/Tome3_3AP_Arabe_et_Anglais.pdf",
+        pdfImprimeur: "3AP/imprimeur/Tome3_3AP_Interieur_Imprimeur.pdf",
+        pdfCorriges: "3AP/imprimeur/Tome3_3AP_Corriges_Parents.pdf",
         jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits Arabe", 3], ["Grammaire Arabe", 9], ["English 3AP", 21], ["Let's Go 3", 27], ["Corrigés", 39]]
       },
       "3AP-4": {
-        desc: "24 pages A4 (100 % arabe vocalisé) : 6 sourates 3AP, 8 récits (Médine, Savants), 6 leçons pratiques & corrigés.",
+        desc: "28 pages A4 (100 % arabe vocalisé) : Programme Islam 3AP (6 sourates), 8 récits, Repères/Commune/Wilaya, Histoire 3AP (Antiquité/Numidie) & Éducation civique.",
         html: "3AP/tome4_3ap.html",
         pdf: "3AP/Tome4_3AP_Mon_Islam_et_son_histoire.pdf",
-        jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran", 3], ["Récits & Savants", 9], ["Pratique", 17], ["Corrigés", 23]]
+        pdfImprimeur: "3AP/imprimeur/Tome4_3AP_Interieur_Imprimeur.pdf",
+        pdfCorriges: "3AP/imprimeur/Tome4_3AP_Corriges_Parents.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran", 3], ["Récits & Savants", 9], ["Commune/Wilaya & Histoire", 17], ["Corrigés", 27]]
       },
       "3AP-5": {
-        desc: "16 pages A4 : Sciences 3AP, Géographie & Histoire de l'Algérie, Sudokus, Diplôme 3AP & corrigés.",
+        desc: "16 pages A4 : Sciences 3AP, Découvertes, Sudokus, Diplôme 3AP & corrigés.",
         html: "3AP/tome5_3ap.html",
         pdf: "3AP/Tome5_3AP_Je_decouvre_je_joue_je_cree.pdf",
-        jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 3AP", 3], ["Algérie", 9], ["Jeux", 13], ["Diplôme 3AP", 15], ["Corrigés", 16]]
+        pdfImprimeur: "3AP/imprimeur/Tome5_3AP_Interieur_Imprimeur.pdf",
+        pdfCorriges: "3AP/imprimeur/Tome5_3AP_Corriges_Parents.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 3AP", 3], ["Découvertes", 9], ["Jeux", 13], ["Diplôme 3AP", 15], ["Corrigés", 16]]
       },
       "4AP-1": {
         desc: "38 pages A4 : 30 fiches Maths 4AP (millions, fractions, décimaux, proportionnalité, aires), 3 examens blancs & corrigés.",

@@ -44,7 +44,7 @@ def main() -> None:
         <h2 class="cover-subtitle">Je découvre, je joue, je crée (3AP)</h2>
         <div class="cover-badges">
           <span class="badge">Sciences 3AP</span>
-          <span class="badge">Géographie de l'Algérie</span>
+          <span class="badge">Découvertes & Nature 3AP</span>
           <span class="badge badge-accent">Jeux, Diplôme & Corrigés</span>
         </div>
         <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
@@ -88,19 +88,19 @@ def main() -> None:
 
     pg_alg = pg
     geo = [
-        ("Les reliefs d'Algérie : Atlas Tellien & Atlas Saharien", "Au nord s'étendent les montagnes de l'Atlas Tellien (Djurdjura, Aurès), puis les Hauts-Plateaux, puis l'Atlas Saharien.", "Cite deux grands massifs montagneux d'Algérie.", "Le Djurdjura, les Aurès, le Hoggar."),
-        ("Les cours d'eau et chotts d'Algérie", "Le plus long fleuve d'Algérie est l'Oued Chéliff (~725 km). Les Hauts-Plateaux abritent de grands chotts (Chott Ech Chergui, Chott Melrhir).", "Quel est le plus long fleuve d'Algérie ?", "L'Oued Chéliff."),
-        ("Les ressources naturelles d'Algérie", "Agriculture (blé, agrumes de la Mitidja, olives de Kabylie, dattes de Biskra) et ressources du sous-sol (Hassi Messaoud, Hassi R'Mel).", "Où cultive-t-on les célèbres dattes Deglet Nour ?", "Dans les oasis (Biskra, Oued Souf...)."),
-        ("Histoire ancienne de l'Algérie (Numidie)", "Dans l'Antiquité, notre terre s'appelait la Numidie, avec des rois célèbres comme Massinissa et Jugurtha, et des cités comme Cirta (Constantine) et Tipaza.", "Comment s'appelait Constantine dans l'Antiquité ?", "Cirta."),
+        ("Les paysages de ma commune et de ma wilaya", "Autour de notre école, on observe des quartiers, des champs, des collines ou la mer. Savoir se repérer avec les 4 points cardinaux aide à lire un plan.", "Cite deux paysages ou repères proches de ton école.", "Réponse libre (quartier, parc, colline, rue...)."),
+        ("Protéger l'eau et les forêts autour de nous", "L'eau potable est précieuse : on ferme le robinet quand on se brosse les dents et on ne jette jamais de déchets dans la nature ou les forêts.", "Donne deux gestes simples pour économiser l'eau à la maison.", "Fermer le robinet, réparer les fuites, arroser le soir."),
+        ("L'artisanat et le patrimoine de ma région", "En Algérie, chaque région possède un savoir-faire : poterie, tissage de tapis, dinanderie en cuivre ou travail du bois et du cuir.", "Cite un objet d'artisanat traditionnel algérien.", "La poterie, le tapis traditionnel, les bijoux d'argent."),
+        ("Les animaux et leur milieu de vie", "Chaque animal vit dans un milieu adapté : le fennec dans le désert, l'aigle en montagne, la cigogne près des plaines humides.", "Où vit le fennec ?", "Dans le désert (Sahara)."),
     ]
     for title, tip, q, a in geo:
         body = f"""
-        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">تَارِيخُ وَجُغْرَافْيَا الْجَزَائِرِ</span></div>
+        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">الِاكْتِشَافُ وَالْبِيئَةُ</span></div>
         <div class="tip-box"><b>Découverte :</b> {html.escape(tip)}</div>
         <div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">{html.escape(q)}</span></div><div class="work-area" style="min-height:42mm;">Réponse :</div></div>
         """
-        pages.append(make_page("HISTOIRE & GÉOGRAPHIE · ALGÉRIE", "3AP", body, pg))
-        all_answers.append((f"Algérie: {title} (p.{pg})", a))
+        pages.append(make_page("DÉCOUVERTES & NATURE · 3AP", "3AP", body, pg))
+        all_answers.append((f"Découverte: {title} (p.{pg})", a))
         pg += 1
 
     pg_games = pg
@@ -148,9 +148,9 @@ def main() -> None:
     toc_body = f"""
     <h2 class="toc-title">Sommaire — Tome 5 (3AP)</h2>
     <div class="toc-group">
-      <div class="toc-group-title"><span>Sciences, Histoire-Géo Algérie & Jeux</span><span>p. {pg_sci}</span></div>
+      <div class="toc-group-title"><span>Sciences, Découvertes &amp; Jeux</span><span>p. {pg_sci}</span></div>
       <div class="toc-row"><span>6 fiches de Sciences 3AP (respiration, digestion, cycle de l'eau, énergie, espace)</span><span class="toc-pg">p. {pg_sci}</span></div>
-      <div class="toc-row"><span>4 fiches Histoire & Géographie de l'Algérie (reliefs, Oued Chéliff, Numidie)</span><span class="toc-pg">p. {pg_alg}</span></div>
+      <div class="toc-row"><span>4 fiches Découvertes, Environnement &amp; Patrimoine (3AP)</span><span class="toc-pg">p. {pg_alg}</span></div>
       <div class="toc-row"><span>Jeux de logique (Sudokus 3AP)</span><span class="toc-pg">p. {pg_games}</span></div>
       <div class="toc-row"><span>Diplôme officiel 3AP & Corrigés</span><span class="toc-pg">p. {pg_dip}</span></div>
     </div>

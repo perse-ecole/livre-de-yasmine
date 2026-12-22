@@ -31,15 +31,15 @@ def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:
 def build_sheets(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
     """45 fiches progressives 3AP (15 T1, 15 T2, 15 T3) conformes au programme algérien."""
     themes = [
-        # T1 (0 - 999, puis 1000 - 9999)
+        # T1 (0 - 999, puis 1 000 - 99 999)
         ("Trimestre 1", "Révision : les nombres jusqu'à 999", "مُرَاجَعَةُ الْأَعْدَادِ حَتَّى ٩٩٩", "Décompose : 748 = 700 + 40 + 8.", 320),
-        ("Trimestre 1", "Le millier (1 000) et les grands nombres", "الْأَلْفُ (١٠٠٠)", "10 centaines font 1 millier = 1 000.", 1000),
-        ("Trimestre 1", "Lire et écrire jusqu'à 9 999", "الْأَعْدَادُ حَتَّى ٩٩٩٩", "4 528 = 4 milliers + 5 centaines + 2 dizaines + 8 unités.", 2400),
-        ("Trimestre 1", "Comparer et ranger jusqu'à 9 999", "الْمُقَارَنَةُ وَالتَّرْتِيبُ", "Compare d'abord les milliers, puis les centaines, dizaines, unités.", 3150),
-        ("Trimestre 1", "Encadrer à la centaine et au millier", "الْحَصْرُ", "2 000 < 2 450 < 3 000.", 2450),
-        ("Trimestre 1", "Addition posée à 4 chiffres", "الْجَمْعُ الْعَمُودِيُّ", "Aligne bien unités, dizaines, centaines et milliers !", 1340),
-        ("Trimestre 1", "Soustraction posée à 4 chiffres", "الطَّرْحُ الْعَمُودِيُّ", "Vérifie chaque soustraction par l'addition inverse.", 2850),
-        ("Trimestre 1", "Calcul mental : +10, +100, +1 000", "الْحِسَابُ الذِّهْنِيُّ", "Pour ajouter 1 000, augmente le chiffre des milliers de 1.", 4120),
+        ("Trimestre 1", "Le millier (1 000) et la dizaine de mille (10 000)", "الْأَلْفُ وَعَشَرَةُ آلَافٍ", "10 centaines = 1 millier (1 000) ; 10 milliers = 10 000.", 10000),
+        ("Trimestre 1", "Lire et écrire jusqu'à 99 999", "الْأَعْدَادُ حَتَّى ٩٩٩٩٩", "45 280 = 45 milliers + 2 centaines + 8 dizaines.", 24500),
+        ("Trimestre 1", "Comparer et ranger jusqu'à 99 999", "الْمُقَارَنَةُ وَالتَّرْتِيبُ", "Compare d'abord les dizaines de mille, puis les milliers, centaines, dizaines, unités.", 31500),
+        ("Trimestre 1", "Encadrer au millier et à la dizaine de mille", "الْحَصْرُ", "20 000 < 24 500 < 30 000.", 24500),
+        ("Trimestre 1", "Addition posée jusqu'à 99 999", "الْجَمْعُ الْعَمُودِيُّ", "Aligne bien unités, dizaines, centaines, milliers et dizaines de mille !", 13400),
+        ("Trimestre 1", "Soustraction posée jusqu'à 99 999", "الطَّرْحُ الْعَمُودِيُّ", "Vérifie chaque soustraction par l'addition inverse.", 28500),
+        ("Trimestre 1", "Calcul mental : +100, +1 000, +10 000", "الْحِسَابُ الذِّهْنِيُّ", "Pour ajouter 10 000, augmente le chiffre des dizaines de mille de 1.", 41200),
         ("Trimestre 1", "Mesures de longueurs : m, dm, cm, mm", "قِيَاسُ الْأَطْوَالِ", "1 m = 100 cm ; 1 cm = 10 mm.", 150),
         ("Trimestre 1", "Le kilomètre (km) et le mètre (m)", "الْكِيلُومِتْرُ وَالْمِتْرُ", "1 km = 1 000 m.", 1200),
         ("Trimestre 1", "Droites perpendiculaires et angle droit", "الزَّاوِيَةُ الْقَائِمَةُ", "Utilise l'équerre pour vérifier si un angle est droit.", 210),
@@ -77,8 +77,8 @@ def build_sheets(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
         ("Trimestre 3", "Problèmes à 2 ou 3 étapes (2)", "مَشَاكِلُ مُتَعَدِّدَةُ الْخُطُوَاتِ", "Vérifie toujours si ta réponse est logique.", 620),
         ("Trimestre 3", "Calcul rapide : les 4 opérations", "الْحِسَابُ السَّرِيعُ", "Entraîne-toi sur +, -, × et ÷.", 750),
         ("Trimestre 3", "Défis logiques de mathématiques", "تَحَدِّيَاتُ الذَّكَاءِ", "Réfléchis bien avant de poser le crayon !", 810),
-        ("Trimestre 3", "Révision générale 3AP (1)", "مُرَاجَعَةٌ شَامِلَةٌ", "Nombres jusqu'à 9 999 et géométrie.", 1950),
-        ("Trimestre 3", "Révision générale 3AP (2)", "مُرَاجَعَةٌ شَامِلَةٌ", "Mesures, durées et problèmes.", 2750),
+        ("Trimestre 3", "Révision générale 3AP (1)", "مُرَاجَعَةٌ شَامِلَةٌ", "Nombres jusqu'à 99 999 et géométrie.", 19500),
+        ("Trimestre 3", "Révision générale 3AP (2)", "مُرَاجَعَةٌ شَامِلَةٌ", "Mesures, durées, multiplication, division et problèmes.", 27500),
     ]
 
     pages = []
@@ -117,11 +117,14 @@ def build_sheets(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
           <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Pose et calcule</span></div>
           <div class="grid-4">{op_boxes}</div>
         </div>
-        <div class="ex-card" style="margin-bottom:0;">
+        <div class="ex-card" style="margin-bottom:2mm;">
           <div class="ex-head"><span class="ex-num">3</span><span class="ex-consigne">Problème</span></div>
           <div class="problem-box">Yasmine achète {n_cahiers} cahiers à {prix} DA l'unité pour la rentrée. Combien paie-t-elle en tout ?
-            <div class="work-area" style="min-height:20mm;">Opération et réponse :</div>
+            <div class="work-area" style="min-height:18mm;">Opération et réponse :</div>
           </div>
+        </div>
+        <div class="tip-box" style="margin-bottom:0; font-size:8.8pt; border-left:4px solid var(--tome-accent); background:#fffaf0;">
+          <b>📚 Lexique FR / AR :</b> Dizaine de mille = <span class="ar" dir="rtl">عَشَرَةُ آلَافٍ</span> · Multiplication = <span class="ar" dir="rtl">الضَّرْبُ</span> · Division = <span class="ar" dir="rtl">الْقِسْمَةُ</span> · Périmètre = <span class="ar" dir="rtl">الْمُحِيطُ</span>
         </div>
         """
         pages.append(make_page("MATHÉMATIQUES · 3AP", trim, body, pg))
@@ -197,7 +200,7 @@ def main() -> None:
         <h2 class="cover-subtitle">Mathématiques & Géométrie (3AP)</h2>
         <div class="cover-badges">
           <span class="badge">Programme Algérien 3AP</span>
-          <span class="badge">Nombres jusqu'à 9 999 · × et ÷</span>
+          <span class="badge">Nombres jusqu'à 99 999 · × et ÷</span>
           <span class="badge badge-accent">Examens & Corrigés</span>
         </div>
         <div class="cover-art-frame" style="display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--tome-primary); padding:10mm;">
@@ -239,7 +242,7 @@ def main() -> None:
     <h2 class="toc-title">Sommaire — Tome 1 (3AP)</h2>
     <p class="toc-intro">Toute ton année de Mathématiques en 3AP (Trimestres 1, 2 et 3) avec examens blancs et corrigés.</p>
     <div class="toc-group">
-      <div class="toc-group-title"><span>Trimestre 1 · Nombres jusqu'à 9 999 & Longueurs</span><span>p. 3</span></div>
+      <div class="toc-group-title"><span>Trimestre 1 · Nombres jusqu'à 99 999 &amp; Longueurs</span><span>p. 3</span></div>
       <div class="toc-row"><span>15 fiches (milliers, +, -, m/km, angle droit, dinars DA)</span><span class="toc-pg">p. 3</span></div>
     </div>
     <div class="toc-group">
