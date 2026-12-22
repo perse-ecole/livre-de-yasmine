@@ -1,0 +1,946 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --tome-primary: #1e5b88;
+  --tome-secondary: #2e86c1;
+  --tome-accent: #f39c12;
+  --tome-soft: #eef6fc;
+  --tome-border: #b8d8ef;
+  --text-dark: #1f2d3d;
+  --text-muted: #5b6b7c;
+  --bg-cream: #fffdf9;
+  --success: #27ae60;
+  --coral: #e67e22;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', 'Segoe UI', 'Arial', sans-serif;
+  color: var(--text-dark);
+  background: #ffffff;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+
+.ar {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Tahoma', 'Arial', sans-serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.ar-ui {
+  font-family: 'Cairo', 'Tahoma', 'Arial', sans-serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* ===== PAGE A4 ===== */
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm 15mm 16mm 18mm;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* ===== COUVERTURE ===== */
+.cover-page {
+  padding: 0;
+  background: linear-gradient(160deg, #f0f7fd 0%, #ffffff 45%, #fff7e6 100%);
+  justify-content: space-between;
+}
+
+.cover-top-bar {
+  background: var(--tome-primary);
+  color: #ffffff;
+  padding: 8mm 18mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5pt;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cover-body {
+  padding: 10mm 18mm 6mm 18mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.cover-collection-ar {
+  font-size: 16pt;
+  color: var(--tome-primary);
+  font-weight: 700;
+  margin-bottom: 2mm;
+}
+
+.cover-title {
+  font-size: 28pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  margin: 0 0 2mm 0;
+  line-height: 1.15;
+}
+
+.cover-subtitle {
+  font-size: 16pt;
+  font-weight: 800;
+  color: var(--tome-accent);
+  margin: 0 0 5mm 0;
+}
+
+.cover-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6mm;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge {
+  background: var(--tome-soft);
+  border: 1.5px solid var(--tome-border);
+  color: var(--tome-primary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 9.5pt;
+  font-weight: 800;
+}
+
+.badge-accent {
+  background: #fff3db;
+  border-color: #f6c873;
+  color: #b96d06;
+}
+
+.cover-art-frame {
+  width: 158mm;
+  height: 128mm;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(30, 91, 136, 0.16);
+  background: #eaf3fa;
+  margin-bottom: 6mm;
+}
+
+.cover-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-desc {
+  font-size: 11pt;
+  color: var(--text-muted);
+  max-width: 155mm;
+  margin: 0 0 6mm 0;
+  font-weight: 600;
+}
+
+.owner-box {
+  width: 148mm;
+  border: 2px dashed var(--tome-secondary);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 4.5mm 8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12pt;
+  font-weight: 800;
+  color: var(--tome-primary);
+}
+
+.owner-line {
+  flex: 1;
+  border-bottom: 1.8px solid #9ab8d0;
+  margin-left: 10px;
+  height: 6mm;
+}
+
+.cover-footer {
+  background: var(--tome-soft);
+  border-top: 2px solid var(--tome-border);
+  padding: 5mm 18mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: var(--tome-primary);
+}
+
+/* ===== EN-TÊTE & PIED DE PAGE INTÉRIEURS ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--tome-border);
+  padding-bottom: 2.5mm;
+  margin-bottom: 4.5mm;
+}
+
+.page-kicker {
+  font-size: 8.5pt;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--tome-secondary);
+}
+
+.page-trimestre-pill {
+  background: var(--tome-primary);
+  color: #ffffff;
+  font-size: 8.5pt;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.page-footer {
+  margin-top: auto;
+  padding-top: 2.5mm;
+  border-top: 1px solid #dde8f1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.page-num {
+  background: var(--tome-soft);
+  color: var(--tome-primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-weight: 900;
+}
+
+/* ===== SOMMAIRE ===== */
+.toc-title {
+  font-size: 20pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  margin: 0 0 2mm 0;
+}
+
+.toc-intro {
+  font-size: 10pt;
+  color: var(--text-muted);
+  margin: 0 0 5mm 0;
+}
+
+.toc-group {
+  background: #f9fcff;
+  border: 1.5px solid var(--tome-border);
+  border-radius: 10px;
+  padding: 3.5mm 5mm;
+  margin-bottom: 3.5mm;
+}
+
+.toc-group-title {
+  font-size: 11pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  margin: 0 0 2mm 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.toc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 9.8pt;
+  padding: 1.2mm 0;
+  border-bottom: 1px dotted #d3e3f0;
+}
+
+.toc-row:last-child {
+  border-bottom: none;
+}
+
+.toc-pg {
+  font-weight: 900;
+  color: var(--tome-secondary);
+  margin-left: 8px;
+}
+
+/* ===== OUVERTURE DE TRIMESTRE / SECTION ===== */
+.section-page {
+  background: linear-gradient(180deg, #f3f9fe 0%, #ffffff 60%);
+  justify-content: space-between;
+}
+
+.section-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5mm;
+}
+
+.section-tag {
+  background: var(--tome-accent);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 10pt;
+  padding: 4px 16px;
+  border-radius: 999px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 24pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  margin: 0;
+}
+
+.section-ar {
+  font-size: 17pt;
+  color: var(--tome-secondary);
+  font-weight: 700;
+}
+
+.section-img-box {
+  width: 150mm;
+  height: 112mm;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2.5px solid var(--tome-border);
+  box-shadow: 0 6px 18px rgba(30, 91, 136, 0.12);
+}
+
+.section-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-objectives {
+  width: 155mm;
+  background: #ffffff;
+  border: 1.5px solid var(--tome-border);
+  border-radius: 12px;
+  padding: 4.5mm 6mm;
+  text-align: left;
+}
+
+.section-objectives h4 {
+  margin: 0 0 2mm 0;
+  color: var(--tome-primary);
+  font-size: 10.5pt;
+}
+
+.section-objectives ul {
+  margin: 0;
+  padding-left: 5mm;
+  font-size: 9.8pt;
+}
+
+/* ===== FICHES D'EXERCICES & GRAPHISME ===== */
+.sheet-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2mm;
+}
+
+.sheet-title {
+  font-size: 15.5pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  margin: 0;
+}
+
+.sheet-title-ar {
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--tome-secondary);
+}
+
+.tip-box {
+  background: #fff9ec;
+  border-left: 4px solid var(--tome-accent);
+  border-radius: 6px;
+  padding: 2.5mm 4mm;
+  font-size: 9.6pt;
+  margin-bottom: 4mm;
+}
+
+.ex-card {
+  background: #fbfdff;
+  border: 1.5px solid var(--tome-border);
+  border-radius: 10px;
+  padding: 3.5mm 4.5mm;
+  margin-bottom: 3.5mm;
+}
+
+.ex-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2.5mm;
+}
+
+.ex-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tome-primary);
+  color: #ffffff;
+  font-size: 9.5pt;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ex-consigne {
+  font-size: 10.3pt;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3mm;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3mm;
+}
+
+.math-pill {
+  background: #ffffff;
+  border: 1.3px solid #cfe2f2;
+  border-radius: 8px;
+  padding: 2.5mm 3.5mm;
+  font-size: 11pt;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.blank {
+  display: inline-block;
+  min-width: 14mm;
+  border-bottom: 1.8px solid #6b8aa6;
+  height: 5mm;
+  text-align: center;
+}
+
+.op-box {
+  background: #ffffff;
+  border: 1.3px solid #cfe2f2;
+  border-radius: 8px;
+  padding: 2.5mm 4mm;
+  font-family: 'Courier New', monospace;
+  font-size: 13pt;
+  font-weight: 700;
+  text-align: right;
+  line-height: 1.35;
+}
+
+.op-line {
+  border-top: 2px solid var(--text-dark);
+  margin-top: 1.5mm;
+  padding-top: 1.5mm;
+  min-height: 7mm;
+}
+
+/* ===== LIGNES DE GRAPHISME / ÉCRITURE ===== */
+.trace-hero {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+  background: var(--tome-soft);
+  border: 1.5px solid var(--tome-border);
+  border-radius: 10px;
+  padding: 3mm 5mm;
+  margin-bottom: 3.5mm;
+}
+
+.trace-big-digit {
+  font-size: 46pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  line-height: 1;
+  min-width: 18mm;
+  text-align: center;
+}
+
+.trace-row {
+  border: 1px solid #d4e3f0;
+  border-radius: 6px;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffffff 24%,
+    #e8f2fa 25%,
+    #ffffff 26%,
+    #ffffff 49%,
+    #b7d4ec 50%,
+    #ffffff 51%,
+    #ffffff 74%,
+    #e8f2fa 75%,
+    #ffffff 76%,
+    #ffffff 100%
+  );
+  height: 13.5mm;
+  margin-bottom: 2.4mm;
+  display: flex;
+  align-items: center;
+  padding: 0 4mm;
+  gap: 6mm;
+}
+
+.trace-model {
+  font-size: 20pt;
+  font-weight: 800;
+  color: var(--tome-primary);
+}
+
+.trace-ghost {
+  font-size: 20pt;
+  font-weight: 800;
+  color: #b7cde0;
+  letter-spacing: 2px;
+}
+
+.trace-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tome-accent);
+  display: inline-block;
+  margin-right: 1mm;
+}
+
+/* ===== PROBLÈMES & EXAMENS ===== */
+.problem-box {
+  background: #ffffff;
+  border: 1.5px solid #c6dcf0;
+  border-radius: 8px;
+  padding: 3mm 4mm;
+  margin-bottom: 2.5mm;
+}
+
+.work-area {
+  border: 1.2px solid #b8d2e6;
+  border-radius: 6px;
+  min-height: 22mm;
+  margin-top: 2mm;
+  padding: 1.5mm 3.5mm;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 4mm,
+    #e8f1f8 4mm,
+    #e8f1f8 4.3mm,
+    transparent 4.3mm,
+    transparent 8.2mm,
+    #9abfdf 8.2mm,
+    #9abfdf 8.6mm
+  );
+  background-position: 0 2mm;
+}
+
+/* ===== CORRIGÉS ===== */
+.ans-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+}
+
+.ans-card {
+  background: #f7fbf8;
+  border: 1.2px solid #bfe0cb;
+  border-radius: 8px;
+  padding: 2.5mm 3.5mm;
+  font-size: 8.8pt;
+  line-height: 1.38;
+}
+
+.ans-card strong {
+  color: #1d7a46;
+}
+
+/* ===== THÈME TOME 2 (AVENTURES & FRANÇAIS) ===== */
+.tome2 {
+  --tome-primary: #a93c28;
+  --tome-secondary: #d35400;
+  --tome-accent: #e67e22;
+  --tome-soft: #fff4ec;
+  --tome-border: #f3cbb1;
+}
+
+.story-banner {
+  display: flex;
+  gap: 5mm;
+  align-items: center;
+  background: var(--tome-soft);
+  border: 1.5px solid var(--tome-border);
+  border-radius: 12px;
+  padding: 3.5mm;
+  margin-bottom: 4mm;
+}
+
+.story-banner-img {
+  width: 45mm;
+  height: 60mm;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.story-banner-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-meta h2 {
+  margin: 0 0 1.5mm 0;
+  font-size: 16pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+}
+
+.story-meta .story-ar {
+  font-size: 13pt;
+  color: var(--tome-secondary);
+  font-weight: 700;
+  margin-bottom: 2mm;
+}
+
+.story-meta p {
+  margin: 0;
+  font-size: 9.5pt;
+  color: var(--text-muted);
+}
+
+.chapter-card {
+  background: #ffffff;
+  border: 1.2px solid #e6d5c9;
+  border-left: 4px solid var(--tome-secondary);
+  border-radius: 8px;
+  padding: 3mm 4mm;
+  margin-bottom: 3mm;
+}
+
+.chapter-title {
+  font-size: 10.2pt;
+  font-weight: 900;
+  color: var(--tome-primary);
+  margin: 0 0 1.2mm 0;
+}
+
+.chapter-text {
+  font-size: 10.1pt;
+  line-height: 1.48;
+  margin: 0;
+  text-align: justify;
+}
+
+.lexicon-box {
+  background: #fffaf3;
+  border: 1.5px solid #f4d3a1;
+  border-radius: 10px;
+  padding: 3mm 4mm;
+  margin-bottom: 3.5mm;
+}
+
+.lexicon-title {
+  font-size: 9.8pt;
+  font-weight: 900;
+  color: #a95a06;
+  margin: 0 0 2mm 0;
+}
+
+.lexicon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5mm;
+  font-size: 8.8pt;
+}
+
+.lex-item {
+  background: #ffffff;
+  border: 1px solid #f3dfb9;
+  border-radius: 6px;
+  padding: 1.8mm 2.5mm;
+}
+
+.draw-write-box {
+  border: 1.5px dashed var(--tome-secondary);
+  border-radius: 10px;
+  height: 75mm;
+  background: #fffdfb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 9.5pt;
+  margin-bottom: 4mm;
+}
+
+/* ===== THÈME TOME 3 (ARABE & ANGLAIS) ===== */
+.tome3 {
+  --tome-primary: #146c53;
+  --tome-secondary: #1e9673;
+  --tome-accent: #e59819;
+  --tome-soft: #eefaf6;
+  --tome-border: #b6e3d4;
+}
+
+.ar-story-box {
+  background: #ffffff;
+  border: 1.5px solid var(--tome-border);
+  border-right: 4px solid var(--tome-primary);
+  border-radius: 10px;
+  padding: 4.5mm 5.5mm;
+  margin-bottom: 3.5mm;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Tahoma', sans-serif;
+  font-size: 14.5pt;
+  font-weight: 600;
+  line-height: 2.1;
+}
+
+.ar-story-title {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--tome-primary);
+  margin: 0 0 2mm 0;
+}
+
+.en-story-box {
+  background: #ffffff;
+  border: 1.5px solid var(--tome-border);
+  border-left: 4px solid var(--tome-secondary);
+  border-radius: 10px;
+  padding: 3.5mm 4.5mm;
+  margin-bottom: 3mm;
+  font-size: 10.4pt;
+  line-height: 1.5;
+}
+
+/* ===== THÈME TOME 4 (MON ISLAM ET SON HISTOIRE) ===== */
+.tome4 {
+  --tome-primary: #2d6a4f;
+  --tome-secondary: #40916c;
+  --tome-accent: #d4a017;
+  --tome-soft: #f1f8f4;
+  --tome-border: #b7dcc7;
+}
+
+.quran-card {
+  background: linear-gradient(180deg, #f8fcf9 0%, #ffffff 100%);
+  border: 2px solid var(--tome-accent);
+  border-radius: 12px;
+  padding: 4.5mm 6mm;
+  margin-bottom: 3.5mm;
+}
+
+.quran-ar {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Tahoma', sans-serif;
+  direction: rtl;
+  text-align: center;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 2.2;
+  color: #1b4332;
+  margin: 2mm 0 3mm 0;
+}
+
+.quran-fr {
+  font-size: 10pt;
+  line-height: 1.5;
+  color: var(--text-dark);
+  border-top: 1px dashed #c8dfd1;
+  padding-top: 2.5mm;
+}
+
+.bilingual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin-bottom: 3.5mm;
+}
+
+.bi-fr {
+  background: #ffffff;
+  border: 1.3px solid var(--tome-border);
+  border-left: 4px solid var(--tome-secondary);
+  border-radius: 8px;
+  padding: 3.5mm 4mm;
+  font-size: 9.8pt;
+  line-height: 1.5;
+}
+
+.bi-ar {
+  background: #ffffff;
+  border: 1.3px solid var(--tome-border);
+  border-right: 4px solid var(--tome-primary);
+  border-radius: 8px;
+  padding: 3.5mm 4mm;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Tahoma', sans-serif;
+  font-size: 12.5pt;
+  font-weight: 600;
+  line-height: 1.95;
+}
+
+/* ===== THÈME TOME 5 (JE DÉCOUVRE, JE JOUE, JE CRÉE) ===== */
+.tome5 {
+  --tome-primary: #6c3483;
+  --tome-secondary: #8e44ad;
+  --tome-accent: #16a085;
+  --tome-soft: #f7f1fb;
+  --tome-border: #d7bde2;
+}
+
+.word-grid {
+  border-collapse: collapse;
+  margin: 2mm auto;
+}
+
+.word-grid td {
+  width: 7.5mm;
+  height: 7.5mm;
+  border: 1px solid #cdb2db;
+  text-align: center;
+  font-weight: 800;
+  font-size: 10.5pt;
+  background: #ffffff;
+}
+
+.sudoku-grid {
+  border-collapse: collapse;
+  margin: 2mm auto;
+}
+
+.sudoku-grid td {
+  width: 11mm;
+  height: 11mm;
+  border: 1.5px solid var(--tome-primary);
+  text-align: center;
+  font-weight: 900;
+  font-size: 13pt;
+  background: #ffffff;
+  color: var(--tome-primary);
+}
+
+.diploma-box {
+  border: 4px double #d4a017;
+  background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+  border-radius: 16px;
+  padding: 12mm 14mm;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ===== AFFICHAGE ÉCRAN (CENTRAGE & RESPONSIVE MOBILE) ===== */
+@media screen {
+  html, body {
+    background: #dde6ee;
+    padding: 10px 0;
+  }
+  .page {
+    margin: 0 auto 14px auto;
+    box-shadow: 0 4px 18px rgba(30, 60, 90, 0.14);
+    border-radius: 6px;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  html, body {
+    padding: 4px;
+    font-size: 13pt;
+  }
+  .page {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 14px;
+    overflow: visible;
+    margin-bottom: 12px;
+  }
+  .cover-art-frame,
+  .section-img-box {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+  }
+  .owner-box {
+    width: 100%;
+  }
+  .grid-2, .grid-3, .grid-4, .ans-grid, .lexicon-grid, .bilingual-grid {
+    grid-template-columns: 1fr;
+  }
+  .ar-story-box {
+    font-size: 15pt;
+    line-height: 2.05;
+  }
+  .quran-ar {
+    font-size: 15.5pt;
+    line-height: 2.1;
+  }
+}

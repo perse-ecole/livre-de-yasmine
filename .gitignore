@@ -1,0 +1,8 @@
+# Fichiers lourds de référence non nécessaires sur GitHub Pages
+references/
+assets/illustrations_existantes/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+2AP/Reprise Projet Yasmine*

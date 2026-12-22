@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Collection de Yasmine — Portail de Consultation (2AP → 5AP)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap" />
+  <style>
+    :root {
+      --primary: #1e5b88;
+      --secondary: #2e86c1;
+      --accent: #f39c12;
+      --bg: #f4f8fc;
+      --card: #ffffff;
+      --border: #d5e5f2;
+      --text: #1f2d3d;
+      --muted: #5b6b7c;
+      --ok: #27ae60;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      background: var(--primary);
+      color: #fff;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+    .brand-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: #ffd98e;
+      direction: rtl;
+      text-align: center;
+    }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-align: center;
+      margin: 2px 0 0 0;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      text-align: center;
+      opacity: 0.85;
+    }
+    .nav-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      opacity: 0.75;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .level-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .level-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .level-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1f2d3d;
+    }
+    .tome-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tome-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .tome-thumb {
+      width: 42px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.15);
+    }
+    .tome-item.active .tome-thumb { border-color: var(--primary); }
+    .tome-item:hover { background: rgba(255,255,255,0.16); }
+    .tome-item.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+    }
+    .tome-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .status-pill {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .status-done { background: #d4f5e1; color: #166534; }
+    .status-todo { background: rgba(255,255,255,0.2); color: #e2eef7; }
+    .tome-item.active .status-todo { background: #eef4f9; color: var(--muted); }
+    .tome-sub { font-size: 0.78rem; opacity: 0.85; margin-top: 3px; }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 24px;
+      gap: 14px;
+      overflow: hidden;
+    }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #1f2d3d; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .view-tab {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .view-tab.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .panel {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
+    .panel.active { display: flex; }
+
+    .reader-toolbar {
+      background: #f8fbfe;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .jump-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .jump-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+      font-family: inherit;
+    }
+    .jump-btn:hover { background: #eaf3fa; }
+
+    iframe.book-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #dde6ee;
+      min-height: 82vh;
+    }
+
+    .gallery-grid {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .art-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .art-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .art-card-body {
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .art-card-body strong { color: var(--primary); }
+
+    .specs-box {
+      padding: 20px 24px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .spec-card {
+      background: #f8fbfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .spec-card h3 { margin: 0 0 6px 0; color: var(--primary); font-size: 1rem; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand-ar">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
+      <div class="brand-title">La Collection de Yasmine</div>
+      <div class="brand-sub">Portail Éditorial · 2AP → 5AP</div>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Niveau scolaire</div>
+      <div class="level-tabs">
+        <button class="level-btn active" onclick="selectLevel('2AP', this)">2AP</button>
+        <button class="level-btn" onclick="selectLevel('3AP', this)">3AP</button>
+        <button class="level-btn" onclick="selectLevel('4AP', this)">4AP</button>
+        <button class="level-btn" onclick="selectLevel('5AP', this)">5AP</button>
+      </div>
+    </div>
+
+    <div style="flex:1;">
+      <div class="nav-section-title">Les 5 Tomes (<span id="lbl-level">2AP</span>)</div>
+      <div class="tome-list" id="tome-list"></div>
+    </div>
+
+    <div style="font-size:0.78rem; opacity:0.8; border-top:1px solid rgba(255,255,255,0.2); padding-top:10px;">
+      Format A4 · Quadrichromie · Programme algérien + niveau bilingue (Mot de passe / Let's Go)
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="main-title">2AP · Tome 1 : Mathématiques et Écriture (T1–T3)</h1>
+        <div style="font-size:0.86rem; color:var(--muted);" id="main-desc">90 pages A4 complètes : graphisme 0–9, 60 fiches progressives, 3 examens blancs et corrigés.</div>
+      </div>
+      <div class="actions" id="main-actions">
+        <a class="btn btn-primary" href="2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf" target="_blank">📄 Ouvrir le PDF A4</a>
+        <a class="btn btn-accent" href="2AP/tome1_2ap.html" target="_blank">🔍 Plein écran HTML</a>
+      </div>
+    </div>
+
+    <div class="view-tabs">
+      <button class="view-tab active" onclick="switchView('reader', this)">📖 Feuilleter le livre</button>
+      <button class="view-tab" onclick="switchView('gallery', this)">🎨 Illustrations générées</button>
+      <button class="view-tab" onclick="switchView('specs', this)">📋 Programme & Cahier des charges</button>
+    </div>
+
+    <!-- Lecteur -->
+    <section class="panel active" id="panel-reader">
+      <div class="reader-toolbar">
+        <strong>Accès rapide aux chapitres :</strong>
+        <div class="jump-btns" id="jump-btns">
+          <button class="jump-btn" onclick="jumpToPage(1)">Couverture</button>
+          <button class="jump-btn" onclick="jumpToPage(2)">Sommaire</button>
+          <button class="jump-btn" onclick="jumpToPage(3)">Trimestre 1 (0–69)</button>
+          <button class="jump-btn" onclick="jumpToPage(4)">Graphisme 0–9</button>
+          <button class="jump-btn" onclick="jumpToPage(34)">Trimestre 2 (100, DA)</button>
+          <button class="jump-btn" onclick="jumpToPage(55)">Trimestre 3 (999, ×)</button>
+          <button class="jump-btn" onclick="jumpToPage(76)">Examens blancs</button>
+          <button class="jump-btn" onclick="jumpToPage(86)">Corrigés</button>
+        </div>
+      </div>
+      <iframe id="book-frame" class="book-frame" src="2AP/tome1_2ap.html"></iframe>
+    </section>
+
+    <!-- Galerie -->
+    <section class="panel" id="panel-gallery">
+      <div class="gallery-grid">
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome1/cover_tome1.jpg" alt="Couverture Tome 1" />
+          <div class="art-card-body"><strong>Couverture Tome 1 (2AP)</strong><br/>Yasmine (7 ans) à son bureau avec cubes, règle et cahier.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome1/t1_ouverture.jpg" alt="Ouverture Trimestre 1" />
+          <div class="art-card-body"><strong>Ouverture Trimestre 1</strong><br/>Tracé des chiffres 0 à 9, boulier et formes simples.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome1/t2_ouverture.jpg" alt="Ouverture Trimestre 2" />
+          <div class="art-card-body"><strong>Ouverture Trimestre 2</strong><br/>Tours de dizaines, unités et tracé géométrique à la règle.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome1/t3_ouverture.jpg" alt="Ouverture Trimestre 3" />
+          <div class="art-card-body"><strong>Ouverture Trimestre 3 (Tome 1)</strong><br/>Horloge, groupes égaux (multiplication) et problèmes.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/cover_tome2.jpg" alt="Couverture Tome 2" />
+          <div class="art-card-body"><strong>Couverture Tome 2 (2AP)</strong><br/>Yasmine découvrant les grandes aventures.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_robinson.jpg" alt="Robinson Crusoé" />
+          <div class="art-card-body"><strong>Robinson Crusoé</strong><br/>L'abri sous les palmiers et la plage déserte.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_terre.jpg" alt="Voyage au centre de la Terre" />
+          <div class="art-card-body"><strong>Voyage au centre de la Terre</strong><br/>Les cristaux lumineux et la mer souterraine.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_dracula.jpg" alt="Le Château du Mystère" />
+          <div class="art-card-body"><strong>Le Château du Mystère</strong><br/>Version douce et adaptée aux enfants.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_cendrillon.jpg" alt="Cendrillon" />
+          <div class="art-card-body"><strong>Cendrillon</strong><br/>Le carrosse doré et la pantoufle de verre.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_tresor.jpg" alt="L'Île au trésor" />
+          <div class="art-card-body"><strong>L'Île au trésor</strong><br/>Carte au trésor et boussole sur l'île.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_80jours.jpg" alt="Le Tour du monde en 80 jours" />
+          <div class="art-card-body"><strong>Le Tour du monde en 80 jours</strong><br/>En montgolfière au-dessus des collines.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_pinocchio.jpg" alt="Pinocchio" />
+          <div class="art-card-body"><strong>Pinocchio</strong><br/>Dans l'atelier du menuisier Geppetto.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_poucet.jpg" alt="Le Petit Poucet" />
+          <div class="art-card-body"><strong>Le Petit Poucet</strong><br/>La piste de cailloux blancs dans la forêt.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_belle.jpg" alt="La Belle et la Bête" />
+          <div class="art-card-body"><strong>La Belle et la Bête</strong><br/>Illustration classique (Warwick Goble).</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_jungle.jpg" alt="Le Livre de la jungle" />
+          <div class="art-card-body"><strong>Le Livre de la jungle</strong><br/>Mowgli et Bagheera (Dorothy Smyth).</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_aladin.jpg" alt="Aladin et la lampe merveilleuse" />
+          <div class="art-card-body"><strong>Aladin</strong><br/>La lampe merveilleuse (René Bull).</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_sinbad.jpg" alt="Sinbad le marin" />
+          <div class="art-card-body"><strong>Sinbad le marin</strong><br/>Le radeau sur la rivière (Milo Winter).</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome2/story_gulliver.jpg" alt="Les Voyages de Gulliver" />
+          <div class="art-card-body"><strong>Les Voyages de Gulliver</strong><br/>Gulliver chez les Lilliputiens.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome3/cover_tome3.jpg" alt="Couverture Tome 3" />
+          <div class="art-card-body"><strong>Couverture Tome 3 (2AP)</strong><br/>Yasmine entre lettres arabes et anglaises.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome3/ar_ouverture.jpg" alt="Ouverture Bibliothèque Arabe" />
+          <div class="art-card-body"><strong>Bibliothèque Arabe (Tome 3)</strong><br/>Yasmine à son bureau avec le tableau d'arabe.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome3/en_ouverture.jpg" alt="Ouverture English Library" />
+          <div class="art-card-body"><strong>My English Library (Tome 3)</strong><br/>Yasmine et son ami apprenant l'anglais et l'arabe.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome4/cover_tome4.jpg" alt="Couverture Tome 4" />
+          <div class="art-card-body"><strong>Couverture Tome 4 (2AP)</strong><br/>Mosquée et oasis au coucher du soleil.</div>
+        </div>
+        <div class="art-card">
+          <img src="assets/illustrations_2AP/tome5/cover_tome5.jpg" alt="Couverture Tome 5" />
+          <div class="art-card-body"><strong>Couverture Tome 5 (2AP)</strong><br/>Yasmine explorant la nature et les jeux.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cahier des charges -->
+    <section class="panel" id="panel-specs">
+      <div class="specs-box">
+        <h2 style="margin-top:0; color:var(--primary);">Architecture de la Collection (2AP → 5AP)</h2>
+        <p>Chaque niveau suit la même structure en <strong>5 Tomes (~80–100 pages/tome)</strong> avec <strong>Trimestres 1, 2 et 3</strong>, corrigés en fin d'ouvrage, et évolution visuelle de Yasmine de 7 à 10 ans.</p>
+        <div class="specs-grid">
+          <div class="spec-card">
+            <h3>2AP (Priorité 1)</h3>
+            <p>Maths 0–999 + Graphisme 0–9 · Français <em>Mot de passe CE1</em> · Anglais <em>Let's Go 2</em> · Arabe 100 % vocalisé · Islam & Découverte.</p>
+          </div>
+          <div class="spec-card">
+            <h3>3AP</h3>
+            <p>Maths jusqu'à 9 999 · Français CE2 · Anglais <em>Let's Go 3</em> · Arabe 100 % vocalisé · Géographie de l'Algérie & Sciences.</p>
+          </div>
+          <div class="spec-card">
+            <h3>4AP</h3>
+            <p>Fractions & décimaux · Français CM1 · Anglais <em>Let's Go 4</em> · Arabe vocalisation guidée · Sîra, savants & système solaire.</p>
+          </div>
+          <div class="spec-card">
+            <h3>5AP (Préparation CEM)</h3>
+            <p>Pourcentages, volumes, examens 5AP · Français CM2 · Anglais <em>Let's Go 5</em> · Arabe rédaction & I'rab · Histoire contemporaine d'Algérie.</p>
+          </div>
+        </div>
+        <p style="margin-top:16px;"><a class="btn btn-outline" href="CAHIER_DES_CHARGES.md" target="_blank">📄 Voir le fichier CAHIER_DES_CHARGES.md</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOMES = [
+      { id: 1, title: "Tome 1 · Maths & Écriture", sub: "Graphisme, T1–T3, examens, corrigés" },
+      { id: 2, title: "Tome 2 · Mes grandes aventures", sub: "Récits illustrés & Français" },
+      { id: 3, title: "Tome 3 · Arabe & Anglais", sub: "Bibliothèques & ateliers" },
+      { id: 4, title: "Tome 4 · Mon Islam & Histoire", sub: "Coran, Prophètes, Savants" },
+      { id: 5, title: "Tome 5 · Découverte & Jeux", sub: "Sciences, Algérie, jeux, diplôme" }
+    ];
+    const READY_BOOKS = {
+      "2AP-1": {
+        desc: "90 pages A4 complètes : graphisme 0–9, 60 fiches progressives (T1–T3), 3 examens blancs et corrigés.",
+        html: "2AP/tome1_2ap.html",
+        pdf: "2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf",
+        jumps: [
+          ["Couverture", 1], ["Sommaire", 2], ["Trimestre 1", 3], ["Graphisme 0–9", 4],
+          ["Trimestre 2", 34], ["Trimestre 3", 55], ["Examens", 76], ["Corrigés", 86]
+        ]
+      },
+      "2AP-2": {
+        desc: "91 pages A4 : 13 grands récits immersifs (4 pages chacun), 6 fables, 24 fiches Français (Mot de passe CE1), dictées & corrigés.",
+        html: "2AP/tome2_2ap.html",
+        pdf: "2AP/Tome2_2AP_Mes_grandes_aventures.pdf",
+        jumps: [
+          ["Couverture", 1], ["Sommaire", 2], ["Robinson", 3], ["La Belle & la Bête", 15],
+          ["Aladin", 39], ["Sinbad", 43], ["6 Fables", 55], ["Français CE1", 58], ["Dictées & Création", 82], ["Corrigés", 88]
+        ]
+      },
+      "2AP-3": {
+        desc: "72 pages A4 : 8 récits arabes 100 % vocalisés, 16 fiches Arabe (T1–T3), 8 histoires English, 16 fiches Let's Go 2, dictées/dialogues & corrigés.",
+        html: "2AP/tome3_2ap.html",
+        pdf: "2AP/Tome3_2AP_Arabe_et_Anglais.pdf",
+        jumps: [
+          ["Couverture", 1], ["Sommaire", 2], ["Biblio Arabe", 4], ["Exos Arabe", 20],
+          ["English Open", 36], ["English Library", 37], ["Let's Go 2", 45], ["Dictées & Dialogues", 61], ["Corrigés", 69]
+        ]
+      },
+      "2AP-4": {
+        desc: "63 pages A4 (100 % arabe vocalisé) : 14 sourates + 7 fiches Coran, 12 récits longs, 10 leçons pratiques, 3 évaluations & corrigés.",
+        html: "2AP/tome4_2ap.html",
+        pdf: "2AP/Tome4_2AP_Mon_Islam_et_son_histoire.pdf",
+        jumps: [
+          ["Couverture", 1], ["Sommaire", 2], ["Coran (14 sourates)", 3], ["Exos Coran", 17],
+          ["Récits Sîra/Savants", 24], ["Pratique", 48], ["Évaluations", 58], ["Corrigés", 61]
+        ]
+      },
+      "2AP-5": {
+        desc: "47 pages A4 : 12 fiches Sciences, 8 fiches Algérie, 4 pages trilingues, 12 pages de jeux, aventure, diplôme 2AP & corrigés.",
+        html: "2AP/tome5_2ap.html",
+        pdf: "2AP/Tome5_2AP_Je_decouvre_je_joue_je_cree.pdf",
+        jumps: [
+          ["Couverture", 1], ["Sommaire", 2], ["Sciences", 3], ["Algérie", 15],
+          ["Trilingue", 23], ["Jeux & Sudokus", 27], ["Aventure", 39], ["Diplôme 2AP", 43], ["Corrigés", 45]
+        ]
+      },
+      "3AP-1": {
+        desc: "54 pages A4 : 45 fiches Maths 3AP (0–9 999, × posée, ÷ partage, périmètres, durées), 3 examens blancs & corrigés.",
+        html: "3AP/tome1_3ap.html",
+        pdf: "3AP/Tome1_3AP_Mathematiques_et_Geometrie.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["T1 (9 999)", 3], ["T2 (×, Périmètres)", 18], ["T3 (÷, Durées)", 33], ["Examens", 48], ["Corrigés", 51]]
+      },
+      "3AP-2": {
+        desc: "47 pages A4 : 6 grands récits immersifs + lexique trilingue, 24 fiches Français niveau CE2 (T1–T3) & corrigés.",
+        html: "3AP/tome2_3ap.html",
+        pdf: "3AP/Tome2_3AP_Mes_grandes_aventures.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Nautilus", 3], ["Heidi", 6], ["Français CE2", 21], ["Corrigés", 45]]
+      },
+      "3AP-3": {
+        desc: "72 -> 41 pages A4 : 6 récits arabes 100 % vocalisés, 12 fiches grammaire arabe 3AP, 6 stories & 12 worksheets Let's Go 3 + corrigés.",
+        html: "3AP/tome3_3ap.html",
+        pdf: "3AP/Tome3_3AP_Arabe_et_Anglais.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits Arabe", 3], ["Grammaire Arabe", 9], ["English 3AP", 21], ["Let's Go 3", 27], ["Corrigés", 39]]
+      },
+      "3AP-4": {
+        desc: "24 pages A4 (100 % arabe vocalisé) : 6 sourates 3AP, 8 récits (Médine, Savants), 6 leçons pratiques & corrigés.",
+        html: "3AP/tome4_3ap.html",
+        pdf: "3AP/Tome4_3AP_Mon_Islam_et_son_histoire.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran", 3], ["Récits & Savants", 9], ["Pratique", 17], ["Corrigés", 23]]
+      },
+      "3AP-5": {
+        desc: "16 pages A4 : Sciences 3AP, Géographie & Histoire de l'Algérie, Sudokus, Diplôme 3AP & corrigés.",
+        html: "3AP/tome5_3ap.html",
+        pdf: "3AP/Tome5_3AP_Je_decouvre_je_joue_je_cree.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 3AP", 3], ["Algérie", 9], ["Jeux", 13], ["Diplôme 3AP", 15], ["Corrigés", 16]]
+      },
+      "4AP-1": {
+        desc: "38 pages A4 : 30 fiches Maths 4AP (millions, fractions, décimaux, proportionnalité, aires), 3 examens blancs & corrigés.",
+        html: "4AP/tome1_4ap.html",
+        pdf: "4AP/Tome1_4AP_Mathematiques_et_Geometrie.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["T1 (Millions)", 3], ["T2 (Fractions/Décimaux)", 13], ["T3 (Aires/Durées)", 23], ["Examens", 33], ["Corrigés", 36]]
+      },
+      "4AP-2": {
+        desc: "27 pages A4 : 5 grands récits littéraires, 18 fiches Français niveau CM1 (T1–T3) & corrigés.",
+        html: "4AP/tome2_4ap.html",
+        pdf: "4AP/Tome2_4AP_Mes_grandes_aventures.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits", 3], ["Français CM1", 8], ["Corrigés", 26]]
+      },
+      "4AP-3": {
+        desc: "21 pages A4 : 12 fiches Arabe 4AP (الجيل الثاني : كان وإن، المضاف إليه، الإعراب), 6 fiches Let's Go 4 & corrigés.",
+        html: "4AP/tome3_4ap.html",
+        pdf: "4AP/Tome3_4AP_Arabe_et_Anglais.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Arabe 4AP", 3], ["Let's Go 4", 15], ["Corrigés", 21]]
+      },
+      "4AP-4": {
+        desc: "11 pages A4 (100 % arabe) : Sourates complètes (الأعلى، الغاشية، الشمس، الليل), Sîra & Savants, corrigés.",
+        html: "4AP/tome4_4ap.html",
+        pdf: "4AP/Tome4_4AP_Mon_Islam_et_son_histoire.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran intégral", 3], ["Sîra & Savants", 7], ["Corrigés", 11]]
+      },
+      "4AP-5": {
+        desc: "10 pages A4 : Sciences 4AP (cœur, électricité, séismes), Histoire de l'Algérie (Rostémides, Hammadites, Zianides), Diplôme 4AP.",
+        html: "4AP/tome5_4ap.html",
+        pdf: "4AP/Tome5_4AP_Je_decouvre_je_joue_je_cree.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 4AP", 3], ["Histoire Algérie", 6], ["Diplôme 4AP", 9], ["Corrigés", 10]]
+      },
+      "5AP-1": {
+        desc: "32 pages A4 : 24 fiches Maths 5AP (pourcentages, vitesse, échelles, volumes), 3 sujets تقييم المكتسبات & corrigés.",
+        html: "5AP/tome1_5ap.html",
+        pdf: "5AP/Tome1_5AP_Mathematiques_et_Geometrie.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["T1", 3], ["T2 (% / Vitesse)", 11], ["T3 (Volumes)", 19], ["تقييم المكتسبات", 27], ["Corrigés", 30]]
+      },
+      "5AP-2": {
+        desc: "20 pages A4 : 4 grands récits 5AP, 12 fiches Français niveau CM2 (voix passive, subjonctif, rédaction) & corrigés.",
+        html: "5AP/tome2_5ap.html",
+        pdf: "5AP/Tome2_5AP_Mes_grandes_aventures.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Récits", 3], ["Français CM2", 7], ["Corrigés", 19]]
+      },
+      "5AP-3": {
+        desc: "21 pages A4 : 12 fiches Arabe 5AP (تقييم المكتسبات : الأفعال/الأسماء الخمسة، الصحيح والمعتل), 6 fiches Let's Go 5 & corrigés.",
+        html: "5AP/tome3_5ap.html",
+        pdf: "5AP/Tome3_5AP_Arabe_et_Anglais.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Arabe 5AP", 3], ["Let's Go 5", 15], ["Corrigés", 21]]
+      },
+      "5AP-4": {
+        desc: "11 pages A4 (100 % arabe) : Sourates complètes (العلق، البينة، الفجر، البلد), حجة الوداع، عقبة، طارق، ابن خلدون & corrigés.",
+        html: "5AP/tome4_5ap.html",
+        pdf: "5AP/Tome4_5AP_Mon_Islam_et_son_histoire.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran intégral", 3], ["Sîra & Savants", 7], ["Corrigés", 11]]
+      },
+      "5AP-5": {
+        desc: "10 pages A4 : Sciences 5AP, Histoire contemporaine d'Algérie (Émir Abdelkader, 1er Nov, 5 Juillet), Diplôme 5AP → CEM.",
+        html: "5AP/tome5_5ap.html",
+        pdf: "5AP/Tome5_5AP_Je_decouvre_je_joue_je_cree.pdf",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Sciences 5AP", 3], ["Histoire Algérie", 6], ["Diplôme CEM", 9], ["Corrigés", 10]]
+      }
+    };
+    let currentLevel = "2AP";
+    let currentTome = 1;
+
+    const TOME_COVERS = {
+      1: "assets/illustrations_2AP/tome1/cover_tome1.jpg",
+      2: "assets/illustrations_2AP/tome2/cover_tome2.jpg",
+      3: "assets/illustrations_2AP/tome3/cover_tome3.jpg",
+      4: "assets/illustrations_2AP/tome4/cover_tome4.jpg",
+      5: "assets/illustrations_2AP/tome5/cover_tome5.jpg"
+    };
+
+    function renderTomes() {
+      document.getElementById("lbl-level").textContent = currentLevel;
+      const list = document.getElementById("tome-list");
+      list.innerHTML = TOMES.map(t => {
+        const done = Boolean(READY_BOOKS[`${currentLevel}-${t.id}`]);
+        return `
+          <div class="tome-item ${t.id === currentTome ? 'active' : ''}" onclick="selectTome(${t.id})">
+            <img class="tome-thumb" src="${TOME_COVERS[t.id]}" alt="${t.title}" loading="lazy" />
+            <div style="flex:1; min-width:0;">
+              <div class="tome-item-head">
+                <span>${t.title}</span>
+                <span class="status-pill ${done ? 'status-done' : 'status-todo'}">${done ? 'Prêt' : 'À créer'}</span>
+              </div>
+              <div class="tome-sub">${t.sub}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectLevel(lvl, btn) {
+      currentLevel = lvl;
+      document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTomes();
+      updateHeader();
+    }
+
+    function selectTome(id) {
+      currentTome = id;
+      renderTomes();
+      updateHeader();
+    }
+
+    function updateHeader() {
+      const t = TOMES.find(x => x.id === currentTome);
+      const book = READY_BOOKS[`${currentLevel}-${currentTome}`];
+      document.getElementById("main-title").textContent = `${currentLevel} · ${t.title}`;
+      const actions = document.getElementById("main-actions");
+      const jumpWrap = document.getElementById("jump-btns");
+      const frame = document.getElementById("book-frame");
+
+      if (book) {
+        document.getElementById("main-desc").textContent = book.desc;
+        actions.innerHTML = `
+          <a class="btn btn-primary" href="${book.pdf}" target="_blank">📄 Ouvrir le PDF A4</a>
+          <a class="btn btn-accent" href="${book.html}" target="_blank">🔍 Plein écran HTML</a>
+        `;
+        actions.style.display = "flex";
+        jumpWrap.innerHTML = book.jumps.map(([lbl, pg]) => `<button class="jump-btn" onclick="jumpToPage(${pg})">${lbl}</button>`).join("");
+        frame.removeAttribute("srcdoc");
+        frame.src = book.html;
+      } else {
+        document.getElementById("main-desc").textContent = "Ce tome est planifié dans le cahier des charges et sera généré prochainement.";
+        actions.style.display = "none";
+        jumpWrap.innerHTML = "";
+        frame.srcdoc = `<div style="font-family:Nunito,sans-serif;padding:40px;text-align:center;color:#1e5b88;"><h2>${currentLevel} — ${t.title}</h2><p>Ce tome n'a pas encore été généré. Revenez sur <b>2AP · Tome 1</b> ou <b>2AP · Tome 2</b> pour feuilleter les livres prêts !</p></div>`;
+      }
+    }
+
+    function switchView(name, btn) {
+      document.querySelectorAll(".view-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + name).classList.add("active");
+    }
+
+    function jumpToPage(pageNum) {
+      const frame = document.getElementById("book-frame");
+      try {
+        const pages = frame.contentDocument.querySelectorAll(".page");
+        if (pages[pageNum - 1]) {
+          pages[pageNum - 1].scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } catch (e) {
+        alert("Utilisez la barre de défilement ou ouvrez le PDF A4 pour naviguer.");
+      }
+    }
+
+    renderTomes();
+    updateHeader();
+  </script>
+</body>
+</html>
