@@ -8,6 +8,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "generateur"))
 from build_pdf import html_to_pdf  # noqa: E402
+from stories_tome2_extra import STORIES_4AP_FR_EXTRA  # noqa: E402
+
+
+def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
+    """1 page récit CM1/4AP illustrée + 1 page pack d'exercices (compréhension, lexique FR/AR, grammaire/rédaction 4AP)."""
+    paras = "".join(f'<p class="chapter-text" style="font-size:10.3pt; line-height:1.58; margin-bottom:2.4mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
+    p1_body = f"""
+    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
+      <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+      <div class="story-meta">
+        <h2>{html.escape(st['title'])}</h2>
+        <div class="story-ar ar" dir="rtl">{st['ar']}</div>
+      </div>
+    </div>
+    <div class="chapter-card" style="padding:3.5mm 4.5mm;">{paras}</div>
+    """
+    p1 = make_page("BIBLIOTHÈQUE · 4AP (CM1)", "Lecture (1/2)", p1_body, start_pg)
+
+    vocab_html = "".join(
+        f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" dir="rtl" style="color:var(--tome-primary);">{ar}</span></div>'
+        for fr, ar in st["vocab"]
+    )
+    qs_html = "".join(
+        f'<div style="margin-bottom:2.5mm;"><b>{i}.</b> {html.escape(q)}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
+        for i, (q, _) in enumerate(st["questions"], 1)
+    )
+    p2_body = f"""
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Exercices</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
+    <div class="lexicon-box" style="margin-bottom:3mm;">
+      <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
+      <div class="lexicon-grid">{vocab_html}</div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Compréhension du texte</span></div>
+      <div style="font-size:9.8pt;">{qs_html}</div>
+    </div>
+    <div class="ex-card" style="margin-bottom:0;">
+      <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Langue &amp; Production écrite (4AP) : {html.escape(st['lang_q'])}</span></div>
+      <div class="work-area" style="min-height:18mm;">Réponse :</div>
+    </div>
+    """
+    p2 = make_page("BIBLIOTHÈQUE · EXERCICES 4AP (CM1)", "Exercices (2/2)", p2_body, start_pg + 1)
+    ans = " | ".join(f"Q{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | Langue: {st['lang_a']}"
+    return [p1, p2], (f"{st['title']} (p.{start_pg+1})", ans)
 
 
 def make_page(kicker: str, pill: str, body_html: str, page_num: int) -> str:
@@ -104,6 +148,12 @@ def main() -> None:
         pages.append(make_page("BIBLIOTHÈQUE · 4AP (CM1)", "Lecture", body, pg))
         all_answers.append((f"{title} (p.{pg})", " | ".join(a for _, a in qs)))
         pg += 1
+
+    for st in STORIES_4AP_FR_EXTRA:
+        sp, sa = build_extra_fr_story_pages(st, pg)
+        pages.extend(sp)
+        all_answers.append(sa)
+        pg += len(sp)
 
     pg_fr = pg
     for idx, (trim, title, q, a) in enumerate(FRENCH_CM1):
