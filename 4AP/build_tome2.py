@@ -77,8 +77,14 @@ STORIES_4AP = [
 ]
 
 STORY_IMGS_4AP = {
+    "Cosette (Les Misérables)": "story_cosette.jpg",
+    "Le Comte de Monte-Cristo": "story_montecristo.jpg",
     "L'Odyssée d'Ulysse": "story_ulysse.jpg",
+    "David Copperfield": "story_copperfield.jpg",
     "Don Quichotte de la Manche": "story_donquichotte.jpg",
+    "Les Trois Mousquetaires": "story_mousquetaires.jpg",
+    "Andromède et la constellation étoilée": "story_andromede.jpg",
+    "Achille et le cheval de Troie": "story_achille.jpg",
     "Harry Potter et la carte effacée": "story_harry.jpg",
 }
 

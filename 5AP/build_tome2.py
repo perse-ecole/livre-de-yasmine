@@ -71,6 +71,13 @@ STORIES_5AP = [
     ("Le Petit Prince (Extraits adaptés)", "Un jeune voyageur venu d'une minuscule planète apprend que « l'essentiel est invisible pour les yeux : on ne voit bien qu'avec le cœur ».", "L'amitié et la responsabilité envers ceux qu'on aime sont les vrais trésors.", [("Planète", "كَوْكَبٌ", "Planet"), ("Étoile", "نَجْمَةٌ", "Star"), ("Essentiel", "جَوْهَرِيٌّ", "Essential")], [("Que dit le renard au Petit Prince ?", "On ne voit bien qu'avec le cœur, l'essentiel est invisible pour les yeux.")]),
 ]
 
+STORY_IMGS_5AP = {
+    "Les Voyages de Marco Polo": "story_marcopolo.jpg",
+    "L'Île mystérieuse": "story_ile_mysterieuse.jpg",
+    "Oliver Twist": "story_oliver.jpg",
+    "Le Petit Prince (Extraits adaptés)": "story_petit_prince.jpg",
+}
+
 FRENCH_CM2 = [
     ("Trimestre 1", "La phrase complexe (juxtaposition, coordination, subordination)", "Souligne la proposition subordonnée : Je lis le livre que tu m'as prêté.", "que tu m'as prêté"),
     ("Trimestre 1", "Les expansions du nom (adjectif, complément du nom, relative)", "Identifie l'expansion : un cahier de mathématiques · une ville qui brille.", "de mathématiques (CDN) · qui brille (relative)"),
@@ -111,9 +118,14 @@ def main() -> None:
 
     pg = 3
     for title, txt, moral, lex, qs in STORIES_5AP:
+        img_fn = STORY_IMGS_5AP.get(title)
+        if img_fn and (ROOT / "assets" / "illustrations_5AP" / "tome2" / img_fn).exists():
+            txt_block = f'<div class="story-banner" style="padding:2.5mm; margin-bottom:2.5mm;"><div class="story-banner-img" style="width:36mm; height:48mm;"><img src="../assets/illustrations_5AP/tome2/{img_fn}" alt="{html.escape(title)}" /></div><div class="story-meta"><p class="chapter-text" style="margin:0;">{html.escape(txt)}</p></div></div>'
+        else:
+            txt_block = f'<div class="chapter-card"><p class="chapter-text">{html.escape(txt)}</p></div>'
         lex_h = "".join(f'<div class="lex-item"><b>{fr}</b><br/><span class="ar" style="color:var(--tome-primary);">{ar}</span> · <i>{en}</i></div>' for fr, ar, en in lex)
         qs_h = "".join(f'<div style="margin-bottom:2mm;"><b>{i}.</b> {html.escape(q)}<div class="work-area" style="min-height:14mm; margin-top:1mm;"></div></div>' for i, (q, _) in enumerate(qs, 1))
-        body = f"""<div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2></div><div class="chapter-card"><p class="chapter-text">{html.escape(txt)}</p></div><div class="tip-box"><b>Morale :</b> {html.escape(moral)}</div><div class="lexicon-box"><div class="lexicon-title">Lexique trilingue</div><div class="lexicon-grid">{lex_h}</div></div><div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">?</span><span class="ex-consigne">Compréhension</span></div>{qs_h}</div>"""
+        body = f"""<div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2></div>{txt_block}<div class="tip-box"><b>Morale :</b> {html.escape(moral)}</div><div class="lexicon-box"><div class="lexicon-title">Lexique trilingue</div><div class="lexicon-grid">{lex_h}</div></div><div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">?</span><span class="ex-consigne">Compréhension</span></div>{qs_h}</div>"""
         pages.append(make_page("BIBLIOTHÈQUE · 5AP (CM2)", "Lecture", body, pg))
         all_answers.append((f"{title} (p.{pg})", " | ".join(a for _, a in qs)))
         pg += 1

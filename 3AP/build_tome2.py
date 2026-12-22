@@ -192,7 +192,11 @@ STORY_IMGS_3AP = {
     "Vingt mille lieues sous les mers": "story_nautilus.jpg",
     "Heidi dans les montagnes": "story_heidi.jpg",
     "Le Magicien d'Oz": "story_oz.jpg",
+    "Le Chat Botté": "story_chat_botte.jpg",
+    "Alice au pays des merveilles": "story_alice.jpg",
     "Les Musiciens de Brême": "story_breme.jpg",
+    "Tarzan, l'enfant de la jungle": "story_tarzan.jpg",
+    "Hercule et les exploits du courage": "story_hercule.jpg",
 }
 
 
