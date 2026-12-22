@@ -36,9 +36,12 @@ def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
     )
     p2_body = f"""
     <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — التَّمَارِينُ</h2></div>
-    <div class="lexicon-box" style="direction:rtl; text-align:right; margin-bottom:3mm;">
-      <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
-      <div class="lexicon-grid">{vocab_html}</div>
+    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm; direction:rtl;">
+      <div class="lexicon-box" style="flex:1; direction:rtl; text-align:right; margin-bottom:0;">
+        <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
+        <div class="lexicon-grid">{vocab_html}</div>
+      </div>
+      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — تابع" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
     </div>
     <div class="ex-card" style="direction:rtl; text-align:right;">
       <div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" dir="rtl">أَسْئِلَةُ الْفَهْمِ</span></div>

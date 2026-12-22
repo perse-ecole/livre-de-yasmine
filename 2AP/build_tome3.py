@@ -37,9 +37,12 @@ def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
     )
     p2_body = f"""
     <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — التَّمَارِينُ</h2></div>
-    <div class="lexicon-box" style="direction:rtl; text-align:right; margin-bottom:3mm;">
-      <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
-      <div class="lexicon-grid">{vocab_html}</div>
+    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm; direction:rtl;">
+      <div class="lexicon-box" style="flex:1; direction:rtl; text-align:right; margin-bottom:0;">
+        <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
+        <div class="lexicon-grid">{vocab_html}</div>
+      </div>
+      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — تابع" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
     </div>
     <div class="ex-card" style="direction:rtl; text-align:right;">
       <div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" dir="rtl">أَسْئِلَةُ الْفَهْمِ</span></div>
@@ -107,7 +110,14 @@ def build_arabic_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[
         f'<div style="margin-bottom:2.2mm; direction:rtl; text-align:right; font-family:Cairo,Noto Sans Arabic,Tahoma,sans-serif; font-size:12pt; font-weight:600;"><b>{i}.</b> {q} <div style="border-bottom:1.2px dotted #7bb8a5; height:5mm;"></div></div>'
         for i, (q, _) in enumerate(st["questions"], 1)
     )
+    img2_fn = (st.get("img") or "").replace(".jpg", "_p2.jpg")
+    img2_block = (
+        f'<div style="width:100%; height:36mm; border-radius:10px; overflow:hidden; border:1.5px solid var(--tome-border); margin-bottom:2.5mm;">'
+        f'<img src="../assets/illustrations_2AP/tome3/{img2_fn}" alt="{html.escape(st["fr_title"])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>'
+        if img2_fn and (ROOT / "assets" / "illustrations_2AP" / "tome3" / img2_fn).is_file() else ""
+    )
     p2_body = f"""
+    {img2_block}
     <div class="ar-story-box" style="margin-bottom:3mm;">
       <div class="ar-story-title">{st['title']} (٢/٢)</div>
       {p2_paras}

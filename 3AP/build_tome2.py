@@ -36,9 +36,12 @@ def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
     )
     p2_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Exercices</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
-    <div class="lexicon-box" style="margin-bottom:3mm;">
-      <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
-      <div class="lexicon-grid">{vocab_html}</div>
+    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm;">
+      <div class="lexicon-box" style="flex:1; margin-bottom:0;">
+        <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
+        <div class="lexicon-grid">{vocab_html}</div>
+      </div>
+      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
     </div>
     <div class="ex-card">
       <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Compréhension du texte</span></div>
@@ -199,6 +202,17 @@ STORY_IMGS_3AP = {
     "Hercule et les exploits du courage": "story_hercule.jpg",
 }
 
+STORY_IMGS_3AP_P2 = {
+    "Vingt mille lieues sous les mers": "story_nautilus_p2.jpg",
+    "Heidi dans les montagnes": "story_heidi_p2.jpg",
+    "Le Magicien d'Oz": "story_oz_p2.jpg",
+    "Le Chat Botté": "story_chat_botte_p2.jpg",
+    "Alice au pays des merveilles": "story_alice_p2.jpg",
+    "Les Musiciens de Brême": "story_breme_p2.jpg",
+    "Tarzan, l'enfant de la jungle": "story_tarzan_p2.jpg",
+    "Hercule et les exploits du courage": "story_hercule_p2.jpg",
+}
+
 
 def build_story_pages(st: tuple, start_pg: int) -> tuple[list[str], tuple[str, str]]:
     title, ar, summary, chapters, moral, lex, qs = st
@@ -227,8 +241,13 @@ def build_story_pages(st: tuple, start_pg: int) -> tuple[list[str], tuple[str, s
         + "</div>"
         for ct, txt in chapters[2:]
     )
+    p2_img = STORY_IMGS_3AP_P2.get(title)
+    p2_img_html = ""
+    if p2_img and (ROOT / "assets" / "illustrations_3AP" / "tome2" / p2_img).exists():
+        p2_img_html = f'<div style="width:100%; height:42mm; border-radius:10px; overflow:hidden; border:2px solid var(--tome-border); margin-bottom:2.5mm;"><img src="../assets/illustrations_3AP/tome2/{p2_img}" alt="{html.escape(title)} — suite" style="width:100%; height:100%; object-fit:cover;" /></div>'
     p2_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)} — Suite et fin</h2><span class="sheet-title-ar ar">{ar}</span></div>
+    {p2_img_html}
     <div style="display:flex; flex-direction:column; gap:2.5mm;">{ch3_5}</div>
     """
     p2 = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture CE2 (2/3)", p2_body, start_pg + 1)

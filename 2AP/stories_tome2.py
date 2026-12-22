@@ -5,6 +5,8 @@ STORIES = [
         "title": "Robinson Crusoé",
         "ar": "رُوبِنْسُون كْرُوزُو",
         "img": "story_robinson.jpg",
+        "img_p2": "story_robinson_p2.jpg",
+        "img2": "story_robinson_p3.jpg",
         "summary": "Un marin naufragé apprend à construire sa cabane, cultiver la terre et vivre avec courage et patience sur une île déserte.",
         "moral": "Avec du courage, de la patience et du travail, on peut surmonter les situations les plus difficiles.",
         "chapters": [
@@ -45,6 +47,8 @@ STORIES = [
         "title": "Voyage au centre de la Terre",
         "ar": "رِحْلَةٌ إِلَى مَرْكَزِ الأَرْضِ",
         "img": "story_terre.jpg",
+        "img_p2": "story_terre_p2.jpg",
+        "img2": "story_terre_p3.jpg",
         "summary": "Le professeur Lidenbrock, Axel et Hans descendent dans les profondeurs d'un volcan endormi et découvrent un monde souterrain merveilleux.",
         "moral": "La curiosité scientifique et l'esprit d'équipe permettent de réaliser des découvertes extraordinaires.",
         "chapters": [
@@ -85,6 +89,7 @@ STORIES = [
         "title": "Le Château du Mystère (Dracula)",
         "ar": "قَصْرُ الأَسْرَارِ",
         "img": "story_dracula.jpg",
+        "img_p2": "story_dracula_p2.jpg",
         "img2": "story_dracula_2.jpg",
         "summary": "Une adaptation douce et adaptée aux enfants : deux jeunes amis élucident les secrets d'un vieux château perché dans les montagnes.",
         "moral": "La vérité et la lumière finissent toujours par dissiper les peurs et les mystères.",
@@ -168,6 +173,8 @@ STORIES = [
         "title": "Cendrillon",
         "ar": "سِنْدِرِيلَّا",
         "img": "story_cendrillon.jpg",
+        "img_p2": "story_cendrillon_p2.jpg",
+        "img2": "story_cendrillon_p3.jpg",
         "summary": "Grâce à sa patience, sa douceur et l'aide de sa marraine, Cendrillon voit sa bonté récompensée.",
         "moral": "La patience, la modestie et la gentillesse finissent toujours par être récompensées.",
         "chapters": [
@@ -208,6 +215,8 @@ STORIES = [
         "title": "L'Île au trésor",
         "ar": "جَزِيرَةُ الْكَنْزِ",
         "img": "story_tresor.jpg",
+        "img_p2": "story_tresor_p2.jpg",
+        "img2": "story_tresor_p3.jpg",
         "summary": "Le jeune Jim Hawkins découvre une carte ancienne et embarque sur l'Hispaniola pour une grande expédition maritime.",
         "moral": "La prudence, l'honnêteté et l'entraide sont plus précieuses que tout l'or du monde.",
         "chapters": [
@@ -248,6 +257,8 @@ STORIES = [
         "title": "Le Tour du monde en 80 jours",
         "ar": "حَوْلَ الْعَالَمِ فِي ٨٠ يَوْمًا",
         "img": "story_80jours.jpg",
+        "img_p2": "story_80jours_p2.jpg",
+        "img2": "story_80jours_p3.jpg",
         "summary": "Phileas Fogg et son fidèle Passepartout relèvent un défi incroyable : faire le tour de la planète en 80 jours.",
         "moral": "L'organisation, le sang-froid et la fidélité permettent de réussir les projets les plus ambitieux.",
         "chapters": [
@@ -288,6 +299,8 @@ STORIES = [
         "title": "Pinocchio",
         "ar": "بِينُوكْيُو",
         "img": "story_pinocchio.jpg",
+        "img_p2": "story_pinocchio_p2.jpg",
+        "img2": "story_pinocchio_p3.jpg",
         "summary": "Une marionnette en bois sculptée par Geppetto apprend que la vérité, le travail et l'amour filial font grandir.",
         "moral": "Dire toujours la vérité et travailler sérieusement rendent fier et libre.",
         "chapters": [
@@ -328,6 +341,8 @@ STORIES = [
         "title": "Le Livre de la jungle",
         "ar": "كِتَابُ الأَدْغَالِ",
         "img": "story_jungle.jpg",
+        "img_p2": "story_jungle_p2.jpg",
+        "img2": "story_jungle_p3.jpg",
         "summary": "Élevé par une famille de loups bienveillants, le petit Mowgli apprend la loi de la nature auprès de Baloo et Bagheera.",
         "moral": "Le respect des règles, l'amitié fidèle et le respect de la nature protègent chacun de nous.",
         "chapters": [
@@ -368,6 +383,7 @@ STORIES = [
         "title": "Aladin et la lampe merveilleuse",
         "ar": "عَلَاءُ الدِّينِ وَالْمِصْبَاحُ السِّحْرِيُّ",
         "img": "story_aladin.jpg",
+        "img_p2": "story_aladin_p2.jpg",
         "img2": "story_aladin_2.jpg",
         "summary": "Un jeune garçon au cœur pur découvre une vieille lampe en laiton dans une caverne enchantée.",
         "moral": "La générosité et la modestie rendent plus riche que tous les trésors d'une caverne.",
@@ -409,6 +425,8 @@ STORIES = [
         "title": "Sinbad le marin",
         "ar": "السِّنْدِبَادُ الْبَحْرِيُّ",
         "img": "story_sinbad.jpg",
+        "img_p2": "story_sinbad_p2.jpg",
+        "img2": "story_sinbad_p3.jpg",
         "summary": "Navigateur intrépide de Bagdad, Sinbad parcourt les mers sur son navire et découvre des îles étonnantes.",
         "moral": "Ne jamais désespérer devant les épreuves : la persévérance ouvre toujours une issue.",
         "chapters": [
@@ -449,6 +467,8 @@ STORIES = [
         "title": "Les Voyages de Gulliver",
         "ar": "رِحْلَاتُ غُولِيفَر",
         "img": "story_gulliver.jpg",
+        "img_p2": "story_gulliver_p2.jpg",
+        "img2": "story_gulliver_p3.jpg",
         "summary": "Après un naufrage, Gulliver se réveille au pays de Lilliput, où les habitants ne mesurent que quelques centimètres !",
         "moral": "Il faut toujours respecter les autres, quelle que soit leur taille ou leur différence.",
         "chapters": [
@@ -489,6 +509,8 @@ STORIES = [
         "title": "Le Petit Poucet",
         "ar": "عُقْلَةُ الإِصْبَعِ",
         "img": "story_poucet.jpg",
+        "img_p2": "story_poucet_p2.jpg",
+        "img2": "story_poucet_p3.jpg",
         "summary": "Le plus petit de sept frères utilise son intelligence et son sens de l'observation pour retrouver le chemin de la maison.",
         "moral": "On peut être petit par la taille et très grand par l'intelligence et le sang-froid.",
         "chapters": [
