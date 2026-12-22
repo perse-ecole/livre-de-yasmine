@@ -60,8 +60,12 @@ def build_story_pages(story: dict, start_pg: int) -> tuple[list[str], tuple[str,
     p1 = make_page("BIBLIOTHÈQUE · MES GRANDES AVENTURES", "Lecture 2AP (1/4)", p1_body, start_pg)
 
     ch3_4 = "".join(format_chapter(t, txt, "9.8pt") for t, txt in story["chapters"][2:4])
+    img_p2_html = ""
+    if story.get("img_p2"):
+        img_p2_html = f'<div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:2px solid #e7d8c9; margin-bottom:3mm;"><img src="{img_uri(story["img_p2"])}" alt="{html.escape(story["title"])} — illustration" style="width:100%; height:100%; object-fit:cover; object-position:center 25%;" /></div>'
     p2_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Suite du récit</h2><span class="sheet-title-ar ar">{story['ar']}</span></div>
+    {img_p2_html}
     {ch3_4}
     """
     p2 = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture 2AP (2/4)", p2_body, start_pg + 1)

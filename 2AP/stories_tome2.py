@@ -85,6 +85,7 @@ STORIES = [
         "title": "Le Château du Mystère (Dracula)",
         "ar": "قَصْرُ الأَسْرَارِ",
         "img": "story_dracula.jpg",
+        "img2": "story_dracula_2.jpg",
         "summary": "Une adaptation douce et adaptée aux enfants : deux jeunes amis élucident les secrets d'un vieux château perché dans les montagnes.",
         "moral": "La vérité et la lumière finissent toujours par dissiper les peurs et les mystères.",
         "chapters": [
@@ -125,6 +126,7 @@ STORIES = [
         "title": "La Belle et la Bête",
         "ar": "الْجَمِيلَةُ وَالْوَحْشُ",
         "img": "story_belle.jpg",
+        "img_p2": "story_belle_3.jpg",
         "img2": "story_belle_2.jpg",
         "summary": "Belle découvre que derrière une apparence impressionnante peut se cacher un cœur noble, généreux et attentif.",
         "moral": "La vraie beauté ne se voit pas avec les yeux, mais dans la bonté du cœur et la politesse.",
@@ -366,6 +368,7 @@ STORIES = [
         "title": "Aladin et la lampe merveilleuse",
         "ar": "عَلَاءُ الدِّينِ وَالْمِصْبَاحُ السِّحْرِيُّ",
         "img": "story_aladin.jpg",
+        "img2": "story_aladin_2.jpg",
         "summary": "Un jeune garçon au cœur pur découvre une vieille lampe en laiton dans une caverne enchantée.",
         "moral": "La générosité et la modestie rendent plus riche que tous les trésors d'une caverne.",
         "chapters": [
