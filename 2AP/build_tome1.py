@@ -55,45 +55,91 @@ def make_page(
 
 
 def build_graphisme_review_pages(start_pg: int) -> list[str]:
-    """2 pages de révision rapide du graphisme 0–9 (acquis en GS / 1AP)."""
-    groups = [
-        ("Révision rapide : chiffres 0 à 4", "مُرَاجَعَةُ الْأَرْقَامِ ٠ – ٤", DIGIT_GUIDES[:5]),
-        ("Révision rapide : chiffres 5 à 9", "مُرَاجَعَةُ الْأَرْقَامِ ٥ – ٩", DIGIT_GUIDES[5:]),
+    """2 pages d'entrée en 2AP : révision 1AP (nombres 0–69, dizaines/unités, doubles & moitiés)."""
+    p1_body = """
+    <div class="sheet-title-row">
+      <h2 class="sheet-title">Entrée en 2AP : Nombres de 0 à 69 (Dizaines &amp; Unités)</h2>
+      <span class="sheet-title-ar ar" dir="rtl">الْأَعْدَادُ مِنْ ٠ إِلَى ٦٩</span>
+    </div>
+    <div class="tip-box">
+      <strong>Rappel 2AP :</strong> 1 dizaine = 10 unités. Exemple : <b>47</b> = 4 dizaines + 7 unités = 40 + 7.
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Décompose ou recompose les nombres :</span></div>
+      <div class="grid-3">
+        <div class="math-pill"><span>38 = 30 +</span><span class="blank"></span></div>
+        <div class="math-pill"><span>54 = ___ + 4</span><span class="blank"></span></div>
+        <div class="math-pill"><span>6 d + 9 u =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>40 + 7 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>2 d + 5 u =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>61 = 60 +</span><span class="blank"></span></div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Compare avec &lt; , &gt; ou = :</span></div>
+      <div class="grid-3">
+        <div class="math-pill"><span>39 __ 41</span><span class="blank"></span></div>
+        <div class="math-pill"><span>64 __ 46</span><span class="blank"></span></div>
+        <div class="math-pill"><span>50 + 8 __ 58</span><span class="blank"></span></div>
+        <div class="math-pill"><span>27 __ 32</span><span class="blank"></span></div>
+        <div class="math-pill"><span>69 __ 65</span><span class="blank"></span></div>
+        <div class="math-pill"><span>40 + 3 __ 34</span><span class="blank"></span></div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">3</span><span class="ex-consigne">Complète les suites de 5 en 5 et de 10 en 10 :</span></div>
+      <div style="font-size:10.5pt; font-weight:700; line-height:2;">
+        <div>15 · 20 · 25 · <span class="blank"></span> · 35 · <span class="blank"></span> · 45 · <span class="blank"></span></div>
+        <div>18 · 28 · 38 · <span class="blank"></span> · 58 · <span class="blank"></span></div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:auto; border-left:4px solid var(--tome-accent); background:#fffaf0;">
+      <strong>📚 Lexique bilingue (FR / AR) :</strong> Unité = <span class="ar" dir="rtl">الْوَحْدَةُ</span> &nbsp;|&nbsp; Dizaine = <span class="ar" dir="rtl">الْعَشَرَةُ</span> &nbsp;|&nbsp; Comparer = <span class="ar" dir="rtl">الْمُقَارَنَةُ</span>
+    </div>
+    """
+    p2_body = """
+    <div class="sheet-title-row">
+      <h2 class="sheet-title">Calcul mental : Doubles, Moitiés &amp; Suite à 100</h2>
+      <span class="sheet-title-ar ar" dir="rtl">الضِّعْفُ وَالنِّصْفُ</span>
+    </div>
+    <div class="tip-box">
+      <strong>Astuce 2AP :</strong> Le double d'un nombre, c'est l'additionner avec lui-même (ex. double de 15 = 15 + 15 = 30).
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Trouve le double de chaque nombre :</span></div>
+      <div class="grid-3">
+        <div class="math-pill"><span>Double de 8 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Double de 12 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Double de 15 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Double de 20 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Double de 25 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Double de 30 =</span><span class="blank"></span></div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Trouve la moitié de chaque nombre :</span></div>
+      <div class="grid-3">
+        <div class="math-pill"><span>Moitié de 14 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Moitié de 20 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Moitié de 30 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Moitié de 40 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Moitié de 60 =</span><span class="blank"></span></div>
+        <div class="math-pill"><span>Moitié de 100 =</span><span class="blank"></span></div>
+      </div>
+    </div>
+    <div class="ex-card">
+      <div class="ex-head"><span class="ex-num">3</span><span class="ex-consigne">Problème rapide :</span></div>
+      <p style="margin:0 0 2mm 0; font-size:10pt;">Sami a 25 billes. Yasmine en a le double. Combien de billes a Yasmine ?</p>
+      <div style="font-weight:700;">Réponse : <span class="blank" style="min-width:45mm;"></span></div>
+    </div>
+    <div class="tip-box" style="margin-top:auto; border-left:4px solid var(--tome-accent); background:#fffaf0;">
+      <strong>📚 Lexique bilingue (FR / AR) :</strong> Double = <span class="ar" dir="rtl">الضِّعْفُ</span> &nbsp;|&nbsp; Moitié = <span class="ar" dir="rtl">النِّصْفُ</span> &nbsp;|&nbsp; Suite = <span class="ar" dir="rtl">الْمُتَتَالِيَةُ</span>
+    </div>
+    """
+    return [
+        make_page("RÉVISION 2AP · مُرَاجَعَةٌ", "Trimestre 1", p1_body, start_pg),
+        make_page("CALCUL MENTAL · الْحِسَابُ الذِّهْنِيُّ", "Trimestre 1", p2_body, start_pg + 1),
     ]
-    pages: list[str] = []
-    for idx, (title, ar_title, items) in enumerate(groups):
-        pg = start_pg + idx
-        blocks = []
-        for digit, ar_lbl, guide in items:
-            cells = (
-                f'<span class="trace-model"><span class="trace-dot"></span>{digit}</span>'
-                + f'<span class="trace-model">{digit}</span>'
-                + "".join(f'<span class="trace-ghost">{digit}</span>' for _ in range(6))
-            )
-            blocks.append(f"""
-            <div style="margin-bottom:2.5mm;">
-              <div style="display:flex; justify-content:space-between; font-size:9.2pt; font-weight:700; color:var(--tome-primary); margin-bottom:1mm;">
-                <span>Chiffre {digit} — {html.escape(guide)}</span>
-                <span class="ar" dir="rtl">{ar_lbl}</span>
-              </div>
-              <div class="trace-row">{cells}</div>
-            </div>
-            """)
-        body = f"""
-        <div class="sheet-title-row">
-          <h2 class="sheet-title">{title}</h2>
-          <span class="sheet-title-ar ar" dir="rtl">{ar_title}</span>
-        </div>
-        <div class="tip-box">
-          <strong>Révision rapide 2AP :</strong> Tu connais déjà les chiffres depuis la 1AP ! Trace-les proprement sur chaque ligne avant de passer au calcul mental et aux opérations.
-        </div>
-        {''.join(blocks)}
-        <div class="ex-card" style="margin-top:2mm;">
-          <div class="ex-head"><span class="ex-num">★</span><span class="ex-consigne">Écris les nombres manquants : &nbsp; 0 · ___ · 2 · ___ · 4 · 5 · ___ · 7 · ___ · 9</span></div>
-        </div>
-        """
-        pages.append(make_page("RÉVISION GRAPHISME · مُرَاجَعَةُ الْأَرْقَامِ", "Trimestre 1", body, pg))
-    return pages
 
 
 def _bilingual_vocab_box(terms: list[tuple[str, str]]) -> str:
@@ -230,9 +276,9 @@ def build_t1_sheets(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
     answers: list[tuple[str, str]] = []
 
     specs = [
-        ("Les nombres de 0 à 10", "الأَعْدَادُ مِنْ ٠ إِلَى ١٠", "Compte, complète les suites et associe chaque quantité.", [
-            ("Complète la file numérique", [("0, 1, 2, __, 4, __, 6", "3, 5"), ("10, 9, __, 7, __, 5", "8, 6"), ("2, 4, __, 8, __", "6, 10"), ("1, 3, 5, __, __", "7, 9")]),
-            ("Calcule les additions simples", [("3 + 2 =", "5"), ("4 + 4 =", "8"), ("6 + 3 =", "9"), ("5 + 5 =", "10"), ("7 + 2 =", "9"), ("1 + 8 =", "9")]),
+        ("Révision : les nombres de 0 à 69", "الأَعْدَادُ مِنْ ٠ إِلَى ٦٩", "Complète les suites et calcule sans poser.", [
+            ("Complète la file numérique (de 2 en 2 et de 5 en 5)", [("24, 26, 28, __, 32, __", "30, 34"), ("65, 60, __, 50, __, 40", "55, 45"), ("15, 25, __, 45, __", "35, 55"), ("39, 41, 43, __, __", "45, 47")]),
+            ("Calcule en ligne", [("24 + 12 =", "36"), ("35 + 14 =", "49"), ("48 - 15 =", "33"), ("57 - 23 =", "34"), ("40 + 29 =", "69"), ("68 - 30 =", "38")]),
         ]),
         ("Les compléments à 10", "مُكَمِّلَاتُ الْعَشَرَةِ", "Trouve ce qui manque pour arriver à 10 !", [
             ("Complète pour obtenir 10", [("6 + __ = 10", "4"), ("3 + __ = 10", "7"), ("8 + __ = 10", "2"), ("1 + __ = 10", "9"), ("5 + __ = 10", "5"), ("4 + __ = 10", "6")]),
@@ -599,7 +645,7 @@ def main() -> None:
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome1.jpg')}" alt="Yasmine étudiant les mathématiques" />
         </div>
-        <p class="cover-desc">Révision rapide des chiffres 0 à 9 (2 pages), renforcement calcul mental &amp; opérations posées avec lexique FR/AR, 60 fiches progressives T1–T3, 3 examens blancs, cahier ligné et corrigés.</p>
+        <p class="cover-desc">Programme officiel 2AP : calcul mental, opérations posées avec retenue, problèmes, lexique FR/AR, 60 fiches progressives T1–T3, 3 examens blancs, cahier ligné et corrigés.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>
@@ -632,7 +678,7 @@ def main() -> None:
         <div class="section-objectives">
           <h4>Au programme de ce trimestre :</h4>
           <ul>
-            <li>Réviser rapidement le tracé des chiffres de <b>0 à 9</b> (2 pages) et renforcer le calcul mental</li>
+            <li>Maîtriser les dizaines, unités, doubles et moitiés dès le début du T1</li>
             <li>Lire, écrire, comparer et ranger les nombres de <b>0 à 69</b></li>
             <li>Maîtriser les compléments à 10, doubles et additions/soustractions sans retenue</li>
           </ul>
@@ -753,7 +799,7 @@ def main() -> None:
     <p class="toc-intro">Toute ton année de Mathématiques et d'Écriture, du 1er au 3e trimestre, avec les corrigés à la fin.</p>
     <div class="toc-group">
       <div class="toc-group-title"><span>Trimestre 1 · Premiers pas & Nombres de 0 à 69</span><span>p. {pg_t1_start}</span></div>
-      <div class="toc-row"><span>Révision rapide Graphisme 0–9 (2 fiches)</span><span class="toc-pg">p. {pg_graph_start}</span></div>
+      <div class="toc-row"><span>Entrée en 2AP : Dizaines/Unités, Doubles &amp; Moitiés (2 fiches)</span><span class="toc-pg">p. {pg_graph_start}</span></div>
       <div class="toc-row"><span>Renforcement 2AP : Calcul mental, Opérations posées &amp; Problèmes + Lexique FR/AR (8 fiches)</span><span class="toc-pg">p. {pg_renf_start}</span></div>
       <div class="toc-row"><span>Mathématiques Série 1 (20 fiches progressives T1)</span><span class="toc-pg">p. {pg_s1_start}</span></div>
     </div>
