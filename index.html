@@ -304,12 +304,13 @@
     <div>
       <div class="brand-ar">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
       <div class="brand-title">La Collection de Yasmine</div>
-      <div class="brand-sub">Portail Éditorial · 2AP → 5AP</div>
+      <div class="brand-sub">Portail Éditorial · 1AP → 5AP</div>
     </div>
 
     <div>
       <div class="nav-section-title">Niveau scolaire</div>
       <div class="level-tabs">
+        <button class="level-btn" onclick="selectLevel('1AP', this)">1AP</button>
         <button class="level-btn active" onclick="selectLevel('2AP', this)">2AP</button>
         <button class="level-btn" onclick="selectLevel('3AP', this)">3AP</button>
         <button class="level-btn" onclick="selectLevel('4AP', this)">4AP</button>
@@ -486,9 +487,13 @@
     <!-- Cahier des charges -->
     <section class="panel" id="panel-specs">
       <div class="specs-box">
-        <h2 style="margin-top:0; color:var(--primary);">Architecture de la Collection (2AP → 5AP)</h2>
-        <p><strong>Collection d'enrichissement bilingue — Programme officiel algérien (MEN) + Parcours Bilingue (Mot de passe / Let's Go)</strong>. Zéro régression, zéro saut de classe. Chaque niveau suit la même structure en <strong>5 Tomes (~80–100 pages/tome)</strong> avec <strong>Trimestres 1, 2 et 3</strong>, corrigés en fin d'ouvrage, et évolution visuelle de Yasmine de 7 à 10 ans.</p>
+        <h2 style="margin-top:0; color:var(--primary);">Architecture de la Collection (1AP → 5AP)</h2>
+        <p><strong>Collection d'enrichissement bilingue — Programme officiel algérien (MEN) + Parcours Bilingue (Mot de passe / Let's Go)</strong>. Zéro régression, zéro saut de classe. Chaque niveau suit la même structure en <strong>5 Tomes</strong> avec <strong>Trimestres 1, 2 et 3</strong>, corrigés en fin d'ouvrage, et évolution visuelle de Yasmine de 6 à 10 ans.</p>
         <div class="specs-grid">
+          <div class="spec-card">
+            <h3>1AP (6 ans · Premiers pas)</h3>
+            <p>Maths &amp; Graphisme 0–9, dénombrement jusqu'à 99, additions/soustractions · Parcours Bilingue : Français CP (voyelles, syllabes, 10 mini-récits) &amp; Anglais <em>Let's Go 1</em> · Arabe 28 lettres vocalisées · Islam (6 sourates complètes) &amp; Éveil scientifique.</p>
+          </div>
           <div class="spec-card">
             <h3>2AP (Priorité 1)</h3>
             <p>Maths 0–999 (calcul mental, opérations posées avec retenue, problèmes &amp; lexique FR/AR, zéro régression GS) · Parcours Bilingue : Français <em>Mot de passe CE1</em> &amp; Anglais <em>Let's Go 2</em> · Arabe 100 % vocalisé · Tome 4 : récits + sourates, hadiths &amp; éducation civique 2AP.</p>
@@ -520,6 +525,46 @@
       { id: 5, title: "Tome 5 · Découverte & Jeux", sub: "Sciences, Algérie, jeux, diplôme" }
     ];
     const READY_BOOKS = {
+      "1AP-1": {
+        desc: "32 pages A4 : Graphisme 0–9 sur lignes, nombres 0–99, additions/soustractions, repérage, 6 devoirs T1–T3 & corrigés.",
+        html: "1AP/tome1_1ap.html?v=7",
+        pdf: "1AP/Tome1_1AP_Mathematiques_et_graphisme.pdf?v=7",
+        pdfImprimeur: "1AP/imprimeur/Tome1_1AP_Interieur_Imprimeur.pdf?v=7",
+        pdfCorriges: "1AP/imprimeur/Tome1_1AP_Corriges_Parents.pdf?v=7",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Graphisme 0–9", 3], ["Maths T1–T3", 8], ["Devoirs", 26], ["Corrigés", 32]]
+      },
+      "1AP-2": {
+        desc: "32 pages A4 : Parcours Bilingue CP (12 fiches sons/syllabes, 10 premiers récits doux, 6 bilans T1–T3 & corrigés).",
+        html: "1AP/tome2_1ap.html?v=7",
+        pdf: "1AP/Tome2_1AP_Mes_premiers_recits_et_francais_CP.pdf?v=7",
+        pdfImprimeur: "1AP/imprimeur/Tome2_1AP_Interieur_Imprimeur.pdf?v=7",
+        pdfCorriges: "1AP/imprimeur/Tome2_1AP_Corriges_Parents.pdf?v=7",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Sons & Syllabes", 3], ["Premiers Récits", 15], ["Bilans CP", 25], ["Corrigés", 31]]
+      },
+      "1AP-3": {
+        desc: "40 pages A4 : 28 lettres arabes 100 % vocalisées (14 fiches), 6 mini-récits, 6 devoirs Arabe T1–T3, Anglais Let's Go 1 & corrigés.",
+        html: "1AP/tome3_1ap.html?v=7",
+        pdf: "1AP/Tome3_1AP_Arabe_et_Anglais.pdf?v=7",
+        pdfImprimeur: "1AP/imprimeur/Tome3_1AP_Interieur_Imprimeur.pdf?v=7",
+        pdfCorriges: "1AP/imprimeur/Tome3_1AP_Corriges_Parents.pdf?v=7",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["28 Lettres", 3], ["Récits Arabe", 17], ["Devoirs Arabe", 23], ["Let's Go 1", 29], ["Corrigés", 38]]
+      },
+      "1AP-4": {
+        desc: "30 pages A4 (100 % arabe) : 6 sourates complètes (الفاتحة، الناس، الفلق، الإخلاص، الكوثر، النصر), 12 leçons Islam & Civique 1AP, 4 évaluations & corrigés.",
+        html: "1AP/tome4_1ap.html?v=7",
+        pdf: "1AP/Tome4_1AP_Mon_Islam_et_education_civique.pdf?v=7",
+        pdfImprimeur: "1AP/imprimeur/Tome4_1AP_Interieur_Imprimeur.pdf?v=7",
+        pdfCorriges: "1AP/imprimeur/Tome4_1AP_Corriges_Parents.pdf?v=7",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Coran intégral", 3], ["Exercices Coran", 9], ["Islam & Civique", 13], ["Évaluations", 25], ["Corrigés", 29]]
+      },
+      "1AP-5": {
+        desc: "31 pages A4 : 8 leçons Éveil 1AP, 4 lexiques trilingues, 4 Sudokus 4×4, 2 mots mêlés, 3 évaluations, Diplôme 1AP → 2AP & corrigés.",
+        html: "1AP/tome5_1ap.html?v=7",
+        pdf: "1AP/Tome5_1AP_Eveil_et_jeux.pdf?v=7",
+        pdfImprimeur: "1AP/imprimeur/Tome5_1AP_Interieur_Imprimeur.pdf?v=7",
+        pdfCorriges: "1AP/imprimeur/Tome5_1AP_Corriges_Parents.pdf?v=7",
+        jumps: [["Couverture", 1], ["Sommaire", 2], ["Éveil 1AP", 3], ["Lexiques", 11], ["Jeux & Sudokus", 15], ["Évaluations", 21], ["Diplôme 1AP", 24], ["Corrigés", 25]]
+      },
       "2AP-1": {
         desc: "91 pages A4 complètes : entrée en 2AP (dizaines/unités, doubles/moitiés), renforcement calcul mental/opérations/problèmes + lexique FR/AR, 60 fiches (T1–T3), 3 examens blancs et corrigés.",
         html: "2AP/tome1_2ap.html?v=7",
