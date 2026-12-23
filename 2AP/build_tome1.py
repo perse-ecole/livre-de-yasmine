@@ -794,6 +794,13 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    # Ajouts Chronomaths, Numération bilingue & Problèmes double opération
+    from ajouts_2ap import build_2ap_maths_ajouts
+    pg_aj = pg
+    aj_pages, aj_ans, pg = build_2ap_maths_ajouts(pg)
+    pages.extend(aj_pages)
+    all_answers.extend(aj_ans)
+
     # Corrigés
     pg_ans_start = pg
     ans_pages = build_answers_pages(pg, all_answers)
@@ -822,6 +829,7 @@ def main() -> None:
       <div class="toc-group-title"><span>Évaluation, Entraînement & Corrigés</span><span>p. {pg_exam_start}</span></div>
       <div class="toc-row"><span>3 Examens blancs trimestriels (T1, T2, T3)</span><span class="toc-pg">p. {pg_exam_start}</span></div>
       <div class="toc-row"><span>6 Devoirs &amp; Compositions officiels (T1, T2, T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
+      <div class="toc-row"><span>Chronomaths, Numération FR/AR &amp; Problèmes 2 étapes</span><span class="toc-pg">p. {pg_aj}</span></div>
       <div class="toc-row"><span>Atelier de dictée de nombres et cahier ligné</span><span class="toc-pg">p. {pg_note_start}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans_start}</span></div>
     </div>

@@ -599,6 +599,130 @@ html, body {
   background-position: 0 2mm;
 }
 
+/* Réglure Seyès simplifiée (Français / Anglais) */
+.seyes-area {
+  border: 1.4px solid #000000;
+  border-radius: 6px;
+  min-height: 26mm;
+  margin-top: 2mm;
+  padding: 1.5mm 3.5mm;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #000000;
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.8mm,
+    #cbd5e1 1.8mm,
+    #cbd5e1 2mm,
+    transparent 2mm,
+    transparent 3.8mm,
+    #cbd5e1 3.8mm,
+    #cbd5e1 4mm,
+    transparent 4mm,
+    transparent 5.8mm,
+    #cbd5e1 5.8mm,
+    #cbd5e1 6mm,
+    transparent 6mm,
+    transparent 7.6mm,
+    #4c1d95 7.6mm,
+    #4c1d95 8mm
+  );
+  background-position: 0 1mm;
+}
+
+/* Lignes d'écriture Arabe avec espace généreux pour les harakat */
+.ar-line-area {
+  border: 1.4px solid #000000;
+  border-radius: 6px;
+  min-height: 28mm;
+  margin-top: 2mm;
+  padding: 2mm 4mm;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #000000;
+  direction: rtl;
+  text-align: right;
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 5mm,
+    #e2e8f0 5mm,
+    #e2e8f0 5.3mm,
+    transparent 5.3mm,
+    transparent 11.6mm,
+    #0f766e 11.6mm,
+    #0f766e 12mm
+  );
+  background-position: 0 2mm;
+}
+
+/* Quadrillage léger 5x5 mm pour Mathématiques */
+.math-grid-area {
+  border: 1.4px solid #000000;
+  border-radius: 6px;
+  min-height: 26mm;
+  margin-top: 2mm;
+  padding: 2mm 3.5mm;
+  font-size: 9pt;
+  font-weight: 700;
+  color: #000000;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, #e2e8f0 0.5pt, transparent 0.5pt),
+    linear-gradient(to bottom, #e2e8f0 0.5pt, transparent 0.5pt);
+  background-size: 5mm 5mm;
+}
+
+.chrono-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f9ff;
+  border: 1.5px solid #0284c7;
+  border-radius: 8px;
+  padding: 2mm 4mm;
+  margin-bottom: 2.5mm;
+  font-size: 9.5pt;
+  font-weight: 800;
+  color: #000000;
+}
+
+/* Application automatique des réglures Seyès et quadrillage sur les zones d'écriture existantes */
+.tome1 .work-area {
+  border-color: #000000;
+  background-image:
+    linear-gradient(to right, #e2e8f0 0.5pt, transparent 0.5pt),
+    linear-gradient(to bottom, #e2e8f0 0.5pt, transparent 0.5pt);
+  background-size: 5mm 5mm;
+}
+
+.tome2 .work-area {
+  border-color: #000000;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.8mm,
+    #cbd5e1 1.8mm,
+    #cbd5e1 2mm,
+    transparent 2mm,
+    transparent 3.8mm,
+    #cbd5e1 3.8mm,
+    #cbd5e1 4mm,
+    transparent 4mm,
+    transparent 5.8mm,
+    #cbd5e1 5.8mm,
+    #cbd5e1 6mm,
+    transparent 6mm,
+    transparent 7.6mm,
+    #4c1d95 7.6mm,
+    #4c1d95 8mm
+  );
+  background-position: 0 1mm;
+}
+
 /* ===== CORRIGÉS ===== */
 .ans-grid {
   display: grid;

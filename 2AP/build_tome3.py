@@ -510,6 +510,12 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    from ajouts_2ap import build_2ap_arabe_anglais_ajouts
+    pg_aj = pg
+    aj_pages, aj_ans, pg = build_2ap_arabe_anglais_ajouts(pg)
+    pages.extend(aj_pages)
+    all_answers.extend(aj_ans)
+
     pg_ans = pg
     ans_pages = build_answers_pages(pg, all_answers)
     pages.extend(ans_pages)
@@ -532,6 +538,7 @@ def main() -> None:
       <div class="toc-group-title"><span>Écriture bilingue & Corrigés</span><span>p. {pg_write}</span></div>
       <div class="toc-row"><span>Cahier d'écriture & dictée (Arabe et Anglais)</span><span class="toc-pg">p. {pg_write}</span></div>
       <div class="toc-row"><span>6 Devoirs Arabe + 3 Tests Anglais (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
+      <div class="toc-row"><span>Dictées progressives (AR/EN) &amp; Quiz Langues</span><span class="toc-pg">p. {pg_aj}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

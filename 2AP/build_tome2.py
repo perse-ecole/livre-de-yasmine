@@ -382,6 +382,12 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    from ajouts_2ap import build_2ap_francais_ajouts
+    pg_aj = pg
+    aj_pages, aj_ans, pg = build_2ap_francais_ajouts(pg)
+    pages.extend(aj_pages)
+    all_answers.extend(aj_ans)
+
     pg_ans = pg
     ans_pages = build_answers_pages(pg, all_answers)
     pages.extend(ans_pages)
@@ -406,6 +412,7 @@ def main() -> None:
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Petites fables et morales</span><span class="toc-pg">p. {pg_fables}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Français CE1 (24 fiches T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>6 Bilans &amp; Compositions CE1 (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
+        <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Grammaire visuelle, 6 Dictées Seyès &amp; Quiz</span><span class="toc-pg">p. {pg_aj}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Dessiner et écrire mes aventures</span><span class="toc-pg">p. {pg_crea}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
       </div>
