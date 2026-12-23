@@ -49,7 +49,7 @@ def main() -> None:
           <span class="badge badge-accent">Arabe RTL + Appui FR</span>
         </div>
         <div class="cover-art-frame"><img src="../assets/illustrations_3AP/cover_tome1.jpg" alt="Couverture 3AP Tome 1" /></div>
-        <p class="cover-desc">9 fiches progressives en arabe RTL avec appui français (T1, T2, T3), 6 sujets modèles de devoirs et compositions, et cahier des corrigés complet.</p>
+        <p class="cover-desc">30 fiches progressives en arabe RTL avec appui français (T1, T2, T3), 6 sujets modèles de devoirs et compositions, et cahier des corrigés complet.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>
@@ -81,10 +81,10 @@ def main() -> None:
     <h2 class="toc-title">Sommaire — Tome 1 (3AP)</h2>
     <div class="toc-group">
       <div class="toc-group-title"><span>Mathématiques 3AP (T1, T2, T3)</span><span>p. {pg_maths}</span></div>
-      <div class="toc-row"><span>Trimestre 1 : Nombres jusqu'à 99 999, longueurs &amp; opérations (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
-      <div class="toc-row"><span>Trimestre 2 : Multiplication posée, périmètre, masses &amp; capacités (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 3}</span></div>
-      <div class="toc-row"><span>Trimestre 3 : Division simple, durées, lecture de l'heure &amp; problèmes (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 6}</span></div>
-      <div class="toc-row"><span>6 Sujets modèles de devoirs &amp; compositions (T1, T2, T3)</span><span class="toc-pg">p. {pg_maths + 9}</span></div>
+      <div class="toc-row"><span>Trimestre 1 : Nombres jusqu'à 99 999, longueurs &amp; opérations (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
+      <div class="toc-row"><span>Trimestre 2 : Multiplication posée, périmètre, masses &amp; capacités (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 10}</span></div>
+      <div class="toc-row"><span>Trimestre 3 : Division simple, durées, lecture de l'heure &amp; problèmes (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 20}</span></div>
+      <div class="toc-row"><span>6 Sujets modèles de devoirs &amp; compositions (T1, T2, T3)</span><span class="toc-pg">p. {pg_maths + 30}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

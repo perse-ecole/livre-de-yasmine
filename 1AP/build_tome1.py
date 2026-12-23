@@ -108,10 +108,10 @@ def main() -> None:
     <h2 class="toc-title">Sommaire — Tome 1 (1AP)</h2>
     <div class="toc-group">
       <div class="toc-row"><span>1. Graphisme &amp; Écriture des chiffres 0 à 9 (5 fiches lignées)</span><span class="toc-pg">p. {pg_graph}</span></div>
-      <div class="toc-row"><span>2. Trimestre 1 : Nombres 0–19, repérage &amp; compléments à 10 (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
-      <div class="toc-row"><span>3. Trimestre 2 : Nombres 20–49, dizaines/unités &amp; formes (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 3}</span></div>
-      <div class="toc-row"><span>4. Trimestre 3 : Jusqu'à 99 sans retenue, monnaie DA &amp; heure (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 6}</span></div>
-      <div class="toc-row"><span>5. 6 Sujets modèles de devoirs &amp; compositions (T1, T2, T3)</span><span class="toc-pg">p. {pg_maths + 9}</span></div>
+      <div class="toc-row"><span>2. Trimestre 1 : Nombres 0–19, repérage &amp; compléments à 10 (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
+      <div class="toc-row"><span>3. Trimestre 2 : Nombres 20–49, dizaines/unités &amp; formes (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 10}</span></div>
+      <div class="toc-row"><span>4. Trimestre 3 : Jusqu'à 99 sans retenue, monnaie DA &amp; heure (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 20}</span></div>
+      <div class="toc-row"><span>5. 6 Sujets modèles de devoirs &amp; compositions (T1, T2, T3)</span><span class="toc-pg">p. {pg_maths + 30}</span></div>
       <div class="toc-row"><span>6. Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

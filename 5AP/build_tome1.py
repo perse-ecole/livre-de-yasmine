@@ -34,7 +34,7 @@ def main() -> None:
         <h2 class="cover-subtitle">Mathématiques &amp; Géométrie (5AP)</h2>
         <div class="cover-badges"><span class="badge">Pourcentages · Échelles · Volumes</span><span class="badge">Fractions &amp; Décimaux avancés</span><span class="badge badge-accent">Arabe RTL + تقييم المكتسبات</span></div>
         <div class="cover-art-frame"><img src="../assets/illustrations_5AP/cover_tome1.jpg" alt="Couverture 5AP Tome 1" /></div>
-        <p class="cover-desc">9 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles types تقييم المكتسبات et cahier des corrigés détaillés.</p>
+        <p class="cover-desc">30 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles types تقييم المكتسبات et cahier des corrigés détaillés.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>
       <div class="cover-footer"><span>5e Année Primaire (5AP) · Algérie</span><span>Format A4 · Édition Éducative</span></div>
@@ -59,10 +59,10 @@ def main() -> None:
     toc_body = f"""
     <h2 class="toc-title">Sommaire — Tome 1 (5AP)</h2>
     <div class="toc-group">
-      <div class="toc-row"><span>Trimestre 1 : Décimaux, fractions, angles &amp; aires (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
-      <div class="toc-row"><span>Trimestre 2 : Pourcentages, cercle, proportionnalité &amp; échelles (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 3}</span></div>
-      <div class="toc-row"><span>Trimestre 3 : Volumes, vitesse moyenne &amp; synthèse CEM (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 6}</span></div>
-      <div class="toc-row"><span>6 Sujets modèles تقييم المكتسبات (T1–T3)</span><span class="toc-pg">p. {pg_maths + 9}</span></div>
+      <div class="toc-row"><span>Trimestre 1 : Décimaux, fractions, angles &amp; aires (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
+      <div class="toc-row"><span>Trimestre 2 : Pourcentages, cercle, proportionnalité &amp; échelles (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 10}</span></div>
+      <div class="toc-row"><span>Trimestre 3 : Volumes, vitesse moyenne &amp; synthèse CEM (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 20}</span></div>
+      <div class="toc-row"><span>6 Sujets modèles تقييم المكتسبات (T1–T3)</span><span class="toc-pg">p. {pg_maths + 30}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

@@ -46,7 +46,7 @@ def main() -> None:
           <span class="badge badge-accent">Arabe RTL + Appui FR</span>
         </div>
         <div class="cover-art-frame"><img src="../assets/illustrations_4AP/cover_tome1.jpg" alt="Couverture 4AP Tome 1" /></div>
-        <p class="cover-desc">9 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles de devoirs et compositions, et corrigés complets.</p>
+        <p class="cover-desc">30 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles de devoirs et compositions, et corrigés complets.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>
       <div class="cover-footer"><span>4e Année Primaire (4AP) · Algérie</span><span>Format A4 · Édition Éducative</span></div>
@@ -72,10 +72,10 @@ def main() -> None:
     <h2 class="toc-title">Sommaire — Tome 1 (4AP)</h2>
     <div class="toc-group">
       <div class="toc-group-title"><span>Mathématiques 4AP (T1, T2, T3)</span><span>p. {pg_maths}</span></div>
-      <div class="toc-row"><span>Trimestre 1 : Grands nombres, millions, angles &amp; multiplication (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
-      <div class="toc-row"><span>Trimestre 2 : Fractions, division euclidienne, aires &amp; proportionnalité (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 3}</span></div>
-      <div class="toc-row"><span>Trimestre 3 : Nombres décimaux, capacités, durées &amp; bilans (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 6}</span></div>
-      <div class="toc-row"><span>6 Sujets modèles de devoirs &amp; compositions (T1–T3)</span><span class="toc-pg">p. {pg_maths + 9}</span></div>
+      <div class="toc-row"><span>Trimestre 1 : Grands nombres, millions, angles &amp; multiplication (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
+      <div class="toc-row"><span>Trimestre 2 : Fractions, division euclidienne, aires &amp; proportionnalité (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 10}</span></div>
+      <div class="toc-row"><span>Trimestre 3 : Nombres décimaux, capacités, durées &amp; bilans (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 20}</span></div>
+      <div class="toc-row"><span>6 Sujets modèles de devoirs &amp; compositions (T1–T3)</span><span class="toc-pg">p. {pg_maths + 30}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """

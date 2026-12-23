@@ -138,7 +138,7 @@ def main() -> None:
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome1.jpg')}" alt="Yasmine étudiant les mathématiques" />
         </div>
-        <p class="cover-desc">Programme algérien 2AP : révision d'entrée 0–69, 9 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles et cahier des corrigés complet.</p>
+        <p class="cover-desc">Programme algérien 2AP : révision d'entrée 0–69, 30 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles et cahier des corrigés complet.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>
@@ -176,10 +176,10 @@ def main() -> None:
     <p class="toc-intro">Toute ton année de Mathématiques en arabe RTL avec appui français, du 1er au 3e trimestre, et les corrigés à la fin.</p>
     <div class="toc-group">
       <div class="toc-row"><span>1. Révision d'entrée 2AP : Nombres 0–69, Doubles &amp; Moitiés (2 fiches)</span><span class="toc-pg">p. {pg_graph}</span></div>
-      <div class="toc-row"><span>2. Trimestre 1 : Nombres 0–69, alignement &amp; addition avec retenue (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
-      <div class="toc-row"><span>3. Trimestre 2 : Centaines 100–999, angle droit, multiplication &amp; dinar (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 3}</span></div>
-      <div class="toc-row"><span>4. Trimestre 3 : Tables 2–5, solides, capacités &amp; problèmes à 2 étapes (3 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 6}</span></div>
-      <div class="toc-row"><span>5. 6 Sujets modèles de devoirs &amp; compositions (T1, T2, T3)</span><span class="toc-pg">p. {pg_maths + 9}</span></div>
+      <div class="toc-row"><span>2. Trimestre 1 : Nombres 0–69, alignement &amp; addition avec retenue (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths}</span></div>
+      <div class="toc-row"><span>3. Trimestre 2 : Centaines 100–999, angle droit, multiplication &amp; dinar (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 10}</span></div>
+      <div class="toc-row"><span>4. Trimestre 3 : Tables 2, 3, 4, 5, 10, solides, capacités &amp; problèmes à 2 étapes (10 fiches RTL)</span><span class="toc-pg">p. {pg_maths + 20}</span></div>
+      <div class="toc-row"><span>5. 6 Sujets modèles de devoirs &amp; compositions (T1, T2, T3)</span><span class="toc-pg">p. {pg_maths + 30}</span></div>
       <div class="toc-row"><span>6. Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """
