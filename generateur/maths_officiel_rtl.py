@@ -11,8 +11,11 @@ from __future__ import annotations
 import html
 import math
 
-from maths_data_1ap_2ap import get_1ap_data, get_2ap_data
-from maths_data_3ap_4ap_5ap import get_3ap_data, get_4ap_data, get_5ap_data
+from maths_1ap_onps import get_1ap_onps_data
+from maths_2ap_onps import get_2ap_onps_data
+from maths_3ap_onps import get_3ap_onps_data
+from maths_4ap_onps import get_4ap_onps_data
+from maths_5ap_onps import get_5ap_onps_data
 
 
 def clock_svg(hour: int, minute: int) -> str:
@@ -208,19 +211,19 @@ def build_level_tome1_pages(level: str, start_pg: int) -> tuple[list[str], list[
     tbl_5ap_dec = place_table(["عَشَرَات", "وَحَدَات", ",", "أَجْزَاءُ 10", "أَجْزَاءُ 100"])
 
     if level == "1AP":
-        specs, sujets = get_1ap_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap)
+        specs, sujets = get_1ap_onps_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap, tbl_2ap)
     elif level == "2AP":
-        specs, sujets = get_2ap_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap, tbl_2ap)
+        specs, sujets = get_2ap_onps_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap, tbl_2ap)
     elif level == "3AP":
-        specs, sujets = get_3ap_data(clock_svg, rect_svg, square_svg, tbl_3ap, tbl_3ap_dm)
+        specs, sujets = get_3ap_onps_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap, tbl_2ap)
     elif level == "4AP":
-        specs, sujets = get_4ap_data(clock_svg, rect_svg, square_svg, frac_bar_svg, tbl_4ap_t1)
+        specs, sujets = get_4ap_onps_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap, tbl_2ap)
     else:
-        specs, sujets = get_5ap_data(clock_svg, rect_svg, square_svg, circle_svg, tbl_5ap_dec)
+        specs, sujets = get_5ap_onps_data(clock_svg, rect_svg, square_svg, triangle_pair_svg, bande_num, tbl_1ap, tbl_2ap)
 
     # Contrôle anti-doublon strict (titres et énoncés de problèmes)
     titles = [s[1] for s in specs] + [s[1] for s in sujets]
-    problems = [s[9] for s in specs] + [s[3] for s in sujets]
+    problems = [s[9] for s in specs] + [s[-3] for s in sujets]
     if len(set(titles)) != len(titles):
         raise ValueError(f"[{level}] Doublon détecté dans les titres de fiches !")
     if len(set(problems)) != len(problems):
@@ -233,7 +236,12 @@ def build_level_tome1_pages(level: str, start_pg: int) -> tuple[list[str], list[
         answers.append((f"{title_ar} (ص {pg})", ans))
         pg += 1
 
-    for trim_ar, title_ar, exs, pb_ar, pb_fr, ans in sujets:
+    for s in sujets:
+        if len(s) == 6:
+            trim_ar, title_ar, exs, pb_ar, pb_fr, ans = s
+        else:
+            trim_ar, title_ar, e1_q, e1_h, e2_q, e2_h, e3_q, e3_h, pb_ar, pb_fr, ans = s
+            exs = [(e1_q, e1_h, 24), (e2_q, e2_h, 24), (e3_q, e3_h, 24)]
         body = _sujet_modele(exs, pb_ar, pb_fr)
         pages.append(render_rtl_page(level, trim_ar, f"نَمَاذِجُ فُرُوضٍ وَاخْتِبَارَاتٍ · {level}", title_ar, body, pg))
         answers.append((f"{title_ar} (ص {pg})", ans))
