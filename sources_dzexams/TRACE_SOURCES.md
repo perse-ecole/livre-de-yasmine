@@ -78,31 +78,41 @@ Règle stricte : **100 % des exercices de Mathématiques proviennent exclusiveme
 
 ---
 
-## 3AP — Cahier d'activités ONPS & Sujets réels
+## 3AP — Cahier d'activités ONPS & Sujets DZExams
 
-- **Source principale (Fiches 1 à 30 & Sujets 2–6)** : `sources_dzexams/3AP/كراس النشاطات في الرياضيات للسنة الثالثة - الجيل الثاني.pdf`
-- **Source Sujet 1** : `sources_dzexams/3AP/document (1).pdf`
+- **Source principale (Fiches 1 à 30)** : `sources_dzexams/3AP/كراس النشاطات في الرياضيات للسنة الثالثة - الجيل الثاني.pdf`
+- **Sources Sujets Modèles (1 à 6)** : 63 PDFs réels dans `sources_dzexams/3AP/` (dont `dzexams-sujet-Mmx0dW1R...`, `T3NsQUZ1...`, `NGN1dWRm...`, `TFBndi9j...`, `MFVFbVZR...`, `N255ZUhW...`)
 
 | Fiche / Sujet | Titre | Trimestre | Source exacte & Page d'origine |
 | :--- | :--- | :--- | :--- |
 | Fiches 1–10 | الجمع والطرح، 0–999، السعات، الضعف والنصف | T1 | ONPS 3AP · p. 7–27 (PDF p. 8–28) |
 | Fiches 11–20 | الزاوية القائمة، 9999، الأطوال، الضرب، السعات | T2 | ONPS 3AP · p. 29–53 (PDF p. 30–54) |
 | Fiches 21–30 | المجسمات، 99 999، الدائرة، المدد، القسمة، المشكلات | T3 | ONPS 3AP · p. 55–77 (PDF p. 56–78) |
-| Sujet 1 | كتابة الأعداد أقل من 10 000 | T1 | `document (1).pdf` · p. 1 |
-| Sujets 2–6 | القسمة، مشكلات حسابية، الأشكال المركبة، 99 999، الضرب | T2–T3 | ONPS 3AP · p. 57, 61, 71, 74, 75, 79, 80 |
+| Sujet 1 | تقويم المقادير والقياس | T1 | `dzexams-sujet-Mmx0dW1R...pdf` · p. 1 |
+| Sujet 2 | تقويم شامل — كامل الميادين | T1 | `dzexams-sujet-T3NsQUZ1...pdf` · p. 1 |
+| Sujet 3 | فرض الفصل الثاني فيفري 2025 | T2 | `dzexams-sujet-NGN1dWRm...pdf` · p. 1 |
+| Sujet 4 | اختبار الفصل الثاني 2025-2026 | T2 | `dzexams-sujet-TFBndi9j...pdf` · p. 1 |
+| Sujet 5 | اختبار الفصل الثالث (1) | T3 | `dzexams-sujet-MFVFbVZR...pdf` · p. 1 |
+| Sujet 6 | امتحان الفصل الثالث (2) 2025-2026 | T3 | `dzexams-sujet-N255ZUhW...pdf` · p. 1 |
 
 ---
 
-## 4AP — Cahier d'activités ONPS
+## 4AP — Cahier d'activités ONPS & Sujets DZExams
 
-- **Source unique (Fiches 1 à 30 & Sujets Modèles 1 à 6)** : `sources_dzexams/4AP/كراس النشاطات في الرياضيات للسنة الرابعة ابتدائي - الجيل الثاني.pdf`
+- **Source principale (Fiches 1 à 30)** : `sources_dzexams/4AP/كراس النشاطات في الرياضيات للسنة الرابعة ابتدائي - الجيل الثاني.pdf`
+- **Sources Sujets Modèles (1 à 6)** : 76 PDFs réels dans `sources_dzexams/4AP/` (dont `dzexams-sujet-QU1jeTFR...`, `OHRtc01u...`, `R2w1VzN6...`, `SXZVeW1x...`, `MTJhbTVw...`, `NFVBazhZ...`)
 
 | Fiche / Sujet | Titre | Trimestre | Source exacte & Page d'origine |
 | :--- | :--- | :--- | :--- |
 | Fiches 1–10 | الجمع والطرح، الجداول، الأطوال، المضاعفات، الملايين، الضرب | T1 | ONPS 4AP · p. 7–33 (PDF p. 8–34) |
 | Fiches 11–20 | المحيط، الرباعيات، القسمة، التناسبية، التناظر، الكسور | T2 | ONPS 4AP · p. 36–64 (PDF p. 37–65) |
 | Fiches 21–30 | المجسمات، الكسور العشرية، المدد، الأعداد العشرية، المساحات | T3 | ONPS 4AP · p. 66–83 (PDF p. 67–84) |
-| Sujets 1–6 | مسائل إضافية، الفاتورة، الكسور، القسمة، العشرية، المحيط | T1–T3 | ONPS 4AP · p. 36, 57, 62, 64, 69, 78, 81, 83, 84, 85 |
+| Sujet 1 | اختبار الفصل الأول (1) | T1 | `dzexams-sujet-QU1jeTFR...pdf` · p. 1 |
+| Sujet 2 | اختبار الفصل الأول (2) | T1 | `dzexams-sujet-OHRtc01u...pdf` · p. 1 |
+| Sujet 3 | اختبار الفصل الثاني (1) 2024-2025 | T2 | `dzexams-sujet-R2w1VzN6...pdf` · p. 1 |
+| Sujet 4 | اختبار الفصل الثاني (2) 2024-2025 | T2 | `dzexams-sujet-SXZVeW1x...pdf` · p. 1 |
+| Sujet 5 | اختبار الفصل الثالث (1) | T3 | `dzexams-sujet-MTJhbTVw...pdf` · p. 1 |
+| Sujet 6 | اختبار الفصل الثالث (2) 2023-2024 | T3 | `dzexams-sujet-NFVBazhZ...pdf` · p. 1 |
 
 ---
 
