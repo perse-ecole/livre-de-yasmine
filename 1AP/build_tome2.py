@@ -135,6 +135,15 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", a))
         pg += 1
 
+    from langues_lot2 import build_dictees_fr, build_grammaire_pages, upgrade_writing_rulings
+    pg_lot2 = pg
+    gr_pages, gr_ans, pg = build_grammaire_pages("1AP", pg)
+    pages.extend(gr_pages)
+    all_answers.extend(gr_ans)
+    df_pages, df_ans, pg = build_dictees_fr("1AP", pg)
+    pages.extend(df_pages)
+    all_answers.extend(df_ans)
+
     # 4. Corrigés paginés (14 max)
     pg_ans = pg
     for i in range(0, len(all_answers), 14):
@@ -149,12 +158,13 @@ def main() -> None:
       <div class="toc-row"><span>1. Sons, Syllabes &amp; Écriture guidée CP (12 fiches T1–T3)</span><span class="toc-pg">p. {pg_sons}</span></div>
       <div class="toc-row"><span>2. Mes 10 premiers récits doux &amp; compréhension</span><span class="toc-pg">p. {pg_recits}</span></div>
       <div class="toc-row"><span>3. 6 Bilans &amp; Évaluations CP (T1, T2, T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
-      <div class="toc-row"><span>4. Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
+      <div class="toc-row"><span>4. Grammaire visuelle &amp; 3 Dictées Seyès (T1–T3)</span><span class="toc-pg">p. {pg_lot2}</span></div>
+      <div class="toc-row"><span>5. Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "1AP · Tome 2", toc, 2)
 
-    full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 2 (1AP) - Français CP & Premiers Récits</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body><main>{"".join(pages)}</main></body></html>"""
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 2 (1AP) - Français CP & Premiers Récits</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body><main>{"".join(pages)}</main></body></html>""")
     html_out = out_dir / "tome2_1ap.html"
     pdf_out = out_dir / "Tome2_1AP_Mes_premiers_recits_et_francais_CP.pdf"
     html_out.write_text(full_html, encoding="utf-8")

@@ -160,6 +160,15 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    from langues_lot2 import build_dictees_fr, build_grammaire_pages, upgrade_writing_rulings
+    pg_lot2 = pg
+    gr_pages, gr_ans, pg = build_grammaire_pages("5AP", pg)
+    pages.extend(gr_pages)
+    all_answers.extend(gr_ans)
+    df_pages, df_ans, pg = build_dictees_fr("5AP", pg)
+    pages.extend(df_pages)
+    all_answers.extend(df_ans)
+
     pg_ans = pg
     for i in range(0, len(all_answers), 14):
         chunk = all_answers[i:i + 14]
@@ -167,9 +176,9 @@ def main() -> None:
         pages.append(make_page("CORRIGÉS · 5AP TOME 2", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
         pg += 1
 
-    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 2", f'<h2 class="toc-title">Sommaire — Tome 2 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>24 Grands récits littéraires 5AP (avec exercices)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>12 fiches de Français niveau CM2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div><div class="toc-row"><span>6 Devoirs &amp; Compositions (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
+    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 2", f'<h2 class="toc-title">Sommaire — Tome 2 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>24 Grands récits littéraires 5AP (avec exercices)</span><span class="toc-pg">p. 3</span></div><div class="toc-row"><span>12 fiches de Français niveau CM2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div><div class="toc-row"><span>6 Devoirs &amp; Compositions (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div><div class="toc-row"><span>Grammaire CEM &amp; 3 Dictées Seyès (T1–T3)</span><span class="toc-pg">p. {pg_lot2}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
 
-    full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 2 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>"""
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 2 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>""")
     out_dir = ROOT / "5AP"
     html_out = out_dir / "tome2_5ap.html"
     pdf_out = out_dir / "Tome2_5AP_Mes_grandes_aventures.pdf"

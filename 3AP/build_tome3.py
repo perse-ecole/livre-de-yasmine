@@ -248,6 +248,12 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    from langues_lot2 import build_dictees_ar_en, upgrade_writing_rulings
+    pg_lot2 = pg
+    d3_pages, d3_ans, pg = build_dictees_ar_en("3AP", pg)
+    pages.extend(d3_pages)
+    all_answers.extend(d3_ans)
+
     pg_ans = pg
     chunk_size = 14
     for i in range(0, len(all_answers), chunk_size):
@@ -270,12 +276,13 @@ def main() -> None:
       <div class="toc-row"><span>My English Library : 6 stories</span><span class="toc-pg">p. {pg_en_st}</span></div>
       <div class="toc-row"><span>English Workshop : 12 worksheets Let's Go 3</span><span class="toc-pg">p. {pg_en_ws}</span></div>
       <div class="toc-row"><span>6 Devoirs Arabe + 3 Tests Anglais (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
+      <div class="toc-row"><span>6 Dictées Arabe &amp; Anglais (interlignes T1–T3)</span><span class="toc-pg">p. {pg_lot2}</span></div>
       <div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "3AP · Tome 3", toc_body, 2)
 
-    full_html = f"""<!DOCTYPE html>
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
@@ -286,7 +293,7 @@ def main() -> None:
   {''.join(pages)}
 </body>
 </html>
-"""
+""")
     out_dir = ROOT / "3AP"
     html_out = out_dir / "tome3_3ap.html"
     pdf_out = out_dir / "Tome3_3AP_Arabe_et_Anglais.pdf"

@@ -407,6 +407,15 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    from langues_lot2 import build_dictees_fr, build_grammaire_pages, upgrade_writing_rulings
+    pg_lot2 = pg
+    gr_pages, gr_ans, pg = build_grammaire_pages("3AP", pg)
+    pages.extend(gr_pages)
+    all_answers.extend(gr_ans)
+    df_pages, df_ans, pg = build_dictees_fr("3AP", pg)
+    pages.extend(df_pages)
+    all_answers.extend(df_ans)
+
     pg_ans = pg
     ap = build_answers_pages(pg, all_answers)
     pages.extend(ap)
@@ -426,13 +435,14 @@ def main() -> None:
       <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:4mm;">
         <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>24 fiches de Français CE2 (T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
         <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>6 Devoirs &amp; Compositions (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
+        <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>Grammaire &amp; 3 Dictées Seyès (T1–T3)</span><span class="toc-pg">p. {pg_lot2}</span></div>
         <div class="toc-row" style="font-size:8.6pt; padding:1mm 1.5mm;"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
       </div>
     </div>
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "3AP · Tome 2", toc_body, 2)
 
-    full_html = f"""<!DOCTYPE html>
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
@@ -443,7 +453,7 @@ def main() -> None:
   {''.join(pages)}
 </body>
 </html>
-"""
+""")
     out_dir = ROOT / "3AP"
     html_out = out_dir / "tome2_3ap.html"
     pdf_out = out_dir / "Tome2_3AP_Mes_grandes_aventures.pdf"

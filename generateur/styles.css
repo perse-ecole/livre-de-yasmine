@@ -599,36 +599,20 @@ html, body {
   background-position: 0 2mm;
 }
 
-/* Réglure Seyès simplifiée (Français / Anglais) */
+/* Réglure Seyès simplifiée (Français / Anglais) — SVG net sans irrégularité d'épaisseur */
 .seyes-area {
   border: 1.4px solid #000000;
   border-radius: 6px;
-  min-height: 26mm;
+  min-height: 32mm;
   margin-top: 2mm;
   padding: 1.5mm 3.5mm;
   font-size: 9pt;
   font-weight: 700;
   color: #000000;
   background-color: #ffffff;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 1.8mm,
-    #cbd5e1 1.8mm,
-    #cbd5e1 2mm,
-    transparent 2mm,
-    transparent 3.8mm,
-    #cbd5e1 3.8mm,
-    #cbd5e1 4mm,
-    transparent 4mm,
-    transparent 5.8mm,
-    #cbd5e1 5.8mm,
-    #cbd5e1 6mm,
-    transparent 6mm,
-    transparent 7.6mm,
-    #4c1d95 7.6mm,
-    #4c1d95 8mm
-  );
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='100' height='8mm' viewBox='0 0 100 8'%3E%3Cline x1='0' y1='2' x2='100' y2='2' stroke='%23cbd5e1' stroke-width='0.22'/%3E%3Cline x1='0' y1='4' x2='100' y2='4' stroke='%23cbd5e1' stroke-width='0.22'/%3E%3Cline x1='0' y1='6' x2='100' y2='6' stroke='%23cbd5e1' stroke-width='0.22'/%3E%3Cline x1='0' y1='7.8' x2='100' y2='7.8' stroke='%234c1d95' stroke-width='0.45'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 100% 8mm;
   background-position: 0 1mm;
 }
 
@@ -636,7 +620,7 @@ html, body {
 .ar-line-area {
   border: 1.4px solid #000000;
   border-radius: 6px;
-  min-height: 28mm;
+  min-height: 30mm;
   margin-top: 2mm;
   padding: 2mm 4mm;
   font-size: 10pt;
@@ -645,18 +629,10 @@ html, body {
   direction: rtl;
   text-align: right;
   background-color: #ffffff;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 5mm,
-    #e2e8f0 5mm,
-    #e2e8f0 5.3mm,
-    transparent 5.3mm,
-    transparent 11.6mm,
-    #0f766e 11.6mm,
-    #0f766e 12mm
-  );
-  background-position: 0 2mm;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' width='100' height='12mm' viewBox='0 0 100 12'%3E%3Cline x1='0' y1='4.5' x2='100' y2='4.5' stroke='%23cbd5e1' stroke-width='0.22' stroke-dasharray='2,1.5'/%3E%3Cline x1='0' y1='11.6' x2='100' y2='11.6' stroke='%230f172a' stroke-width='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 100% 12mm;
+  background-position: 0 1mm;
 }
 
 /* Quadrillage léger 5x5 mm pour Mathématiques */

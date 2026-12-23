@@ -524,6 +524,12 @@ def main() -> None:
     pages.extend(aj_pages)
     all_answers.extend(aj_ans)
 
+    from langues_lot2 import build_dictees_ar_en, upgrade_writing_rulings
+    pg_lot2 = pg
+    d3_pages, d3_ans, pg = build_dictees_ar_en("2AP", pg)
+    pages.extend(d3_pages)
+    all_answers.extend(d3_ans)
+
     pg_ans = pg
     ans_pages = build_answers_pages(pg, all_answers)
     pages.extend(ans_pages)
@@ -552,7 +558,7 @@ def main() -> None:
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "2AP · Tome 3", toc_body, 2)
 
-    full_html = f"""<!DOCTYPE html>
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
@@ -563,7 +569,7 @@ def main() -> None:
   {''.join(pages)}
 </body>
 </html>
-"""
+""")
     out_dir = ROOT / "2AP"
     html_out = out_dir / "tome3_2ap.html"
     pdf_out = out_dir / "Tome3_2AP_Arabe_et_Anglais.pdf"

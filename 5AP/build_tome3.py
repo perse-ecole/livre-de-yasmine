@@ -150,6 +150,12 @@ def main() -> None:
     pages.extend(dev_pages)
     all_answers.extend(dev_ans)
 
+    from langues_lot2 import build_dictees_ar_en, upgrade_writing_rulings
+    pg_lot2 = pg
+    d3_pages, d3_ans, pg = build_dictees_ar_en("5AP", pg)
+    pages.extend(d3_pages)
+    all_answers.extend(d3_ans)
+
     pg_ans = pg
     for i in range(0, len(all_answers), 14):
         chunk = all_answers[i:i + 14]
@@ -157,9 +163,9 @@ def main() -> None:
         pages.append(make_page("CORRIGÉS · 5AP TOME 3", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
         pg += 1
 
-    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 3", f'<h2 class="toc-title">Sommaire — Tome 3 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>20 récits arabes 5AP (تقييم المكتسبات &amp; تمارين)</span><span class="toc-pg">p. {pg_ar_lib}</span></div><div class="toc-row"><span>12 fiches officielles Arabe 5AP (تقييم المكتسبات)</span><span class="toc-pg">p. {pg_ar}</span></div><div class="toc-row"><span>6 fiches English Workshop (Let\'s Go 5)</span><span class="toc-pg">p. {pg_en}</span></div><div class="toc-row"><span>6 Devoirs Arabe + 3 Tests Anglais (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
+    pages[1] = make_page("MES REPÈRES · SOMMAIRE", "5AP · Tome 3", f'<h2 class="toc-title">Sommaire — Tome 3 (5AP)</h2><div class="toc-group"><div class="toc-row"><span>20 récits arabes 5AP (تقييم المكتسبات &amp; تمارين)</span><span class="toc-pg">p. {pg_ar_lib}</span></div><div class="toc-row"><span>12 fiches officielles Arabe 5AP (تقييم المكتسبات)</span><span class="toc-pg">p. {pg_ar}</span></div><div class="toc-row"><span>6 fiches English Workshop (Let\'s Go 5)</span><span class="toc-pg">p. {pg_en}</span></div><div class="toc-row"><span>6 Devoirs Arabe + 3 Tests Anglais (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div><div class="toc-row"><span>6 Dictées Arabe &amp; Anglais (interlignes T1–T3)</span><span class="toc-pg">p. {pg_lot2}</span></div><div class="toc-row"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div></div>', 2)
 
-    full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 3 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>"""
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 3 (5AP)</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body>{''.join(pages)}</body></html>""")
     out_dir = ROOT / "5AP"
     html_out = out_dir / "tome3_5ap.html"
     pdf_out = out_dir / "Tome3_5AP_Arabe_et_Anglais.pdf"

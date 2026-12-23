@@ -155,6 +155,12 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", a))
         pg += 1
 
+    from langues_lot2 import build_dictees_ar_en, upgrade_writing_rulings
+    pg_lot2 = pg
+    d3_pages, d3_ans, pg = build_dictees_ar_en("1AP", pg)
+    pages.extend(d3_pages)
+    all_answers.extend(d3_ans)
+
     # 5. Corrigés paginés (14 max)
     pg_ans = pg
     for i in range(0, len(all_answers), 14):
@@ -170,12 +176,13 @@ def main() -> None:
       <div class="toc-row"><span>2. 6 Mini-récits arabes vocalisés (1AP)</span><span class="toc-pg">p. {pg_ar_recits}</span></div>
       <div class="toc-row"><span>3. 6 Devoirs &amp; Compositions d'Arabe (T1–T3)</span><span class="toc-pg">p. {pg_ar_dev}</span></div>
       <div class="toc-row"><span>4. English Let's Go 1 (6 fiches + 3 Tests T1–T3)</span><span class="toc-pg">p. {pg_en}</span></div>
-      <div class="toc-row"><span>5. Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
+      <div class="toc-row"><span>5. 6 Dictées Arabe &amp; Anglais (interlignes T1–T3)</span><span class="toc-pg">p. {pg_lot2}</span></div>
+      <div class="toc-row"><span>6. Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
     </div>
     """
     pages[1] = make_page("MES REPÈRES · SOMMAIRE", "1AP · Tome 3", toc, 2)
 
-    full_html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 3 (1AP) - Arabe & Anglais</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body><main>{"".join(pages)}</main></body></html>"""
+    full_html = upgrade_writing_rulings(f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8" /><title>Tome 3 (1AP) - Arabe & Anglais</title><link rel="stylesheet" href="../generateur/styles.css" /></head><body><main>{"".join(pages)}</main></body></html>""")
     html_out = out_dir / "tome3_1ap.html"
     pdf_out = out_dir / "Tome3_1AP_Arabe_et_Anglais.pdf"
     html_out.write_text(full_html, encoding="utf-8")
