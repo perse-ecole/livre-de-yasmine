@@ -13,49 +13,57 @@ from stories_tome3_extra import STORIES_2AP_AR_EXTRA  # noqa: E402
 
 
 def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
-    """صفحة قصّة عربيّة مشكولة ومصوّرة + صفحة تمارين الفهم واللّغة."""
-    paras = "".join(f'<p class="ar" dir="rtl" style="font-size:13pt; line-height:2.05; margin-bottom:2.5mm; text-align:right;">{p}</p>' for p in st["text"].split("\n\n"))
+    """صفحتان للقصّة العربيّة المشكولة والمصوّرة + صفحة تمارين الفهم واللّغة."""
+    paras = "".join(f'<p class="ar" dir="rtl" style="font-size:13.5pt; line-height:2.15; margin-bottom:3mm; text-align:right;">{p}</p>' for p in st["text"].split("\n\n"))
     p1_body = f"""
-    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm; direction:rtl;">
-      <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+    <div class="story-banner" style="padding:2.8mm; margin-bottom:3.5mm; direction:rtl;">
+      <div class="story-banner-img" style="width:45mm; height:60mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
       <div class="story-meta" style="text-align:right;">
         <h2 class="ar" dir="rtl" style="font-size:17pt;">{st['title']}</h2>
         <div style="font-size:10.5pt; color:var(--text-muted);">مُطَالَعَةٌ مَشْكُولَةٌ · السَّنَةُ الثَّانِيَةُ ابْتِدَائِيّ</div>
       </div>
     </div>
-    <div class="ar-story-box" dir="rtl" style="flex:1;">{paras}</div>
+    <div class="ar-story-box" dir="rtl" style="flex:1; padding:4.5mm 5mm;">{paras}</div>
     """
-    p1 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · قِصَصُ ٢ ابْتِدَائِيّ", "مُطَالَعَةٌ (١/٢)", p1_body, start_pg)
+    p1 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · قِصَصُ ٢ ابْتِدَائِيّ", "مُطَالَعَةٌ (١/٣)", p1_body, start_pg)
+
+    paras2 = "".join(f'<p class="ar" dir="rtl" style="font-size:13.5pt; line-height:2.15; margin-bottom:3mm; text-align:right;">{p}</p>' for p in st.get("text_p2", "").split("\n\n") if p.strip())
+    img2 = st.get("img_p2", st["img"].replace(".jpg", "_p2.jpg"))
+    p2_read_body = f"""
+    <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — تَتِمَّةُ الْقِصَّةِ</h2></div>
+    <div style="width:100%; height:58mm; border-radius:10px; overflow:hidden; border:2px solid var(--tome-border); margin-bottom:4mm; text-align:center; background:#f4fbf8;">
+      <img src="{img2}" alt="{html.escape(st['title'])} — تابع" style="height:100%; width:auto; max-width:100%; object-fit:contain;" />
+    </div>
+    <div class="ar-story-box" dir="rtl" style="flex:1; padding:4.5mm 5mm;">{paras2}</div>
+    """
+    p2_read = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · تَتِمَّةٌ", "مُطَالَعَةٌ (٢/٣)", p2_read_body, start_pg + 1)
 
     vocab_html = "".join(
         f'<div class="lex-item" style="direction:rtl; text-align:right;"><span class="ar" dir="rtl" style="font-size:11.5pt; color:var(--tome-primary); font-weight:700;">{ar}</span><br/><small>{html.escape(fr)}</small></div>'
         for ar, fr in st["vocab"]
     )
     qs_html = "".join(
-        f'<div style="margin-bottom:2.4mm; direction:rtl; text-align:right;" class="ar"><b>{i}.</b> {q}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
+        f'<div style="margin-bottom:2.4mm; direction:rtl; text-align:right;" class="ar"><b>{i}.</b> {q}<div class="ar-line-area" style="min-height:16mm; margin-top:1mm;"></div></div>'
         for i, (q, _) in enumerate(st["questions"], 1)
     )
-    p2_body = f"""
+    p3_body = f"""
     <div class="sheet-title-row" style="direction:rtl;"><h2 class="sheet-title ar" dir="rtl">{st['title']} — التَّمَارِينُ</h2></div>
-    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm; direction:rtl;">
-      <div class="lexicon-box" style="flex:1; direction:rtl; text-align:right; margin-bottom:0;">
-        <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
-        <div class="lexicon-grid">{vocab_html}</div>
-      </div>
-      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — تابع" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="lexicon-box" style="direction:rtl; text-align:right; margin-bottom:3mm;">
+      <div class="lexicon-title ar" dir="rtl">الْمُفْرَدَاتُ الْأَسَاسِيَّةُ</div>
+      <div class="lexicon-grid">{vocab_html}</div>
     </div>
     <div class="ex-card" style="direction:rtl; text-align:right;">
       <div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne ar" dir="rtl">أَسْئِلَةُ الْفَهْمِ</span></div>
       {qs_html}
     </div>
-    <div class="ex-card" style="direction:rtl; text-align:right; margin-bottom:0;">
+    <div class="ex-card" style="direction:rtl; text-align:right; margin-bottom:0; flex:1;">
       <div class="ex-head"><span class="ex-num">٢</span><span class="ex-consigne ar" dir="rtl">اللُّغَةُ وَالْإِمْلَاءُ : {st['lang_q']}</span></div>
-      <div class="work-area" style="min-height:16mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
+      <div class="ar-line-area" style="min-height:18mm; direction:rtl; text-align:right;">الْإِجَابَةُ :</div>
     </div>
     """
-    p2 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · التَّمَارِينُ", "تَمَارِينُ (٢/٢)", p2_body, start_pg + 1)
+    p3 = make_page("الْمَكْتَبَةُ الْعَرَبِيَّةُ · التَّمَارِينُ", "تَمَارِينُ (٣/٣)", p3_body, start_pg + 2)
     ans = " | ".join(f"س{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | لغة: {st['lang_a']}"
-    return [p1, p2], (f"{st['title']} (ص {start_pg+1})", ans)
+    return [p1, p2_read, p3], (f"{st['title']} (ص {start_pg+2})", ans)
 
 
 def img_uri(filename: str) -> str:

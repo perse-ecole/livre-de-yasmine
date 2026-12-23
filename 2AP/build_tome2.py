@@ -13,49 +13,57 @@ from stories_tome2_extra import STORIES_2AP_FR_EXTRA  # noqa: E402
 
 
 def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
-    """1 page récit illustrée + 1 page pack d'exercices (compréhension, lexique FR/AR, langue 2AP)."""
-    paras = "".join(f'<p class="chapter-text" style="font-size:9.8pt; line-height:1.48; margin-bottom:2.2mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
+    """2 pages de récit illustrées + 1 page pack d'exercices (compréhension, lexique FR/AR, langue 2AP)."""
+    paras = "".join(f'<p class="chapter-text" style="font-size:10.5pt; line-height:1.62; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
     p1_body = f"""
-    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
-      <div class="story-banner-img" style="width:42mm; height:56mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+    <div class="story-banner" style="padding:2.8mm; margin-bottom:3.5mm;">
+      <div class="story-banner-img" style="width:45mm; height:60mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
       <div class="story-meta">
         <h2>{html.escape(st['title'])}</h2>
         <div class="story-ar ar" dir="rtl">{st['ar']}</div>
       </div>
     </div>
-    <div class="chapter-card" style="flex:1;">{paras}</div>
+    <div class="chapter-card" style="flex:1; padding:4.5mm 5mm;">{paras}</div>
     """
-    p1 = make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (2AP)", "Lecture (1/2)", p1_body, start_pg)
+    p1 = make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (2AP)", "Lecture (1/3)", p1_body, start_pg)
+
+    paras2 = "".join(f'<p class="chapter-text" style="font-size:10.5pt; line-height:1.62; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st.get("text_p2", "").split("\n\n") if p.strip())
+    img2 = st.get("img_p2", st["img"].replace(".jpg", "_p2.jpg"))
+    p2_read_body = f"""
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite et fin</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
+    <div style="width:100%; height:58mm; border-radius:10px; overflow:hidden; border:2px solid var(--tome-border); margin-bottom:4mm; text-align:center; background:#fffaf5;">
+      <img src="{img2}" alt="{html.escape(st['title'])} — suite" style="height:100%; width:auto; max-width:100%; object-fit:contain;" />
+    </div>
+    <div class="chapter-card" style="flex:1; padding:4.5mm 5mm;">{paras2}</div>
+    """
+    p2_read = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture (2/3)", p2_read_body, start_pg + 1)
 
     vocab_html = "".join(
         f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" dir="rtl" style="color:var(--tome-primary);">{ar}</span></div>'
         for fr, ar in st["vocab"]
     )
     qs_html = "".join(
-        f'<div style="margin-bottom:2.6mm;"><b>{i}.</b> {html.escape(q)}<div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
+        f'<div style="margin-bottom:2.6mm;"><b>{i}.</b> {html.escape(q)}<div class="seyes-area" style="min-height:16mm; margin-top:1mm;"></div></div>'
         for i, (q, _) in enumerate(st["questions"], 1)
     )
-    p2_body = f"""
+    p3_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Exercices</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
-    <div style="display:flex; gap:3mm; align-items:stretch; margin-bottom:3mm;">
-      <div class="lexicon-box" style="flex:1; margin-bottom:0;">
-        <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
-        <div class="lexicon-grid">{vocab_html}</div>
-      </div>
-      <div style="width:28mm; flex-shrink:0; border-radius:8px; overflow:hidden; border:1.5px solid var(--tome-border);"><img src="{st['img'].replace('.jpg', '_p2.jpg')}" alt="{html.escape(st['title'])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    <div class="lexicon-box" style="margin-bottom:3mm;">
+      <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
+      <div class="lexicon-grid">{vocab_html}</div>
     </div>
     <div class="ex-card">
       <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Compréhension du texte</span></div>
       <div style="font-size:9.6pt;">{qs_html}</div>
     </div>
-    <div class="ex-card" style="margin-bottom:0;">
+    <div class="ex-card" style="margin-bottom:0; flex:1;">
       <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Langue &amp; Grammaire (2AP) : {html.escape(st['lang_q'])}</span></div>
-      <div class="work-area" style="min-height:16mm;">Réponse :</div>
+      <div class="seyes-area" style="min-height:18mm;">Réponse :</div>
     </div>
     """
-    p2 = make_page("BIBLIOTHÈQUE · EXERCICES DE LECTURE", "Exercices (2/2)", p2_body, start_pg + 1)
+    p3 = make_page("BIBLIOTHÈQUE · EXERCICES DE LECTURE", "Exercices (3/3)", p3_body, start_pg + 2)
     ans = " | ".join(f"Q{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | Langue: {st['lang_a']}"
-    return [p1, p2], (f"{st['title']} (p.{start_pg+1})", ans)
+    return [p1, p2_read, p3], (f"{st['title']} (p.{start_pg+2})", ans)
 
 
 def img_uri(filename: str) -> str:
