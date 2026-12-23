@@ -88,40 +88,10 @@ def main() -> None:
     ]
 
     pg = 3
-    for idx, (trim, title, tip, base) in enumerate(themes):
-        p1 = [
-            (f"{base} × 10 =", str(base * 10)),
-            (f"{base + 240} + 1 500 =", str(base + 1740)),
-            (f"1/2 de {max(20, (base % 100) * 2)} =", str(max(10, base % 100))),
-            (f"2,5 + 1,4 =", "3,9"),
-            (f"7,8 - 2,3 =", "5,5"),
-            (f"25 × 4 =", "100"),
-        ]
-        pills = "".join(f'<div class="math-pill"><span>{html.escape(q)}</span><span class="blank"></span></div>' for q, _ in p1)
-        a1, b1 = (base % 300) + 125, (idx % 12) + 13
-        ops = [
-            (a1, b1, "×", a1 * b1),
-            (base + 4520, 1875, "+", base + 4520 + 1875),
-            (base + 5400, 2345, "-", base + 5400 - 2345),
-            (((idx % 8) + 12) * 5, 5, "÷", (idx % 8) + 12),
-        ]
-        op_boxes = "".join(f'<div class="op-box"><div>{x}</div><div>{op} {y}</div><div class="op-line">&nbsp;</div></div>' for x, y, op, _ in ops)
-        l_rect, w_rect = (idx % 6) + 8, (idx % 4) + 5
-        body = f"""
-        <div class="sheet-title-row"><h2 class="sheet-title">Fiche {idx+1} — {html.escape(title)}</h2><span class="sheet-title-ar ar">رِيَاضِيَّاتٌ · ٤ ابْتِدَائِيّ</span></div>
-        <div class="tip-box"><b>Astuce 4AP :</b> {html.escape(tip)}</div>
-        <div class="ex-card"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Calcul rapide</span></div><div class="grid-3">{pills}</div></div>
-        <div class="ex-card"><div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Opérations</span></div><div class="grid-4">{op_boxes}</div></div>
-        <div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">3</span><span class="ex-consigne">Problème</span></div>
-          <div class="problem-box">Un jardin rectangulaire mesure {l_rect} m de long et {w_rect} m de large. Calcule son périmètre et son aire.
-            <div class="work-area" style="min-height:20mm;">Périmètre et Aire :</div>
-          </div>
-        </div>
-        """
-        pages.append(make_page("MATHÉMATIQUES · 4AP", trim, body, pg))
-        ans = "Ex.1: " + ", ".join(a for _, a in p1) + f" | Ex.3: P={(l_rect+w_rect)*2}m, A={l_rect*w_rect}m²"
-        all_answers.append((f"Fiche {idx+1} (p.{pg})", ans))
-        pg += 1
+    from maths_sujets_varies import render_maths_fiches
+    s_pages, s_ans, pg = render_maths_fiches("4AP", pg)
+    pages.extend(s_pages)
+    all_answers.extend(s_ans)
 
     pg_exam = pg
     exams = [

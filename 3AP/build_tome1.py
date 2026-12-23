@@ -220,10 +220,10 @@ def main() -> None:
     pages.append("<!-- TOC_PLACEHOLDER -->")
 
     pg = 3
-    s_pages, s_ans = build_sheets(pg)
+    from maths_sujets_varies import render_maths_fiches
+    s_pages, s_ans, pg = render_maths_fiches("3AP", pg)
     pages.extend(s_pages)
     all_answers.extend(s_ans)
-    pg += len(s_pages)
 
     pg_exam = pg
     e_pages, e_ans = build_exams(pg)
@@ -245,16 +245,16 @@ def main() -> None:
     <h2 class="toc-title">Sommaire — Tome 1 (3AP)</h2>
     <p class="toc-intro">Toute ton année de Mathématiques en 3AP (Trimestres 1, 2 et 3) avec examens blancs et corrigés.</p>
     <div class="toc-group">
-      <div class="toc-group-title"><span>Trimestre 1 · Nombres jusqu'à 99 999 &amp; Longueurs</span><span>p. 3</span></div>
-      <div class="toc-row"><span>15 fiches (milliers, +, -, m/km, angle droit, dinars DA)</span><span class="toc-pg">p. 3</span></div>
+      <div class="toc-group-title"><span>Trimestre 1 · Nombres jusqu'à 9 999 &amp; Longueurs</span><span>p. 3</span></div>
+      <div class="toc-row"><span>10 fiches variées (milliers, +, −, m/km, angle droit, dinars DA)</span><span class="toc-pg">p. 3</span></div>
     </div>
     <div class="toc-group">
-      <div class="toc-group-title"><span>Trimestre 2 · Multiplication, Périmètres & Masses</span><span>p. 18</span></div>
-      <div class="toc-row"><span>15 fiches (tables 6–9, × posée, kg/L, périmètres, symétrie)</span><span class="toc-pg">p. 18</span></div>
+      <div class="toc-group-title"><span>Trimestre 2 · Jusqu'à 99 999, × posée, Périmètres &amp; Masses</span><span>p. 13</span></div>
+      <div class="toc-row"><span>10 fiches variées (tables 6–9, × posée, kg/L, périmètres, symétrie)</span><span class="toc-pg">p. 13</span></div>
     </div>
     <div class="toc-group">
-      <div class="toc-group-title"><span>Trimestre 3 · Division, Heure précise & Problèmes</span><span>p. 33</span></div>
-      <div class="toc-row"><span>15 fiches (partage/division, heure/durées, solides, bilans)</span><span class="toc-pg">p. 33</span></div>
+      <div class="toc-group-title"><span>Trimestre 3 · Division, Heure précise &amp; Proportionnalité</span><span>p. 23</span></div>
+      <div class="toc-row"><span>10 fiches variées (partage/division, heure/durées, solides, bilans)</span><span class="toc-pg">p. 23</span></div>
     </div>
     <div class="toc-group">
       <div class="toc-group-title"><span>Examens Blancs & Corrigés</span><span>p. {pg_exam}</span></div>

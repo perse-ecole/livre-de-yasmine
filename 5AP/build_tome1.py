@@ -70,32 +70,10 @@ def main() -> None:
     ]
 
     pg = 3
-    for idx, (trim, title, tip, base) in enumerate(themes):
-        p1 = [
-            (f"10 % de {base} =", str(base // 10)),
-            (f"50 % de {base} =", str(base // 2)),
-            (f"3,5 × 10 =", "35"),
-            (f"48,6 ÷ 10 =", "4,86"),
-            (f"3/4 de 100 =", "75"),
-            (f"{base} + 250 =", str(base + 250)),
-        ]
-        pills = "".join(f'<div class="math-pill"><span>{html.escape(q)}</span><span class="blank"></span></div>' for q, _ in p1)
-        a_tri, h_tri = (idx % 6) + 10, (idx % 4) + 6
-        body = f"""
-        <div class="sheet-title-row"><h2 class="sheet-title">Fiche {idx+1} — {html.escape(title)}</h2><span class="sheet-title-ar ar">رِيَاضِيَّاتٌ · ٥ ابْتِدَائِيّ</span></div>
-        <div class="tip-box"><b>Méthode 5AP :</b> {html.escape(tip)}</div>
-        <div class="ex-card"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Calcul mental & automatismes</span></div><div class="grid-3">{pills}</div></div>
-        <div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Situation problème</span></div>
-          <div class="problem-box">Un terrain triangulaire mesure {a_tri} m de base et {h_tri} m de hauteur. Calcule son aire. Un arbre produit 25 kg d'olives par 3 m² : combien de kg récolte-t-on ?
-            <div class="work-area" style="min-height:36mm;">Solutions détaillées :</div>
-          </div>
-        </div>
-        """
-        pages.append(make_page("MATHÉMATIQUES · 5AP", trim, body, pg))
-        aire = (a_tri * h_tri) / 2
-        ans = "Ex.1: " + ", ".join(a for _, a in p1) + f" | Ex.2: Aire={aire}m², Récolte={(aire/3)*25:.1f}kg"
-        all_answers.append((f"Fiche {idx+1} (p.{pg})", ans))
-        pg += 1
+    from maths_sujets_varies import render_maths_fiches
+    s_pages, s_ans, pg = render_maths_fiches("5AP", pg)
+    pages.extend(s_pages)
+    all_answers.extend(s_ans)
 
     pg_exam = pg
     exams = [
