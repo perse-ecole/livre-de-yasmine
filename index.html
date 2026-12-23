@@ -808,11 +808,15 @@
         const impBtn = book.pdfImprimeur
           ? `<a class="btn btn-outline" href="${book.pdfImprimeur}" target="_blank">🖨️ PDF Imprimeur (HD)</a>`
           : "";
+        const colBtn = (currentLevel === "1AP" || currentLevel === "2AP")
+          ? `<a class="btn btn-outline" href="${currentLevel}/Cahier_Coloriage_${currentLevel}.pdf?v=9" target="_blank">🎨 Cahier Coloriage (${currentLevel})</a>`
+          : "";
         document.getElementById("main-desc").textContent = book.desc;
         actions.innerHTML = `
           <a class="btn btn-primary" href="${book.pdf}" target="_blank">📄 PDF A4</a>
           <a class="btn btn-accent" href="${book.html}" target="_blank">🔍 Plein écran</a>
           ${impBtn}
+          ${colBtn}
           <button class="btn btn-outline" id="btn-eco" onclick="toggleEcoMode()">🌿 Mode Éco N&amp;B</button>
           <button class="btn btn-outline" onclick="printBook()">🖨️ Imprimer</button>
           ${corrBtn}
