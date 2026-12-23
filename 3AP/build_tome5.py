@@ -115,6 +115,55 @@ def main() -> None:
         all_answers.append((f"{title} (p.{pg})", sol))
         pg += 1
 
+    # Sudokus 6x6 progressifs 3AP
+    sudokus_6 = [
+        ("Sudoku 6×6 — Initiation 3AP", [[1,0,3,4,0,6],[4,5,0,1,2,0],[0,1,2,0,6,4],[5,0,4,2,0,1],[3,4,0,6,1,0],[0,2,1,0,4,5]], "L1:1,2,3,4,5,6 | L2:4,5,6,1,2,3"),
+        ("Sudoku 6×6 — Champion 3AP", [[0,2,0,4,5,0],[4,0,6,0,2,3],[2,3,0,5,0,1],[0,6,5,2,3,0],[3,0,2,0,1,5],[6,5,0,3,0,2]], "L1:1,2,3,4,5,6 | L2:4,5,6,1,2,3"),
+    ]
+    for title, grid, sol in sudokus_6:
+        trs = "".join("<tr>" + "".join(f'<td style="color:#000;">{c if c>0 else "&nbsp;"}</td>' for c in row) + "</tr>" for row in grid)
+        body = f"""
+        <div class="sheet-title-row"><h2 class="sheet-title">{title}</h2><span class="sheet-title-ar ar">سُودُوكُو ٦×٦</span></div>
+        <div class="tip-box"><strong>Règle :</strong> Complète chaque ligne, colonne et bloc (3×2) avec les chiffres de <strong>1 à 6</strong> sans répétition.</div>
+        <div class="ex-card" style="padding:6mm; text-align:center; flex:1; display:flex; align-items:center; justify-content:center;"><table class="sudoku-grid">{trs}</table></div>
+        """
+        pages.append(make_page("JEUX DE LOGIQUE · 3AP", "Sudoku 6×6", body, pg))
+        all_answers.append((f"{title} (p.{pg})", sol))
+        pg += 1
+
+    # Mots mêlés & Message codé 3AP
+    mots_meles = [
+        ("Mots mêlés : Corps Humain & Santé", ["POUMONCOEUR", "ESTOMACNEZX", "DENTSSANTEY", "EAUFRUITSAB", "SPORTMUSCLE", "MAINSPROPRE"], "POUMON, COEUR, ESTOMAC, NEZ, DENTS, SANTE, EAU, FRUITS, SPORT, MUSCLE, MAINS", "6 mots en ligne"),
+        ("Mots mêlés : Nature & Algérie 3AP", ["SOLEILPLUIE", "ARBREFORETX", "OLIVIERDUNE", "FENNECMERAB", "MONTAGNEVAL", "FLEURGRANGE"], "SOLEIL, PLUIE, ARBRE, FORET, OLIVIER, DUNE, FENNEC, MER, MONTAGNE, FLEUR", "7 mots en ligne"),
+    ]
+    for title, rows, words_txt, ans in mots_meles:
+        trs = "".join("<tr>" + "".join(f"<td>{ch}</td>" for ch in r) + "</tr>" for r in rows)
+        body = f"""
+        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">كَلِمَاتٌ مُتَقَاطِعَةٌ</span></div>
+        <div class="tip-box"><strong>Mots à retrouver :</strong> {html.escape(words_txt)}</div>
+        <div class="ex-card" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;"><table class="word-grid">{trs}</table></div>
+        """
+        pages.append(make_page("JEUX ÉDUCATIFS · 3AP", "Jeu", body, pg))
+        all_answers.append((f"{title} (p.{pg})", ans))
+        pg += 1
+
+    # 3 Lexiques trilingues FR · AR · EN (3AP)
+    lexiques_3ap = [
+        ("Boîte à Mots 1 : Corps Humain & Santé", [("Poumon", "رِئَةٌ", "Lung"), ("Estomac", "مَعِدَةٌ", "Stomach"), ("Cœur", "قَلْبٌ", "Heart"), ("Santé", "صِحَّةٌ", "Health")], "Le ______ bat et les ______ respirent l'air.", "cœur / poumons"),
+        ("Boîte à Mots 2 : Eau & Plantes", [("Graine", "بَذْرَةٌ", "Seed"), ("Fleur", "زَهْرَةٌ", "Flower"), ("Nuage", "سَحَابَةٌ", "Cloud"), ("Pluie", "مَطَرٌ", "Rain")], "La ______ arrose la ______ qui pousse.", "pluie / graine"),
+        ("Boîte à Mots 3 : Énergie & Nature", [("Soleil", "شَمْسٌ", "Sun"), ("Vent", "رِيحٌ", "Wind"), ("Forêt", "غَابَةٌ", "Forest"), ("Mer", "بَحْرٌ", "Sea")], "Le ______ et le ______ donnent des énergies propres.", "soleil / vent"),
+    ]
+    for title, pairs, fill_q, fill_a in lexiques_3ap:
+        items = "".join(f'<div class="lex-item"><strong>{html.escape(fr)}</strong> · <span dir="rtl" style="unicode-bidi:isolate;font-weight:700;">{html.escape(ar)}</span><br/><span style="color:#444;">🇬🇧 {html.escape(en)}</span></div>' for fr, ar, en in pairs)
+        body = f"""
+        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">مُفْرَدَاتٌ ثُلَاثِيَّةٌ</span></div>
+        <div class="lexicon-box"><div class="lexicon-title">Vocabulaire FR · AR · EN (3AP)</div><div class="lexicon-grid">{items}</div></div>
+        <div class="ex-card" style="flex:1; margin-top:4mm;"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Complète : {html.escape(fill_q)}</span></div><div class="work-area" style="min-height:28mm; border-color:#000000;">Réponse :</div></div>
+        """
+        pages.append(make_page("LEXIQUE TRILINGUE · 3AP", "Vocabulaire", body, pg))
+        all_answers.append((f"{title} (p.{pg})", fill_a))
+        pg += 1
+
     pg_dev = pg
     evals_3ap = [
         ("Trimestre 1", "Devoir Sciences 3AP · Trimestre 1 (1)", "1. Quel organe permet à l'air d'entrer dans les poumons ?", "La trachée (via le nez).", "2. Cite 3 règles d'hygiène alimentaire pour protéger l'estomac.", "Bien mâcher, se laver les mains, manger varié."),
@@ -171,7 +220,8 @@ def main() -> None:
       <div class="toc-group-title"><span>Sciences, Découvertes &amp; Jeux</span><span>p. {pg_sci}</span></div>
       <div class="toc-row"><span>6 fiches de Sciences 3AP (respiration, digestion, cycle de l'eau, énergie, espace)</span><span class="toc-pg">p. {pg_sci}</span></div>
       <div class="toc-row"><span>4 fiches Découvertes, Environnement &amp; Patrimoine (3AP)</span><span class="toc-pg">p. {pg_alg}</span></div>
-      <div class="toc-row"><span>Jeux de logique (Sudokus 3AP)</span><span class="toc-pg">p. {pg_games}</span></div>
+      <div class="toc-row"><span>Jeux de logique (Sudokus 4×4 &amp; 6×6, Mots mêlés)</span><span class="toc-pg">p. {pg_games}</span></div>
+      <div class="toc-row"><span>3 Boîtes à mots trilingues FR · AR · EN</span><span class="toc-pg">p. {pg_games + 6}</span></div>
       <div class="toc-row"><span>6 Devoirs &amp; Compositions Sciences 3AP (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
       <div class="toc-row"><span>Diplôme officiel 3AP & Corrigés</span><span class="toc-pg">p. {pg_dip}</span></div>
     </div>

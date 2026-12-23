@@ -161,8 +161,8 @@ def main() -> None:
     all_answers.extend(dev_ans)
 
     pg_ans = pg
-    for i in range(0, len(all_answers), 16):
-        chunk = all_answers[i:i + 16]
+    for i in range(0, len(all_answers), 14):
+        chunk = all_answers[i:i + 14]
         cards = "".join(f'<div class="ans-card"><strong>{html.escape(l)}</strong><br/>{html.escape(v)}</div>' for l, v in chunk)
         pages.append(make_page("CORRIGÉS · 5AP TOME 2", "Corrigés", f'<div class="sheet-title-row"><h2 class="sheet-title">Cahier des Corrigés</h2></div><div class="ans-grid">{cards}</div>', pg))
         pg += 1
