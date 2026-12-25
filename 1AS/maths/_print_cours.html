@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -155,24 +144,24 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-title">الرياضيات — السنة الأولى ثانوي (1 ج م ع ت)<br><small style="font-size:13pt;">الفصل الثاني: عموميات على الدوال · الدوال الناطقة (T2-C1 V3.2) · الحصر والقيمة المطلقة · الأشعة والمعالم</small></div>
   <div class="cover-sub">الدرس الذكي (5 خطوات) + 48 تمريناً متدرّجاً + مواضيع DZExams + اختبار فصلي نموذجي</div>
   <div>
-    <span class="badge">الخطوة 1: أفهم الدرس</span>
-    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
-    <span class="badge">الخطوة 3: أتدرب</span>
-    <span class="badge">الخطوة 5: أختبر نفسي</span>
+    <span class="badge">1. أفهم الدرس</span>
+    <span class="badge">2. أتعلم الطريقة</span>
+    <span class="badge">3. أتدرب</span>
+    <span class="badge">5. أختبر نفسي</span>
   </div>
   <div class="cover-summary">
-    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    <strong>محتوى هذا الكتاب (طبعة اقتصادية أبيض/أسود):</strong><br>
     • عموميات على الدوال، التغيرات والشفعية<br>• الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2 — 30 تمريناً كاملاً)<br>• الحصر، المجالات، المسافة والقيمة المطلقة<br>• الأشعة، المعالم ومعادلة مستقيم<br>
-    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+    • فروض واختبارات نموذجية + مواضيع DZExams حقيقية مفصولة بوضوح.
   </div>
   <div class="cover-info">
-    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+    <strong>المبدأ التربوي:</strong> شرح تدريجي واضح، أمثلة محلولة خطوة بخطوة، تمارين متدرجة، ثم التحقق في دفتر التصحيح المنفصل.
   </div>
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. عموميات على الدوال، التغيرات والشفعية</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2 — 30 تمريناً كاملاً)</strong></span><span>30 تمارين + اختبار</span></div><div class="toc-row"><span><strong>3. الحصر، المجالات، المسافة والقيمة المطلقة</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>4. الأشعة، المعالم ومعادلة مستقيم</strong></span><span>6 تمارين + اختبار</span></div>
-  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+  <div class="toc-row"><span><strong>1. عموميات على الدوال، التغيرات والشفعية</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>2. الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2 — 30 تمريناً كاملاً)</strong></span><span>30 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>3. الحصر، المجالات، المسافة والقيمة المطلقة</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>4. الأشعة، المعالم ومعادلة مستقيم</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>3 مواضيع</span></div>
 </div>
 
 <div class="page-break"></div>
@@ -189,7 +178,7 @@ table.data-table th { background: #ececec; font-weight: bold; }
                 <li><strong>الدالة الفردية:</strong> <span class="ltr">D_f</span> متناظر بالنسبة إلى 0 و <span class="ltr">f(−x) = −f(x)</span> (تناظر بالنسبة للمبدأ O).</li>
               </ul>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
               <p><strong>مثال محلول خطوة بخطوة:</strong> لتكن <span class="ltr">g(x) = (x³ + 2x) / (|x| + 2)</span> المعرفة على <span class="ltr">ℝ</span>. ادرس شفعية <span class="ltr">g</span>.</p>
               <p><strong>الخطوة 1:</strong> <span class="ltr">D_g = ℝ</span> متناظرة بالنسبة إلى 0.<br>
@@ -221,7 +210,7 @@ table.data-table th { background: #ececec; font-weight: bold; }
                 <li><strong>حل معادلة <span class="ltr">P(x)/Q(x) = 0</span>:</strong> يكافئ <span class="ltr">P(x) = 0</span> مع <span class="ltr">Q(x) ≠ 0</span> (لا نقبل أبداً قيمة ممنوعة كحل!).</li>
               </ul>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
               <p><strong>مثال موجّه:</strong> حلّ في <span class="ltr">ℝ \ {−2}</span> المتراجحة <span class="ltr">(x − 1)/(x + 2) ≥ 0</span>.</p>
               <p>1) المقام ينعدم عند <span class="ltr">−2</span> (قيمة ممنوعة <span class="ltr">||</span>).<br>
@@ -277,7 +266,7 @@ table.data-table th { background: #ececec; font-weight: bold; }
                 <li><strong>جذر التربيع:</strong> <span class="ltr">√(A²) = |A|</span> (وليس <span class="ltr">A</span> فقط!).</li>
               </ul>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
               <p><strong>مثال محلول (من موضوع DZExams aVRkT3Qw):</strong> أعد كتابة الحصر <span class="ltr">−7 < x < −3</span> على شكل مجال وقيمة مطلقة ومسافة.</p>
               <p>1) المجال: <span class="ltr">]−7 ; −3[</span>.<br>
@@ -309,7 +298,7 @@ table.data-table th { background: #ececec; font-weight: bold; }
                 <li><strong>معادلة مستقيم:</strong> <span class="ltr">ax + by + c = 0</span> (شعاع التوجيه <span class="ltr">u⃗(−b ; a)</span>) أو <span class="ltr">y = mx + p</span> (شعاع التوجيه <span class="ltr">(1 ; m)</span>).</li>
               </ul>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
               <p><strong>مثال محلول:</strong> <span class="ltr">A(−2 ; 2)</span>، <span class="ltr">B(3 ; 5)</span>، <span class="ltr">C(4 ; 0)</span>. اكتب معادلة <span class="ltr">(Δ)</span> الموازي لـ <span class="ltr">(AC)</span> ويشمل <span class="ltr">B</span>.</p>
               <p>1) <span class="ltr">AC⃗(6 ; −2)</span>.<br>

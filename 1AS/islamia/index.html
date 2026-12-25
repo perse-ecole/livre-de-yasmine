@@ -39,7 +39,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     box-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
-.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
 .topbar a:hover { background: rgba(255,255,255,0.18); }
 .topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
 .container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
@@ -47,23 +47,26 @@ body.ltr-page { direction: ltr; text-align: left; }
     background: linear-gradient(135deg, #1e3a8a, #0f172a);
     color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
 }
-.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
 .hero p { margin: 0 0 14px 0; color: #cbd5e1; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
     display: inline-flex; align-items: center; gap: 6px;
     border: none; border-radius: 10px; padding: 9px 14px;
-    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
 }
 .btn-primary { background: #3b82f6; color: #fff; }
 .btn-light { background: #fff; color: #0f172a; }
 .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
 .btn-ok { background: var(--ok); color: #fff; }
+.btn-warn { background: #f59e0b; color: #0f172a; }
 .progress-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 14px 18px; margin-bottom: 20px;
 }
-.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.stat-pill { background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 0.84rem; font-weight: 700; }
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 10px; }
 .progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
 .chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tab-btn {
@@ -71,6 +74,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
 }
 .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-btn.mastered { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(21,128,61,0.18); }
 .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
@@ -81,15 +85,14 @@ body.ltr-page { direction: ltr; text-align: left; }
     margin-bottom: 8px;
 }
 .formula {
-    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.02rem;
     background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
     padding: 10px 14px; margin: 10px 0; overflow-x: auto;
 }
+.svg-wrap { text-align: center; margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #fff; overflow-x: auto; }
 .guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
 .warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
-.exo-card {
-    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
-}
+.exo-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff; }
 .lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
 .lvl-easy { background: var(--ok-soft); color: var(--ok); }
 .lvl-med { background: var(--warn-soft); color: var(--warn); }
@@ -105,7 +108,7 @@ table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-
 table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
 table.data-table th { background: #f1f5f9; }
 @media (max-width: 640px) {
-    .hero h1 { font-size: 1.25rem; }
+    .hero h1 { font-size: 1.22rem; }
     .card { padding: 14px; }
 }
 </style>
@@ -133,9 +136,10 @@ table.data-table th { background: #f1f5f9; }
 
   <section class="progress-card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
-      <span id="prog-text">0%</span>
+      <strong>📊 لوحة متابعة تعلّم ريان (حفظ محلي تلقائي)</strong>
+      <span id="prog-pct">0%</span>
     </div>
+    <div class="stat-pills" id="prog-pills"></div>
     <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
   </section>
 
@@ -143,16 +147,16 @@ table.data-table th { background: #f1f5f9; }
   <div id="chapter-view"></div>
 
   <section class="card" id="evals-section">
-    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
-    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <span class="step-badge">الخطوة 5 — التقييم الشامل (فروض واختبارات الفصل الثاني)</span>
+    <h2 style="margin-top:0;">مواضيع DZExams الموثّقة + فروض واختبارات نموذجية للتدريب</h2>
     <div id="evals-view"></div>
   </section>
 </main>
 
 <script>
 const SUBJECT_SLUG = "islamia";
-const CHAPTERS = [{"title": "دلائل قدرة الله في الكون (الأنعام 95–99) وأحكام النون والميم الساكنتين", "step1_html": "\n              <p><strong>الهدف:</strong> استخراج دلائل القدرة الإلهية من سورة الأنعام وتطبيق أحكام النون الساكنة والتنوين والميم الساكنة بدقة.</p>\n              <ul>\n                <li><strong>إظهار حلقي:</strong> نْ/تنوين + (ء هـ ع ح غ خ) ← <span class=\"rtl-inline\">مِنْ حَكِيمٍ</span>.</li>\n                <li><strong>إدغام:</strong> (يرملون) بغنة (ينمو) ← <span class=\"rtl-inline\">مِنْ نِعْمَةٍ</span>، وبغير غنة (ل ر) ← <span class=\"rtl-inline\">غَفُورٌ رَحِيمٌ</span>.</li>\n                <li><strong>إقلاب:</strong> (ب) ← <span class=\"rtl-inline\">مِنْ بَعْدِ</span>. <strong>إخفاء حقيقي:</strong> باقي الحروف (15) ← <span class=\"rtl-inline\">كُنْتُمْ</span>.</li>\n                <li><strong>الميم الساكنة:</strong> مع (ب) إخفاء شفوي (<span class=\"rtl-inline\">تَرْمِيهِمْ بِحِجَارَةٍ</span>)، مع (م) إدغام شفوي، مع الباقي إظهار شفوي.</li>\n              </ul>\n            ", "step2_html": "<p><strong>منهجية التحديد:</strong> انظر إلى الحرف الساكن (نْ أو مْ أو تنوين) ثم الحرف الذي بعده مباشرة: مثال «<span class='rtl-inline'>عَنْ سَيِّئَاتِهِمْ</span>» ← نْ + س (ليس من الحلق ولا يرملون ولا ب) ⇒ <strong>إخفاء حقيقي</strong>.</p>", "mistakes_html": "<strong>تنبيه:</strong> فرّق بين الإقلاب (نْ + ب) والإخفاء الشفوي (مْ + ب).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اشرح المفردتين من الأنعام: «مُسْتَوْدَعٌ» و«يَنْعِهِ».", "hint": "موضع الحفظ ونضج الثمر.", "solution": "مُسْتَوْدَعٌ: موضع الاستقرار المؤقت. يَنْعِهِ: نضجه وطيبه.", "rule": "تفسير الألفاظ أساس لفهم الآيات.", "common_error": "خلط المستقر بالمستودع."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر أربعة من دلائل قدرة الله الواردة في سورة الأنعام (95–99).", "hint": "الحب والنوى، الإصباح، الشمس والقمر، النجوم، المطر.", "solution": "فلق الحب والنوى، إخراج الحي من الميت، فلق الإصباح، تسخير الشمس والقمر، جعل النجوم للاهتداء، وإنزال المطر لإخراج النبات.", "rule": "الكون كتاب مفتوح يدل على الخالق.", "common_error": "ذكر دلائل من خارج الآيات المقررة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد الحكم التجويدي في: 1) <span class='rtl-inline'>مِنْ نِعْمَةٍ</span> 2) <span class='rtl-inline'>مِنْ حَكِيمٍ</span> 3) <span class='rtl-inline'>تَرْمِيهِمْ بِحِجَارَةٍ</span>.", "hint": "تحقق هل الساكن نون أم ميم.", "solution": "1) إدغام بغنة. 2) إظهار حلقي. 3) إخفاء شفوي.", "rule": "يرملون للنون؛ ب للميم إخفاء شفوي.", "common_error": "تسمية ترميهم بحجارة إقلاباً."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد الحكم في: 1) <span class='rtl-inline'>لَهُمْ مَغْفِرَةٌ</span> 2) <span class='rtl-inline'>أَخَاهُمْ هُودًا</span> 3) <span class='rtl-inline'>كُنْتُمْ شُهَدَاءَ</span>.", "hint": "أحكام الميم الساكنة.", "solution": "1) إدغام شفوي (مْ+م). 2) إظهار شفوي (مْ+هـ). 3) إخفاء حقيقي في كُنْتُمْ وإظهار شفوي في كُنْتُمْ شُهَدَاءَ.", "rule": "الميم الساكنة لها 3 أحكام فقط.", "common_error": "خلط حكم النون والميم."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "ما العلاقة بين التفكر في الكون وتقوية الإيمان والبحث العلمي؟", "hint": "اربط بين التدبر واكتشاف السنن الكونية.", "solution": "التفكر في دقة الخلق (كحساب الشمس والقمر) يعمّق الإيمان بوحدانية الله ويدفع المسلم إلى دراسة قوانين الكون وتسخيرها في العمران.", "rule": "الإسلام يربط الإيمان بالعلم.", "common_error": "فصل التدبر عن المسؤولية العلمية."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "استخرج حكماً وفائدتين من قوله تعالى: «إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَى».", "hint": "الحكم: وجوب شكر الله وتوحيده.", "solution": "الحكم: وجوب توحيد الله وشكره. الفائدتان: 1) بيان قدرة الله على الإحياء والبعث. 2) تسخير النبات لحياة الإنسان.", "rule": "الأحكام تعبّر عن الوجوب/التحريم/الندب، والفوائد عن العبر.", "common_error": "كتابة فوائد فقط دون أحكام."}], "quiz": [{"q": "الحكم التجويدي في «مِنْ حَكِيمٍ»:", "options": ["إدغام", "إظهار حلقي", "إخفاء", "إقلاب"], "answer": 1}, {"q": "عدد حروف الإظهار الحلقي:", "options": ["4", "6", "15", "2"], "answer": 1}, {"q": "حكم «تَرْمِيهِمْ بِحِجَارَةٍ»:", "options": ["إقلاب", "إخفاء شفوي", "إدغام شفوي", "إظهار حلقي"], "answer": 1}, {"q": "معنى «فَالِقُ الْإِصْبَاحِ»:", "options": ["مُنزِل المطر", "شاقّ ضياء الصبح عن الظلام", "خالق النجوم", "مُنبت الزرع"], "answer": 1}]}, {"title": "الكسب الحلال (حديث أبي هريرة)، الصلاة والصيام، والقرض والإعارة", "step1_html": "\n              <p><strong>الهدف:</strong> استيعاب شروط قبول الدعاء (الكسب الحلال)، أحكام الصلاة والصيام وأعذار الإفطار، وضوابط القرض والعارية في التكافل.</p>\n              <p><strong>الحديث:</strong> عن أبي هريرة رضي الله عنه: «أَيُّهَا النَّاسُ إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا...» (رواه مسلم).</p>\n            ", "step2_html": "<p><strong>مثال محلول:</strong> عند التعريف بالصحابي: أبو هريرة عبد الرحمن بن صخر الدوسي، أسلم سنة 7 هـ، أكثر الصحابة رواية للحديث (5374 حديثاً)، توفي سنة 57 هـ.</p>", "mistakes_html": "<strong>تنبيه:</strong> فرّق بين الإعارة (إباحة الانتفاع بعين مع ردها نفسها كالكتاب) والقرض (دفع مال لمن ينتفع به ويرد مثله).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر سببَيْن لإجابة الدعاء وسببَيْن لردّه من حديث أبي هريرة.", "hint": "السفر والتضرع مقابل الحرام.", "solution": "الإجابة: السفر، الإلحاح والتضرع. الرد: أكل الحرام، شرب ولبس الحرام.", "rule": "الكسب الطيب شرط قبول العمل.", "common_error": "نسيان السفر."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "عرّف الصيام لغةً وشرعاً.", "hint": "الإمساك عن المفطرات بنية.", "solution": "لغةً: الإمساك المطلق. شرعاً: الإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس بنية التقرب إلى الله.", "rule": "النية ركن في الصيام.", "common_error": "نسيان ذكر النية أو الوقت."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "اذكر ثلاثة أعذار مبيحة للإفطار في رمضان مع بيان الحكم (القضاء أم الفدية).", "hint": "المريض/المسافر مقابل العاجز دائماً.", "solution": "السفر والمرض المرجو برؤه: القضاء. الحامل والمرضع عند الخوف: القضاء. الشيخ الفاني والمريض مرضاً مزمناً: الفدية (إطعام مسكين).", "rule": "رفع الحرج من مقاصد الشريعة.", "common_error": "الخلط بين القضاء والفدية."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما الفرق بين القرض والربا في القرض؟", "hint": "كل قرض جرّ نفعاً مشروطاً فهو ربا.", "solution": "القرض الحسن عقد إرفاق وتبرع يُرد فيه المثل دون زيادة مشروطة؛ أمّا اشتراط زيادة فهو ربا محرم.", "rule": "القرض عقد تبرع لا معاوضة ربحية.", "common_error": "خلط هدية المدين دون شرط بالربا."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "بيّن الحكمة التربوية والاجتماعية من الصيام والصلاة معاً.", "hint": "تهذيب النفس والتضامن.", "solution": "يرسّخان مراقبة الله والانضباط والسكينة (تربوياً)، ويقوّيان المساواة والتكافل والشعور بالمحتاجين (اجتماعياً).", "rule": "الشعائر تجمع بين العبادة والأخلاق.", "common_error": "التركيز على الجانب الجسدي فقط."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "ما أثر الكسب الحلال على استقرار الاقتصاد الأسري والمجتمعي؟", "hint": "البركة، الثقة، اختفاء الغش.", "solution": "يُحلّ البركة والطمأنينة في الأسرة، ويُشيع الثقة في المعاملات التجارية ويحارب الغش والرشوة والبطالة.", "rule": "الأخلاق أساس التنمية.", "common_error": "حصر الأثر في الفرد وحده."}], "quiz": [{"q": "راوي حديث «إن الله طيب لا يقبل إلا طيباً»:", "options": ["أنس بن مالك", "أبو هريرة", "ابن عمر", "عائشة"], "answer": 1}, {"q": "حكم الكبير العاجز عن الصيام عجزاً دائماً:", "options": ["القضاء", "الإفطار والفدية", "الكفارة", "الصيام"], "answer": 1}, {"q": "دفع مبلغ مالي لمن ينتفع به ويرد مثله دون زيادة هو:", "options": ["العارية", "القرض الحسن", "البيع", "الوقف"], "answer": 1}, {"q": "من شروط قبول الدعاء في الحديث:", "options": ["رفع الصوت", "طيب المطعم والمشرب", "ترك العمل", "طول السفر فقط"], "answer": 1}]}];
-const EVALS = [{"badge": "موضوع DZExams موثّق (ثانوية قايد أحمد)", "title": "فرض الفصل الثاني في العلوم الإسلامية (aTRF)", "body_html": "<p>1) استخرج دلائل قدرة الله من الأنعام 95–99.<br>2) حدّد الحكم التجويدي: <span class='rtl-inline'>مِنْ نِعْمَةٍ</span>، <span class='rtl-inline'>مِنْ حَكِيمٍ</span>، <span class='rtl-inline'>عَنْ سَيِّئَاتِهِمْ</span>، <span class='rtl-inline'>تَرْمِيهِمْ بِحِجَارَةٍ</span>.</p>", "solution_html": "<p>إدغام بغنة، إظهار حلقي، إخفاء حقيقي، إخفاء شفوي.</p>"}, {"badge": "اختبار فصلي نموذجي (ساعة ونصف — 20 نقطة)", "title": "اختبار الفصل الثاني النموذجي في العلوم الإسلامية", "body_html": "<p><strong>الجزء 1 (12 ن):</strong> انطلاقاً من حديث أبي هريرة «إن الله طيب...»: عرّف بالصحابي، اذكر أسباب إجابة الدعاء، وبيّن علاقة الكسب الحلال باستقرار المجتمع.<br><strong>الجزء 2 (8 ن):</strong> وضّح الفرق بين العارية والقرض الحسن واذكر حكمة تشريع الصيام.</p>", "solution_html": "<p>يُصحّح حسب العناصر النموذجية: التعريف الكامل بأبي هريرة، السفر والتضرع وطيب الكسب، التفريق الدقيق بين رد العين (العارية) ورد المثل (القرض).</p>"}];
+const CHAPTERS = [{"title": "دلائل قدرة الله في الكون (الأنعام 95–99) وأحكام النون والميم الساكنتين", "step1_html": "\n              <p><strong>المكتسبات القبلية:</strong> أحكام المدّ الطبيعي والفرعي، ومفهوم الإعجاز العلمي والكوني في القرآن.</p>\n              <p><strong>الشرح المبسط للتجويد (كيف أفرق بين الأحكام الـ 4 بسهولة؟):</strong> انظر فقط إلى <strong>الحرف الذي يأتي بعد النون الساكنة (نْ) أو التنوين (ـً ـٍ ـٌ)</strong>:</p>\n              <table class=\"data-table\">\n                <tr><th>الحرف الموالي</th><th>الحكم</th><th>السبب وكيفية النطق</th><th>مثال قرآني (DZExams)</th></tr>\n                <tr><td>ء هـ ع ح غ خ</td><td><strong>إظهار حلقي</strong></td><td>نُظهر النون بوضوح من غير غنة زائدة</td><td><span class=\"rtl-inline\">مِنْ حَكِيمٍ</span></td></tr>\n                <tr><td>ي ر م ل و ن</td><td><strong>إدغام</strong></td><td>ندخل النون في الحرف الموالي (بغنة مع ينمو، وبلا غنة مع ل ر)</td><td><span class=\"rtl-inline\">مِنْ نِعْمَةٍ / لَهُمْ مَغْفِرَةٌ</span></td></tr>\n                <tr><td>ب</td><td><strong>إقلاب</strong></td><td>نقلب النون ميماً مخفاة مع الغنة</td><td><span class=\"rtl-inline\">مِنْ بَعْدِ</span></td></tr>\n                <tr><td>باقي الحروف (15)</td><td><strong>إخفاء حقيقي</strong></td><td>ننطق النون بحالة وسطى بين الإظهار والإدغام مع غنة</td><td><span class=\"rtl-inline\">عَنْ سَيِّئَاتِهِمْ / كُنْتُمْ</span></td></tr>\n              </table>\n            ", "step2_html": "\n              <p><strong>المثال 1 (منهجية الإجابة عن سورة الأنعام 95–99 — aTRF.pdf):</strong><br>\n              • عند سؤالك عن <strong>دلائل قدرة الله</strong>: استخرج الدليل واشرحه بإيجاز (مثال: فلق الحب والنوى ← إخراج النبات الحي من البذرة الجامدة دليل على القدرة على البعث).<br>\n              • عند سؤالك عن <strong>حكم الميم الساكنة</strong> في <span class=\"rtl-inline\">تَرْمِيهِمْ بِحِجَارَةٍ</span>: هنا الحرف الساكن هو <strong>ميم (مْ)</strong> وليس نوناً، وبعدها باء ⇒ الحكم هو <strong>إخفاء شفوي</strong> (وليس إقلاباً!).</p>\n            ", "mistakes_html": "<strong>تنبيه:</strong> فرّق بين الإقلاب (نْ + ب) والإخفاء الشفوي (مْ + ب).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اشرح المفردتين من الأنعام: «مُسْتَوْدَعٌ» و«يَنْعِهِ».", "hint": "موضع الحفظ ونضج الثمر.", "solution": "مُسْتَوْدَعٌ: موضع الاستقرار المؤقت. يَنْعِهِ: نضجه وطيبه.", "rule": "تفسير الألفاظ أساس لفهم الآيات.", "common_error": "خلط المستقر بالمستودع."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر أربعة من دلائل قدرة الله الواردة في سورة الأنعام (95–99).", "hint": "الحب والنوى، الإصباح، الشمس والقمر، النجوم، المطر.", "solution": "فلق الحب والنوى، إخراج الحي من الميت، فلق الإصباح، تسخير الشمس والقمر، جعل النجوم للاهتداء، وإنزال المطر لإخراج النبات.", "rule": "الكون كتاب مفتوح يدل على الخالق.", "common_error": "ذكر دلائل من خارج الآيات المقررة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد الحكم التجويدي في: 1) <span class='rtl-inline'>مِنْ نِعْمَةٍ</span> 2) <span class='rtl-inline'>مِنْ حَكِيمٍ</span> 3) <span class='rtl-inline'>تَرْمِيهِمْ بِحِجَارَةٍ</span>.", "hint": "تحقق هل الساكن نون أم ميم.", "solution": "1) إدغام بغنة. 2) إظهار حلقي. 3) إخفاء شفوي.", "rule": "يرملون للنون؛ ب للميم إخفاء شفوي.", "common_error": "تسمية ترميهم بحجارة إقلاباً."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد الحكم في: 1) <span class='rtl-inline'>لَهُمْ مَغْفِرَةٌ</span> 2) <span class='rtl-inline'>أَخَاهُمْ هُودًا</span> 3) <span class='rtl-inline'>كُنْتُمْ شُهَدَاءَ</span>.", "hint": "أحكام الميم الساكنة.", "solution": "1) إدغام شفوي (مْ+م). 2) إظهار شفوي (مْ+هـ). 3) إخفاء حقيقي في كُنْتُمْ وإظهار شفوي في كُنْتُمْ شُهَدَاءَ.", "rule": "الميم الساكنة لها 3 أحكام فقط.", "common_error": "خلط حكم النون والميم."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "ما العلاقة بين التفكر في الكون وتقوية الإيمان والبحث العلمي؟", "hint": "اربط بين التدبر واكتشاف السنن الكونية.", "solution": "التفكر في دقة الخلق (كحساب الشمس والقمر) يعمّق الإيمان بوحدانية الله ويدفع المسلم إلى دراسة قوانين الكون وتسخيرها في العمران.", "rule": "الإسلام يربط الإيمان بالعلم.", "common_error": "فصل التدبر عن المسؤولية العلمية."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "استخرج حكماً وفائدتين من قوله تعالى: «إِنَّ اللَّهَ فَالِقُ الْحَبِّ وَالنَّوَى».", "hint": "الحكم: وجوب شكر الله وتوحيده.", "solution": "الحكم: وجوب توحيد الله وشكره. الفائدتان: 1) بيان قدرة الله على الإحياء والبعث. 2) تسخير النبات لحياة الإنسان.", "rule": "الأحكام تعبّر عن الوجوب/التحريم/الندب، والفوائد عن العبر.", "common_error": "كتابة فوائد فقط دون أحكام."}], "quiz": [{"q": "الحكم التجويدي في «مِنْ حَكِيمٍ»:", "options": ["إدغام", "إظهار حلقي", "إخفاء", "إقلاب"], "answer": 1}, {"q": "عدد حروف الإظهار الحلقي:", "options": ["4", "6", "15", "2"], "answer": 1}, {"q": "حكم «تَرْمِيهِمْ بِحِجَارَةٍ»:", "options": ["إقلاب", "إخفاء شفوي", "إدغام شفوي", "إظهار حلقي"], "answer": 1}, {"q": "معنى «فَالِقُ الْإِصْبَاحِ»:", "options": ["مُنزِل المطر", "شاقّ ضياء الصبح عن الظلام", "خالق النجوم", "مُنبت الزرع"], "answer": 1}]}, {"title": "الكسب الحلال (حديث أبي هريرة)، الصلاة والصيام، والقرض والإعارة", "step1_html": "\n              <p><strong>المكتسبات القبلية:</strong> أركان الإسلام، ومفهوم الحلال والحرام في المعاملات.</p>\n              <p><strong>الدرس المعمّق:</strong> يربط حديث أبي هريرة رضي الله عنه («إنّ الله طيّب لا يقبل إلا طيّباً») بين <strong>العبادة</strong> و<strong>المعاملة المالية</strong>؛ فالدعاء رغم السفر والانكسار قد يُردّ إذا كان مطعم الإنسان ومشربه وملبسه من حرام! كما يُتمّم الإسلام بناء المجتمع بشعيرتَي <strong>الصلاة والصيام</strong> (تهذيب الفرد) وبعقود الإرفاق مثل <strong>القرض الحسن والعارية</strong> (التكافل بين الناس).</p>\n            ", "step2_html": "\n              <p><strong>المثال 1 (نموذج تحرير بطاقة راوي الحديث + المقارنة الفقهية):</strong><br>\n              • <strong>التعريف بأبي هريرة:</strong> عبد الرحمن بن صخر الدوسي، أسلم عام خيبر (7 هـ)، لازم النبي ﷺ فكان أكثر الصحابة رواية للحديث (5374 حديثاً)، توفي سنة 57 هـ.<br>\n              • <strong>المقارنة بين القرض والعارية:</strong> في العارية (استعارة كتاب مثلاً) يرد المستعير <em>العين نفسها</em>؛ في القرض الحسن (استلاف 1000 دج) يرد المقترض <em>المثل</em> دون زيادة مشروطة (لأنّ كل قرض جرّ نفعاً مشروطاً فهو ربا).</p>\n            ", "mistakes_html": "<strong>تنبيه:</strong> فرّق بين الإعارة (إباحة الانتفاع بعين مع ردها نفسها كالكتاب) والقرض (دفع مال لمن ينتفع به ويرد مثله).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر سببَيْن لإجابة الدعاء وسببَيْن لردّه من حديث أبي هريرة.", "hint": "السفر والتضرع مقابل الحرام.", "solution": "الإجابة: السفر، الإلحاح والتضرع. الرد: أكل الحرام، شرب ولبس الحرام.", "rule": "الكسب الطيب شرط قبول العمل.", "common_error": "نسيان السفر."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "عرّف الصيام لغةً وشرعاً.", "hint": "الإمساك عن المفطرات بنية.", "solution": "لغةً: الإمساك المطلق. شرعاً: الإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس بنية التقرب إلى الله.", "rule": "النية ركن في الصيام.", "common_error": "نسيان ذكر النية أو الوقت."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "اذكر ثلاثة أعذار مبيحة للإفطار في رمضان مع بيان الحكم (القضاء أم الفدية).", "hint": "المريض/المسافر مقابل العاجز دائماً.", "solution": "السفر والمرض المرجو برؤه: القضاء. الحامل والمرضع عند الخوف: القضاء. الشيخ الفاني والمريض مرضاً مزمناً: الفدية (إطعام مسكين).", "rule": "رفع الحرج من مقاصد الشريعة.", "common_error": "الخلط بين القضاء والفدية."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما الفرق بين القرض والربا في القرض؟", "hint": "كل قرض جرّ نفعاً مشروطاً فهو ربا.", "solution": "القرض الحسن عقد إرفاق وتبرع يُرد فيه المثل دون زيادة مشروطة؛ أمّا اشتراط زيادة فهو ربا محرم.", "rule": "القرض عقد تبرع لا معاوضة ربحية.", "common_error": "خلط هدية المدين دون شرط بالربا."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "بيّن الحكمة التربوية والاجتماعية من الصيام والصلاة معاً.", "hint": "تهذيب النفس والتضامن.", "solution": "يرسّخان مراقبة الله والانضباط والسكينة (تربوياً)، ويقوّيان المساواة والتكافل والشعور بالمحتاجين (اجتماعياً).", "rule": "الشعائر تجمع بين العبادة والأخلاق.", "common_error": "التركيز على الجانب الجسدي فقط."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "ما أثر الكسب الحلال على استقرار الاقتصاد الأسري والمجتمعي؟", "hint": "البركة، الثقة، اختفاء الغش.", "solution": "يُحلّ البركة والطمأنينة في الأسرة، ويُشيع الثقة في المعاملات التجارية ويحارب الغش والرشوة والبطالة.", "rule": "الأخلاق أساس التنمية.", "common_error": "حصر الأثر في الفرد وحده."}], "quiz": [{"q": "راوي حديث «إن الله طيب لا يقبل إلا طيباً»:", "options": ["أنس بن مالك", "أبو هريرة", "ابن عمر", "عائشة"], "answer": 1}, {"q": "حكم الكبير العاجز عن الصيام عجزاً دائماً:", "options": ["القضاء", "الإفطار والفدية", "الكفارة", "الصيام"], "answer": 1}, {"q": "دفع مبلغ مالي لمن ينتفع به ويرد مثله دون زيادة هو:", "options": ["العارية", "القرض الحسن", "البيع", "الوقف"], "answer": 1}, {"q": "من شروط قبول الدعاء في الحديث:", "options": ["رفع الصوت", "طيب المطعم والمشرب", "ترك العمل", "طول السفر فقط"], "answer": 1}]}];
+const EVALS = [{"badge": "موضوع DZExams موثّق (ثانوية قايد أحمد)", "title": "فرض الفصل الثاني في العلوم الإسلامية (aTRF)", "body_html": "<p>1) استخرج دلائل قدرة الله من الأنعام 95–99.<br>2) حدّد الحكم التجويدي: <span class='rtl-inline'>مِنْ نِعْمَةٍ</span>، <span class='rtl-inline'>مِنْ حَكِيمٍ</span>، <span class='rtl-inline'>عَنْ سَيِّئَاتِهِمْ</span>، <span class='rtl-inline'>تَرْمِيهِمْ بِحِجَارَةٍ</span>.</p>", "solution_html": "<p>إدغام بغنة، إظهار حلقي، إخفاء حقيقي، إخفاء شفوي.</p>", "authentic": true}, {"badge": "اختبار فصلي نموذجي (ساعة ونصف — 20 نقطة)", "title": "اختبار الفصل الثاني النموذجي في العلوم الإسلامية", "body_html": "<p><strong>الجزء 1 (12 ن):</strong> انطلاقاً من حديث أبي هريرة «إن الله طيب...»: عرّف بالصحابي، اذكر أسباب إجابة الدعاء، وبيّن علاقة الكسب الحلال باستقرار المجتمع.<br><strong>الجزء 2 (8 ن):</strong> وضّح الفرق بين العارية والقرض الحسن واذكر حكمة تشريع الصيام.</p>", "solution_html": "<p>يُصحّح حسب العناصر النموذجية: التعريف الكامل بأبي هريرة، السفر والتضرع وطيب الكسب، التفريق الدقيق بين رد العين (العارية) ورد المثل (القرض).</p>", "authentic": false}];
 const STORAGE_KEY = "ryan_1as_t2_progress_v1";
 
 function loadState() {
@@ -162,16 +166,38 @@ function saveState(st) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
   updateProgress();
 }
-function toggleItem(id, val) {
+function setSubKey(id, val) {
   const st = loadState();
   if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
   st[SUBJECT_SLUG][id] = val;
   saveState(st);
 }
+function recordAttempt(id) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][`att_${id}`] = (st[SUBJECT_SLUG][`att_${id}`] || 0) + 1;
+  saveState(st);
+}
+function isChapterMastered(ci, st) {
+  const c = CHAPTERS[ci];
+  if (!st[`studied_${ci}`]) return false;
+  let exDone = 0, exRetry = 0;
+  c.exercises.forEach((_, ei) => {
+    const v = st[`ex_${ci}_${ei}`];
+    if (v === "done") exDone++;
+    else if (v === "retry") exRetry++;
+  });
+  const minEx = Math.ceil(c.exercises.length * 0.75);
+  const allQuizOk = c.quiz.every((_, qi) => st[`qq_${ci}_${qi}`] === "passed");
+  return exRetry === 0 && exDone >= minEx && allQuizOk;
+}
 function updateProgress() {
   const st = loadState()[SUBJECT_SLUG] || {};
-  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0;
+  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0, studiedCh = 0, masteredCh = 0, attempts = 0;
+  Object.entries(st).forEach(([k, v]) => { if (k.startsWith("att_")) attempts += Number(v || 0); });
   CHAPTERS.forEach((c, ci) => {
+    if (st[`studied_${ci}`]) studiedCh++;
+    if (isChapterMastered(ci, st)) masteredCh++;
     c.exercises.forEach((_, ei) => {
       total++;
       const v = st[`ex_${ci}_${ei}`];
@@ -188,17 +214,24 @@ function updateProgress() {
   const doneTotal = doneEx + passedQ;
   const pct = total ? Math.round((doneTotal / total) * 100) : 0;
   document.getElementById("prog-bar").style.width = pct + "%";
-  document.getElementById("prog-text").textContent =
-    `✅ ناجح: ${doneTotal}/${total} (${pct}%) · 🔁 للمراجعة: ${retryEx} · ❌ أخطاء اختبار: ${failedQ}`;
+  document.getElementById("prog-pct").textContent = `${doneTotal} / ${total} (${pct}%)`;
+  document.getElementById("prog-pills").innerHTML = `
+    <span class="stat-pill">📖 دروس مقروءة: ${studiedCh}/${CHAPTERS.length}</span>
+    <span class="stat-pill">🎯 محاولات: ${attempts}</span>
+    <span class="stat-pill">✅ نجاحات: ${doneTotal}/${total}</span>
+    <span class="stat-pill">🔁 للمراجعة: ${retryEx + failedQ}</span>
+    <span class="stat-pill">🏆 محاور مُتقَنة: ${masteredCh}/${CHAPTERS.length}</span>`;
 }
 
 function renderTabs(activeIdx) {
   const wrap = document.getElementById("chapter-tabs");
+  const st = loadState()[SUBJECT_SLUG] || {};
   wrap.innerHTML = "";
   CHAPTERS.forEach((c, idx) => {
     const b = document.createElement("button");
-    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
-    b.textContent = `${idx + 1}. ${c.title}`;
+    const m = isChapterMastered(idx, st);
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "") + (m ? " mastered" : "");
+    b.textContent = (m ? "🏆 " : "") + `${idx + 1}. ${c.title}`;
     b.onclick = () => renderChapter(idx);
     wrap.appendChild(b);
   });
@@ -208,20 +241,26 @@ function renderChapter(idx) {
   renderTabs(idx);
   const c = CHAPTERS[idx];
   const st = loadState()[SUBJECT_SLUG] || {};
+  const isStudied = !!st[`studied_${idx}`];
+  const isMastered = isChapterMastered(idx, st);
+
   let exHtml = c.exercises.map((ex, ei) => {
     const key = `ex_${idx}_${ei}`;
     const status = st[key] || "";
     const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    const warmup = ex.warmup || ("خطوة تبسيط: اقرأ المعطيات ببطء، طبّق القاعدة الأساسية في الخطوة 1، وجرّب على مثال أبسط أولاً ثم عد لهذا التمرين.");
     return `
       <div class="exo-card">
         <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
         <div class="exo-actions">
-          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
-          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
-          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn btn-outline" onclick="openHelp('hint_${idx}_${ei}','${key}')">💡 تلميح / Indice</button>
+          <button class="btn btn-warn" onclick="openHelp('warm_${idx}_${ei}','${key}')">🧩 تبسيط / تمهيد</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل المفصّل</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه وحللتُه</button>
           <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
         </div>
-        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>💡 تلميح:</strong> ${ex.hint}</div>
+        <div id="warm_${idx}_${ei}" class="reveal-box"><strong>🧩 تبسيط قبل الحل:</strong> ${warmup}</div>
         <div id="sol_${idx}_${ei}" class="reveal-box">
           <strong>الحل المفصّل:</strong> ${ex.solution}
           <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
@@ -230,21 +269,33 @@ function renderChapter(idx) {
       </div>`;
   }).join("");
 
-  let quizHtml = c.quiz.map((q, qi) => `
+  let quizHtml = c.quiz.map((q, qi) => {
+    const qState = st[`qq_${idx}_${qi}`] || "";
+    const fbTxt = qState === "passed" ? "✅ إجابة صحيحة — محتسبة في الإتقان." : (qState === "failed" ? "❌ إجابة خاطئة — حاول مجدداً بعد مراجعة الخطوة 1." : "");
+    return `
     <div class="quiz-q" id="qbox_${idx}_${qi}">
       <strong>سؤال ${qi+1}:</strong> ${q.q}
-      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
-      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
-    </div>`).join("");
+      ${q.options.map((opt, oi) => `<label class="quiz-opt ${(qState==='passed' && oi===q.answer)?'correct':''}" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;">${fbTxt}</div>
+    </div>`;
+  }).join("");
 
   document.getElementById("chapter-view").innerHTML = `
     <section class="card">
-      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+        <span>${isMastered ? "🏆 محور مُتقَن بالكامل" : (isStudied ? "📖 تمّت قراءة الدرس" : "⏳ قيد الدراسة")}</span>
+      </div>
       <h2 style="margin-top:0;">${c.title}</h2>
       ${c.step1_html}
+      <div style="margin-top:12px;">
+        <button class="btn ${isStudied?'btn-ok':'btn-primary'}" onclick="markStudied(${idx})">
+          ${isStudied ? "✅ قرأتُ الدرس وفهمتُ الشرح" : "📖 أتممتُ قراءة الدرس وفهمتُه"}
+        </button>
+      </div>
     </section>
     <section class="card">
-      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة)</span>
       <div class="guided">${c.step2_html}</div>
       ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
     </section>
@@ -253,19 +304,17 @@ function renderChapter(idx) {
       ${exHtml}
     </section>
     <section class="card">
-      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      <span class="step-badge">الخطوة 5 — اختبار المحور (مطلوب 100% للإتقان)</span>
       ${quizHtml}
     </section>`;
 }
 
-function toggleReveal(id) {
-  document.getElementById(id).classList.toggle("open");
-}
-function markEx(key, val, chIdx) {
-  toggleItem(key, val);
-  renderChapter(chIdx);
-}
+function toggleReveal(id) { document.getElementById(id).classList.toggle("open"); }
+function openHelp(id, key) { toggleReveal(id); recordAttempt(key); }
+function markStudied(chIdx) { setSubKey(`studied_${chIdx}`, true); renderChapter(chIdx); }
+function markEx(key, val, chIdx) { recordAttempt(key); setSubKey(key, val); renderChapter(chIdx); }
 function checkQuiz(chIdx, qi, chosen, answer) {
+  recordAttempt(`q_${chIdx}_${qi}`);
   const box = document.getElementById(`qbox_${chIdx}_${qi}`);
   const opts = box.querySelectorAll(".quiz-opt");
   opts.forEach((o, i) => {
@@ -276,16 +325,17 @@ function checkQuiz(chIdx, qi, chosen, answer) {
   const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
   const isOk = (chosen === answer);
   fb.textContent = isOk
-    ? "✅ أحسنت! إجابة صحيحة — تم احتسابها في التقدّم."
-    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 وحاول مجدداً.";
-  toggleItem(`qq_${chIdx}_${qi}`, isOk ? "passed" : "failed");
+    ? "✅ أحسنت! إجابة صحيحة — محتسبة في الإتقان."
+    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 أو التبسيط وحاول مجدداً.";
+  setSubKey(`qq_${chIdx}_${qi}`, isOk ? "passed" : "failed");
+  renderTabs(chIdx);
 }
 
 function renderEvals() {
   const wrap = document.getElementById("evals-view");
   wrap.innerHTML = EVALS.map((ev, i) => `
     <div class="exo-card">
-      <span class="lvl lvl-med">${ev.badge}</span>
+      <span class="lvl ${ev.authentic ? 'lvl-hard' : 'lvl-med'}">${ev.badge}</span>
       <h3 style="margin:6px 0;">${ev.title}</h3>
       <div>${ev.body_html}</div>
       <div class="exo-actions">

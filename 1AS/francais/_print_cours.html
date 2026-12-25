@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -155,40 +144,48 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-title">Français — 1re Année Secondaire (TCST)<br><small style="font-size:13pt;">Trimestre 2 : Le discours objectivé & le texte explicatif (Programme Algérien)</small></div>
   <div class="cover-sub">Cours intelligent (5 étapes) · 12 exercices progressifs · Devoir & Composition blancs</div>
   <div>
-    <span class="badge">الخطوة 1: أفهم الدرس</span>
-    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
-    <span class="badge">الخطوة 3: أتدرب</span>
-    <span class="badge">الخطوة 5: أختبر نفسي</span>
+    <span class="badge">1. أفهم الدرس</span>
+    <span class="badge">2. أتعلم الطريقة</span>
+    <span class="badge">3. أتدرب</span>
+    <span class="badge">5. أختبر نفسي</span>
   </div>
   <div class="cover-summary">
-    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    <strong>محتوى هذا الكتاب (طبعة اقتصادية أبيض/أسود):</strong><br>
     • Le texte explicatif et ses procédés (définition, reformulation, illustration)<br>• La voix passive et les rapports logiques (cause / conséquence)<br>
-    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+    • فروض واختبارات نموذجية + مواضيع DZExams حقيقية مفصولة بوضوح.
   </div>
   <div class="cover-info">
-    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+    <strong>المبدأ التربوي:</strong> شرح تدريجي واضح، أمثلة محلولة خطوة بخطوة، تمارين متدرجة، ثم التحقق في دفتر التصحيح المنفصل.
   </div>
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. Le texte explicatif et ses procédés (définition, reformulation, illustration)</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. La voix passive et les rapports logiques (cause / conséquence)</strong></span><span>6 تمارين + اختبار</span></div>
-  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+  <div class="toc-row"><span><strong>1. Le texte explicatif et ses procédés (définition, reformulation, illustration)</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>2. La voix passive et les rapports logiques (cause / conséquence)</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>2 مواضيع</span></div>
 </div>
 
 <div class="page-break"></div>
 <h2 class="lesson-title">المحور 1: Le texte explicatif et ses procédés (définition, reformulation, illustration)</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>Objectif :</strong> Identifier la visée explicative d'un texte scientifique et repérer les procédés qui facilitent la compréhension.</p>
-              <ul>
-                <li><strong>Définition :</strong> « est / désigne / signifie... »</li>
-                <li><strong>Reformulation :</strong> « c'est-à-dire / autrement dit / en d'autres termes... »</li>
-                <li><strong>Illustration :</strong> « par exemple / comme / tel que... »</li>
-                <li><strong>Objectivité :</strong> Absence du « je », présent de vérité générale, tournures impersonnelles (« il existe », « on observe »).</li>
-              </ul>
+              <p><strong>Prérequis :</strong> Savoir repérer le thème d'un texte, le verbe conjugué et les pronoms personnels.</p>
+              <p><strong>Explication simple (comme un cours particulier) :</strong> Imagine qu'un élève ne comprend pas comment les plantes fabriquent l'oxygène. Un <strong>texte explicatif</strong> joue le rôle d'un professeur patient : il ne raconte pas une histoire et ne donne pas son avis (« je pense que... »). Il répond objectivement à <em>Comment ?</em> et <em>Pourquoi ?</em> en utilisant des outils précis appelés <strong>procédés explicatifs</strong>.</p>
+              <table class="data-table">
+                <tr><th>Procédé</th><th>À quoi sert-il ?</th><th>Mots-outils repères</th></tr>
+                <tr><td><strong>Définition</strong></td><td>Donner le sens exact d'un mot scientifique</td><td>est, désigne, signifie, correspond à</td></tr>
+                <tr><td><strong>Reformulation</strong></td><td>Redire avec des mots plus simples</td><td>c'est-à-dire, autrement dit, en d'autres termes</td></tr>
+                <tr><td><strong>Illustration</strong></td><td>Donner un exemple concret</td><td>par exemple, comme, tel que, notamment</td></tr>
+                <tr><td><strong>Énumération</strong></td><td>Lister plusieurs éléments ou étapes</td><td>d'abord, ensuite, deux points (:), tirets</td></tr>
+              </table>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>Méthode :</strong> Dans <em>« La photosynthèse, c'est-à-dire la fabrication de matière organique..., libère du dioxygène »</em>, « c'est-à-dire » introduit une <strong>reformulation</strong>.</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>Exemple résolu 1 (Repérer et justifier la visée) :</strong><br>
+              Texte : <em>« L'effet de serre est un phénomène naturel qui retient la chaleur solaire, autrement dit il maintient une température vivable sur Terre. »</em><br>
+              • <strong>Étape 1 :</strong> Y a-t-il « je » ou des sentiments ? Non → texte <strong>objectivé</strong> (présent de vérité générale : <em>est, retient, maintient</em>).<br>
+              • <strong>Étape 2 :</strong> Repérer les procédés : « <em>est un phénomène...</em> » = <strong>définition</strong> ; « <em>autrement dit</em> » = <strong>reformulation</strong>.<br>
+              • <strong>Étape 3 :</strong> Visée = <strong>expliquer objectivement</strong> un phénomène naturel pour le faire comprendre.</p>
+            </div>
 <div class="warn"><strong>Erreur fréquente :</strong> Confondre définition (verbe être/désigner) et reformulation (c'est-à-dire/autrement dit).</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (Facile 🟢):</strong> Identifiez le procédé : « Les énergies renouvelables, comme le solaire et l'éolien, sont propres. »<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
@@ -206,11 +203,30 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 2: La voix passive et les rapports logiques (cause / conséquence)</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>Objectif :</strong> Maîtriser la transformation active ↔ passive et exprimer la cause et la conséquence.</p>
-              <div class="formula">Actif : Sujet + V + COD &nbsp;⇒&nbsp; Passif : COD + être (même temps) + Participe passé + par + Sujet</div>
+              <p><strong>Prérequis :</strong> Identifier le Sujet, le Verbe et le Complément d'Objet Direct (COD) dans une phrase simple.</p>
+              <p><strong>Pourquoi utilise-t-on la voix passive en sciences ?</strong> Parce qu'en sciences, l'objet de l'expérience compte plus que la personne qui le manipule ! On préfère dire <em>« L'eau est absorbée par les racines »</em> plutôt que de mettre l'accent sur l'acteur.</p>
+              <div class="svg-wrap">
+                <svg width="450" height="95" viewBox="0 0 450 95" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="15" width="180" height="65" rx="8" fill="#f8fafc" stroke="#111"/>
+                  <text x="100" y="38" text-anchor="middle" font-size="11" font-weight="bold">Voix Active</text>
+                  <text x="100" y="58" text-anchor="middle" font-size="10">Les racines absorbent l'eau.</text>
+                  <line x1="190" y1="48" x2="245" y2="48" stroke="#1d4ed8" stroke-width="2"/>
+                  <polygon points="240,43 240,53 248,48" fill="#1d4ed8"/>
+                  <rect x="250" y="15" width="190" height="65" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                  <text x="345" y="38" text-anchor="middle" font-size="11" font-weight="bold">Voix Passive (même temps !)</text>
+                  <text x="345" y="58" text-anchor="middle" font-size="10">L'eau est absorbée par les racines.</text>
+                </svg>
+              </div>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>Exemple résolu :</strong> « Les racines absorbent l'eau. » → « L'eau <strong>est absorbée</strong> par les racines. » (accord féminin singulier avec « eau »).</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>Méthode infaillible en 3 étapes pour la voix passive :</strong><br>
+              Phrase : <em>« Les chercheurs ont découvert un vaccin. »</em><br>
+              1) Place le COD en tête : <strong>Un vaccin</strong>.<br>
+              2) Regarde le temps du verbe actif (<em>ont découvert</em> = passé composé) et conjugue <strong>être</strong> au même temps : <strong>a été</strong> + participe passé accordé (<strong>découvert</strong>).<br>
+              3) Ajoute <strong>par</strong> + sujet : <strong>par les chercheurs</strong>.<br>
+              → Résultat : <strong>« Un vaccin a été découvert par les chercheurs. »</strong></p>
+            </div>
 <div class="warn"><strong>Attention :</strong> Au passé composé (« a absorbé ») ⇒ « a été absorbée ».</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (Facile 🟢):</strong> Complétez : « La récolte a augmenté ______ l'irrigation moderne. » (grâce à / à cause de)<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>

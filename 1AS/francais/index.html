@@ -39,7 +39,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     box-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
-.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
 .topbar a:hover { background: rgba(255,255,255,0.18); }
 .topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
 .container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
@@ -47,23 +47,26 @@ body.ltr-page { direction: ltr; text-align: left; }
     background: linear-gradient(135deg, #1e3a8a, #0f172a);
     color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
 }
-.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
 .hero p { margin: 0 0 14px 0; color: #cbd5e1; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
     display: inline-flex; align-items: center; gap: 6px;
     border: none; border-radius: 10px; padding: 9px 14px;
-    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
 }
 .btn-primary { background: #3b82f6; color: #fff; }
 .btn-light { background: #fff; color: #0f172a; }
 .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
 .btn-ok { background: var(--ok); color: #fff; }
+.btn-warn { background: #f59e0b; color: #0f172a; }
 .progress-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 14px 18px; margin-bottom: 20px;
 }
-.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.stat-pill { background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 0.84rem; font-weight: 700; }
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 10px; }
 .progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
 .chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tab-btn {
@@ -71,6 +74,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
 }
 .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-btn.mastered { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(21,128,61,0.18); }
 .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
@@ -81,15 +85,14 @@ body.ltr-page { direction: ltr; text-align: left; }
     margin-bottom: 8px;
 }
 .formula {
-    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.02rem;
     background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
     padding: 10px 14px; margin: 10px 0; overflow-x: auto;
 }
+.svg-wrap { text-align: center; margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #fff; overflow-x: auto; }
 .guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
 .warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
-.exo-card {
-    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
-}
+.exo-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff; }
 .lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
 .lvl-easy { background: var(--ok-soft); color: var(--ok); }
 .lvl-med { background: var(--warn-soft); color: var(--warn); }
@@ -105,7 +108,7 @@ table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-
 table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
 table.data-table th { background: #f1f5f9; }
 @media (max-width: 640px) {
-    .hero h1 { font-size: 1.25rem; }
+    .hero h1 { font-size: 1.22rem; }
     .card { padding: 14px; }
 }
 </style>
@@ -133,9 +136,10 @@ table.data-table th { background: #f1f5f9; }
 
   <section class="progress-card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
-      <span id="prog-text">0%</span>
+      <strong>📊 لوحة متابعة تعلّم ريان (حفظ محلي تلقائي)</strong>
+      <span id="prog-pct">0%</span>
     </div>
+    <div class="stat-pills" id="prog-pills"></div>
     <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
   </section>
 
@@ -143,16 +147,16 @@ table.data-table th { background: #f1f5f9; }
   <div id="chapter-view"></div>
 
   <section class="card" id="evals-section">
-    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
-    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <span class="step-badge">الخطوة 5 — التقييم الشامل (فروض واختبارات الفصل الثاني)</span>
+    <h2 style="margin-top:0;">مواضيع DZExams الموثّقة + فروض واختبارات نموذجية للتدريب</h2>
     <div id="evals-view"></div>
   </section>
 </main>
 
 <script>
 const SUBJECT_SLUG = "francais";
-const CHAPTERS = [{"title": "Le texte explicatif et ses procédés (définition, reformulation, illustration)", "step1_html": "\n              <p><strong>Objectif :</strong> Identifier la visée explicative d'un texte scientifique et repérer les procédés qui facilitent la compréhension.</p>\n              <ul>\n                <li><strong>Définition :</strong> « est / désigne / signifie... »</li>\n                <li><strong>Reformulation :</strong> « c'est-à-dire / autrement dit / en d'autres termes... »</li>\n                <li><strong>Illustration :</strong> « par exemple / comme / tel que... »</li>\n                <li><strong>Objectivité :</strong> Absence du « je », présent de vérité générale, tournures impersonnelles (« il existe », « on observe »).</li>\n              </ul>\n            ", "step2_html": "<p><strong>Méthode :</strong> Dans <em>« La photosynthèse, c'est-à-dire la fabrication de matière organique..., libère du dioxygène »</em>, « c'est-à-dire » introduit une <strong>reformulation</strong>.</p>", "mistakes_html": "<strong>Erreur fréquente :</strong> Confondre définition (verbe être/désigner) et reformulation (c'est-à-dire/autrement dit).", "exercises": [{"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le procédé : « Les énergies renouvelables, comme le solaire et l'éolien, sont propres. »", "hint": "Regardez « comme ».", "solution": "Illustration (exemple).", "rule": "comme / tel que ⇒ illustration.", "common_error": "Prendre l'exemple pour une définition."}, {"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le procédé : « L'atmosphère désigne l'enveloppe gazeuse qui entoure la Terre. »", "hint": "Verbe « désigne ».", "solution": "Définition.", "rule": "est / désigne / signifie ⇒ définition.", "common_error": "Confondre avec la reformulation."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Relevez deux marques d'objectivité dans un texte scientifique.", "hint": "Pronoms et temps verbal.", "solution": "1) Effacement de l'énonciateur (pas de « je », emploi du pronom « il » impersonnel). 2) Présent de vérité générale.", "rule": "Le texte explicatif est neutre et objectif.", "common_error": "Oublier le présent de vérité générale."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Remplacez « autrement dit » par un autre marqueur de reformulation dans : « L'eau potable, autrement dit propre à la consommation, est précieuse. »", "hint": "« c'est-à-dire » ou « en d'autres termes ».", "solution": "« L'eau potable, <strong>c'est-à-dire</strong> propre à la consommation, est précieuse. »", "rule": "Reformuler = redire plus simplement.", "common_error": "Mettre « par exemple »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Quelle est la visée communicative d'un article expliquant le fonctionnement d'un vaccin ?", "hint": "Informer et faire comprendre.", "solution": "Une visée informative et explicative : faire comprendre un phénomène scientifique de manière claire et objective.", "rule": "Toujours préciser « pour faire comprendre / informer ».", "common_error": "Répondre « raconter une histoire »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Rédigez 4 lignes sur l'effet de serre avec 1 définition + 1 reformulation.", "hint": "Définition + « autrement dit ».", "solution": "L'effet de serre est un phénomène naturel qui retient la chaleur solaire dans l'atmosphère. Autrement dit, certains gaz agissent comme une vitre protectrice autour de la Terre.", "rule": "Définition + reformulation = explication claire.", "common_error": "Utiliser « je pense »."}], "quiz": [{"q": "Le marqueur « autrement dit » introduit :", "options": ["Une cause", "Une reformulation", "Une opposition", "Un but"], "answer": 1}, {"q": "Le temps verbal dominant dans un texte explicatif est :", "options": ["Le futur", "Le passé simple", "Le présent de vérité générale", "L'imparfait"], "answer": 2}, {"q": "« Tel que » introduit :", "options": ["Une définition", "Une illustration", "Une conséquence", "Une négation"], "answer": 1}, {"q": "Dans un texte explicatif objectivé, l'auteur :", "options": ["Exprime ses émotions", "S'efface (pas de « je »)", "Donne des ordres", "Invente une fiction"], "answer": 1}]}, {"title": "La voix passive et les rapports logiques (cause / conséquence)", "step1_html": "\n              <p><strong>Objectif :</strong> Maîtriser la transformation active ↔ passive et exprimer la cause et la conséquence.</p>\n              <div class=\"formula\">Actif : Sujet + V + COD &nbsp;⇒&nbsp; Passif : COD + être (même temps) + Participe passé + par + Sujet</div>\n            ", "step2_html": "<p><strong>Exemple résolu :</strong> « Les racines absorbent l'eau. » → « L'eau <strong>est absorbée</strong> par les racines. » (accord féminin singulier avec « eau »).</p>", "mistakes_html": "<strong>Attention :</strong> Au passé composé (« a absorbé ») ⇒ « a été absorbée ».", "exercises": [{"level": "easy", "level_label": "Facile 🟢", "prompt": "Complétez : « La récolte a augmenté ______ l'irrigation moderne. » (grâce à / à cause de)", "hint": "Effet positif.", "solution": "<strong>grâce à</strong>.", "rule": "grâce à (+), à cause de (-).", "common_error": "Utiliser à cause de."}, {"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le rapport logique : « Il pleut, donc la terre est humide. »", "hint": "Mot « donc ».", "solution": "La <strong>conséquence</strong>.", "rule": "donc / par conséquent / c'est pourquoi ⇒ conséquence.", "common_error": "Confondre avec la cause."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Mettez au passif : « La chlorophylle capte l'énergie lumineuse. »", "hint": "Féminin singulier.", "solution": "« L'énergie lumineuse <strong>est captée</strong> par la chlorophylle. »", "rule": "Accord du participe passé avec le sujet passif.", "common_error": "Oublier le -e de captée."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Mettez au passif : « Les chercheurs ont découvert un vaccin. »", "hint": "Passé composé.", "solution": "« Un vaccin <strong>a été découvert</strong> par les chercheurs. »", "rule": "Conserver le temps de l'actif sur « être ».", "common_error": "Mettre « est découvert »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Reliez par la cause puis par la conséquence : « Pollution de l'air / maladies respiratoires ».", "hint": "parce que / c'est pourquoi.", "solution": "Cause : « Les maladies augmentent parce que l'air est pollué. » Conséquence : « L'air est pollué, c'est pourquoi les maladies augmentent. »", "rule": "Inversion logique cause/conséquence.", "common_error": "Placer « donc » devant la cause."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Transformez à la voix active : « La planète est réchauffée par les gaz à effet de serre. »", "hint": "Remettez le complément d'agent en sujet.", "solution": "« Les gaz à effet de serre réchauffent la planète. »", "rule": "Passif → Actif : supprimer « être » et « par ».", "common_error": "Changer le temps (présent)."}], "quiz": [{"q": "À la voix passive, « Les chercheurs ont découvert un vaccin » devient :", "options": ["Un vaccin est découvert...", "Un vaccin a été découvert par les chercheurs.", "Un vaccin fut découvert...", "Un vaccin sera découvert..."], "answer": 1}, {"q": "« Par conséquent » exprime :", "options": ["La cause", "Le but", "La conséquence", "La concession"], "answer": 2}, {"q": "Dans « Grâce à la pluie, les plantes poussent », « grâce à » est suivi d'un :", "options": ["Verbe conjugué", "Groupe nominal", "Adverbe", "Pronom relatif"], "answer": 1}, {"q": "Le participe passé employé avec « être » s'accorde avec :", "options": ["Le COD", "Le sujet", "Le complément d'agent", "Rien"], "answer": 1}]}];
-const EVALS = [{"badge": "Devoir blanc original — 1AS TCST T2", "title": "Devoir surveillé T2 — Le dessalement de l'eau de mer", "body_html": "<p>1) Quelle est la visée du texte ?<br>2) Relevez une définition et une reformulation.<br>3) Mettez au passif : « Les stations produisent l'eau potable. »</p>", "solution_html": "<p>1) Visée explicative. 2) Définition + reformulation (« c'est-à-dire... »). 3) « L'eau potable est produite par les stations. »</p>"}, {"badge": "Composition blanche T2 (2 heures — 20 points)", "title": "Composition du 2e Trimestre — Texte explicatif sur l'énergie solaire", "body_html": "<p><strong>Compréhension (14 pts) :</strong> Relevez 2 marques d'objectivité, un procédé d'illustration, et transformez au passif : « Les panneaux photovoltaïques transforment la lumière en électricité. »<br><strong>Production écrite (6 pts) :</strong> Rédigez un paragraphe explicatif de 6 lignes sur l'importance du recyclage en utilisant une définition et un rapport de conséquence.</p>", "solution_html": "<p><strong>Compréhension :</strong> Absence de « je » + présent de vérité générale ; Passif : « La lumière est transformée en électricité par les panneaux photovoltaïques. »<br><strong>Production :</strong> Vérifier présence de la définition, de « donc / c'est pourquoi », et de l'objectivité.</p>"}];
+const CHAPTERS = [{"title": "Le texte explicatif et ses procédés (définition, reformulation, illustration)", "step1_html": "\n              <p><strong>Prérequis :</strong> Savoir repérer le thème d'un texte, le verbe conjugué et les pronoms personnels.</p>\n              <p><strong>Explication simple (comme un cours particulier) :</strong> Imagine qu'un élève ne comprend pas comment les plantes fabriquent l'oxygène. Un <strong>texte explicatif</strong> joue le rôle d'un professeur patient : il ne raconte pas une histoire et ne donne pas son avis (« je pense que... »). Il répond objectivement à <em>Comment ?</em> et <em>Pourquoi ?</em> en utilisant des outils précis appelés <strong>procédés explicatifs</strong>.</p>\n              <table class=\"data-table\">\n                <tr><th>Procédé</th><th>À quoi sert-il ?</th><th>Mots-outils repères</th></tr>\n                <tr><td><strong>Définition</strong></td><td>Donner le sens exact d'un mot scientifique</td><td>est, désigne, signifie, correspond à</td></tr>\n                <tr><td><strong>Reformulation</strong></td><td>Redire avec des mots plus simples</td><td>c'est-à-dire, autrement dit, en d'autres termes</td></tr>\n                <tr><td><strong>Illustration</strong></td><td>Donner un exemple concret</td><td>par exemple, comme, tel que, notamment</td></tr>\n                <tr><td><strong>Énumération</strong></td><td>Lister plusieurs éléments ou étapes</td><td>d'abord, ensuite, deux points (:), tirets</td></tr>\n              </table>\n            ", "step2_html": "\n              <p><strong>Exemple résolu 1 (Repérer et justifier la visée) :</strong><br>\n              Texte : <em>« L'effet de serre est un phénomène naturel qui retient la chaleur solaire, autrement dit il maintient une température vivable sur Terre. »</em><br>\n              • <strong>Étape 1 :</strong> Y a-t-il « je » ou des sentiments ? Non → texte <strong>objectivé</strong> (présent de vérité générale : <em>est, retient, maintient</em>).<br>\n              • <strong>Étape 2 :</strong> Repérer les procédés : « <em>est un phénomène...</em> » = <strong>définition</strong> ; « <em>autrement dit</em> » = <strong>reformulation</strong>.<br>\n              • <strong>Étape 3 :</strong> Visée = <strong>expliquer objectivement</strong> un phénomène naturel pour le faire comprendre.</p>\n            ", "mistakes_html": "<strong>Erreur fréquente :</strong> Confondre définition (verbe être/désigner) et reformulation (c'est-à-dire/autrement dit).", "exercises": [{"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le procédé : « Les énergies renouvelables, comme le solaire et l'éolien, sont propres. »", "hint": "Regardez « comme ».", "solution": "Illustration (exemple).", "rule": "comme / tel que ⇒ illustration.", "common_error": "Prendre l'exemple pour une définition."}, {"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le procédé : « L'atmosphère désigne l'enveloppe gazeuse qui entoure la Terre. »", "hint": "Verbe « désigne ».", "solution": "Définition.", "rule": "est / désigne / signifie ⇒ définition.", "common_error": "Confondre avec la reformulation."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Relevez deux marques d'objectivité dans un texte scientifique.", "hint": "Pronoms et temps verbal.", "solution": "1) Effacement de l'énonciateur (pas de « je », emploi du pronom « il » impersonnel). 2) Présent de vérité générale.", "rule": "Le texte explicatif est neutre et objectif.", "common_error": "Oublier le présent de vérité générale."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Remplacez « autrement dit » par un autre marqueur de reformulation dans : « L'eau potable, autrement dit propre à la consommation, est précieuse. »", "hint": "« c'est-à-dire » ou « en d'autres termes ».", "solution": "« L'eau potable, <strong>c'est-à-dire</strong> propre à la consommation, est précieuse. »", "rule": "Reformuler = redire plus simplement.", "common_error": "Mettre « par exemple »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Quelle est la visée communicative d'un article expliquant le fonctionnement d'un vaccin ?", "hint": "Informer et faire comprendre.", "solution": "Une visée informative et explicative : faire comprendre un phénomène scientifique de manière claire et objective.", "rule": "Toujours préciser « pour faire comprendre / informer ».", "common_error": "Répondre « raconter une histoire »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Rédigez 4 lignes sur l'effet de serre avec 1 définition + 1 reformulation.", "hint": "Définition + « autrement dit ».", "solution": "L'effet de serre est un phénomène naturel qui retient la chaleur solaire dans l'atmosphère. Autrement dit, certains gaz agissent comme une vitre protectrice autour de la Terre.", "rule": "Définition + reformulation = explication claire.", "common_error": "Utiliser « je pense »."}], "quiz": [{"q": "Le marqueur « autrement dit » introduit :", "options": ["Une cause", "Une reformulation", "Une opposition", "Un but"], "answer": 1}, {"q": "Le temps verbal dominant dans un texte explicatif est :", "options": ["Le futur", "Le passé simple", "Le présent de vérité générale", "L'imparfait"], "answer": 2}, {"q": "« Tel que » introduit :", "options": ["Une définition", "Une illustration", "Une conséquence", "Une négation"], "answer": 1}, {"q": "Dans un texte explicatif objectivé, l'auteur :", "options": ["Exprime ses émotions", "S'efface (pas de « je »)", "Donne des ordres", "Invente une fiction"], "answer": 1}]}, {"title": "La voix passive et les rapports logiques (cause / conséquence)", "step1_html": "\n              <p><strong>Prérequis :</strong> Identifier le Sujet, le Verbe et le Complément d'Objet Direct (COD) dans une phrase simple.</p>\n              <p><strong>Pourquoi utilise-t-on la voix passive en sciences ?</strong> Parce qu'en sciences, l'objet de l'expérience compte plus que la personne qui le manipule ! On préfère dire <em>« L'eau est absorbée par les racines »</em> plutôt que de mettre l'accent sur l'acteur.</p>\n              <div class=\"svg-wrap\">\n                <svg width=\"450\" height=\"95\" viewBox=\"0 0 450 95\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <rect x=\"10\" y=\"15\" width=\"180\" height=\"65\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#111\"/>\n                  <text x=\"100\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Voix Active</text>\n                  <text x=\"100\" y=\"58\" text-anchor=\"middle\" font-size=\"10\">Les racines absorbent l'eau.</text>\n                  <line x1=\"190\" y1=\"48\" x2=\"245\" y2=\"48\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n                  <polygon points=\"240,43 240,53 248,48\" fill=\"#1d4ed8\"/>\n                  <rect x=\"250\" y=\"15\" width=\"190\" height=\"65\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/>\n                  <text x=\"345\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Voix Passive (même temps !)</text>\n                  <text x=\"345\" y=\"58\" text-anchor=\"middle\" font-size=\"10\">L'eau est absorbée par les racines.</text>\n                </svg>\n              </div>\n            ", "step2_html": "\n              <p><strong>Méthode infaillible en 3 étapes pour la voix passive :</strong><br>\n              Phrase : <em>« Les chercheurs ont découvert un vaccin. »</em><br>\n              1) Place le COD en tête : <strong>Un vaccin</strong>.<br>\n              2) Regarde le temps du verbe actif (<em>ont découvert</em> = passé composé) et conjugue <strong>être</strong> au même temps : <strong>a été</strong> + participe passé accordé (<strong>découvert</strong>).<br>\n              3) Ajoute <strong>par</strong> + sujet : <strong>par les chercheurs</strong>.<br>\n              → Résultat : <strong>« Un vaccin a été découvert par les chercheurs. »</strong></p>\n            ", "mistakes_html": "<strong>Attention :</strong> Au passé composé (« a absorbé ») ⇒ « a été absorbée ».", "exercises": [{"level": "easy", "level_label": "Facile 🟢", "prompt": "Complétez : « La récolte a augmenté ______ l'irrigation moderne. » (grâce à / à cause de)", "hint": "Effet positif.", "solution": "<strong>grâce à</strong>.", "rule": "grâce à (+), à cause de (-).", "common_error": "Utiliser à cause de."}, {"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le rapport logique : « Il pleut, donc la terre est humide. »", "hint": "Mot « donc ».", "solution": "La <strong>conséquence</strong>.", "rule": "donc / par conséquent / c'est pourquoi ⇒ conséquence.", "common_error": "Confondre avec la cause."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Mettez au passif : « La chlorophylle capte l'énergie lumineuse. »", "hint": "Féminin singulier.", "solution": "« L'énergie lumineuse <strong>est captée</strong> par la chlorophylle. »", "rule": "Accord du participe passé avec le sujet passif.", "common_error": "Oublier le -e de captée."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Mettez au passif : « Les chercheurs ont découvert un vaccin. »", "hint": "Passé composé.", "solution": "« Un vaccin <strong>a été découvert</strong> par les chercheurs. »", "rule": "Conserver le temps de l'actif sur « être ».", "common_error": "Mettre « est découvert »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Reliez par la cause puis par la conséquence : « Pollution de l'air / maladies respiratoires ».", "hint": "parce que / c'est pourquoi.", "solution": "Cause : « Les maladies augmentent parce que l'air est pollué. » Conséquence : « L'air est pollué, c'est pourquoi les maladies augmentent. »", "rule": "Inversion logique cause/conséquence.", "common_error": "Placer « donc » devant la cause."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Transformez à la voix active : « La planète est réchauffée par les gaz à effet de serre. »", "hint": "Remettez le complément d'agent en sujet.", "solution": "« Les gaz à effet de serre réchauffent la planète. »", "rule": "Passif → Actif : supprimer « être » et « par ».", "common_error": "Changer le temps (présent)."}], "quiz": [{"q": "À la voix passive, « Les chercheurs ont découvert un vaccin » devient :", "options": ["Un vaccin est découvert...", "Un vaccin a été découvert par les chercheurs.", "Un vaccin fut découvert...", "Un vaccin sera découvert..."], "answer": 1}, {"q": "« Par conséquent » exprime :", "options": ["La cause", "Le but", "La conséquence", "La concession"], "answer": 2}, {"q": "Dans « Grâce à la pluie, les plantes poussent », « grâce à » est suivi d'un :", "options": ["Verbe conjugué", "Groupe nominal", "Adverbe", "Pronom relatif"], "answer": 1}, {"q": "Le participe passé employé avec « être » s'accorde avec :", "options": ["Le COD", "Le sujet", "Le complément d'agent", "Rien"], "answer": 1}]}];
+const EVALS = [{"badge": "Devoir blanc original — 1AS TCST T2", "title": "Devoir surveillé T2 — Le dessalement de l'eau de mer", "body_html": "<p>1) Quelle est la visée du texte ?<br>2) Relevez une définition et une reformulation.<br>3) Mettez au passif : « Les stations produisent l'eau potable. »</p>", "solution_html": "<p>1) Visée explicative. 2) Définition + reformulation (« c'est-à-dire... »). 3) « L'eau potable est produite par les stations. »</p>", "authentic": false}, {"badge": "Composition blanche T2 (2 heures — 20 points)", "title": "Composition du 2e Trimestre — Texte explicatif sur l'énergie solaire", "body_html": "<p><strong>Compréhension (14 pts) :</strong> Relevez 2 marques d'objectivité, un procédé d'illustration, et transformez au passif : « Les panneaux photovoltaïques transforment la lumière en électricité. »<br><strong>Production écrite (6 pts) :</strong> Rédigez un paragraphe explicatif de 6 lignes sur l'importance du recyclage en utilisant une définition et un rapport de conséquence.</p>", "solution_html": "<p><strong>Compréhension :</strong> Absence de « je » + présent de vérité générale ; Passif : « La lumière est transformée en électricité par les panneaux photovoltaïques. »<br><strong>Production :</strong> Vérifier présence de la définition, de « donc / c'est pourquoi », et de l'objectivité.</p>", "authentic": false}];
 const STORAGE_KEY = "ryan_1as_t2_progress_v1";
 
 function loadState() {
@@ -162,16 +166,38 @@ function saveState(st) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
   updateProgress();
 }
-function toggleItem(id, val) {
+function setSubKey(id, val) {
   const st = loadState();
   if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
   st[SUBJECT_SLUG][id] = val;
   saveState(st);
 }
+function recordAttempt(id) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][`att_${id}`] = (st[SUBJECT_SLUG][`att_${id}`] || 0) + 1;
+  saveState(st);
+}
+function isChapterMastered(ci, st) {
+  const c = CHAPTERS[ci];
+  if (!st[`studied_${ci}`]) return false;
+  let exDone = 0, exRetry = 0;
+  c.exercises.forEach((_, ei) => {
+    const v = st[`ex_${ci}_${ei}`];
+    if (v === "done") exDone++;
+    else if (v === "retry") exRetry++;
+  });
+  const minEx = Math.ceil(c.exercises.length * 0.75);
+  const allQuizOk = c.quiz.every((_, qi) => st[`qq_${ci}_${qi}`] === "passed");
+  return exRetry === 0 && exDone >= minEx && allQuizOk;
+}
 function updateProgress() {
   const st = loadState()[SUBJECT_SLUG] || {};
-  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0;
+  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0, studiedCh = 0, masteredCh = 0, attempts = 0;
+  Object.entries(st).forEach(([k, v]) => { if (k.startsWith("att_")) attempts += Number(v || 0); });
   CHAPTERS.forEach((c, ci) => {
+    if (st[`studied_${ci}`]) studiedCh++;
+    if (isChapterMastered(ci, st)) masteredCh++;
     c.exercises.forEach((_, ei) => {
       total++;
       const v = st[`ex_${ci}_${ei}`];
@@ -188,17 +214,24 @@ function updateProgress() {
   const doneTotal = doneEx + passedQ;
   const pct = total ? Math.round((doneTotal / total) * 100) : 0;
   document.getElementById("prog-bar").style.width = pct + "%";
-  document.getElementById("prog-text").textContent =
-    `✅ ناجح: ${doneTotal}/${total} (${pct}%) · 🔁 للمراجعة: ${retryEx} · ❌ أخطاء اختبار: ${failedQ}`;
+  document.getElementById("prog-pct").textContent = `${doneTotal} / ${total} (${pct}%)`;
+  document.getElementById("prog-pills").innerHTML = `
+    <span class="stat-pill">📖 دروس مقروءة: ${studiedCh}/${CHAPTERS.length}</span>
+    <span class="stat-pill">🎯 محاولات: ${attempts}</span>
+    <span class="stat-pill">✅ نجاحات: ${doneTotal}/${total}</span>
+    <span class="stat-pill">🔁 للمراجعة: ${retryEx + failedQ}</span>
+    <span class="stat-pill">🏆 محاور مُتقَنة: ${masteredCh}/${CHAPTERS.length}</span>`;
 }
 
 function renderTabs(activeIdx) {
   const wrap = document.getElementById("chapter-tabs");
+  const st = loadState()[SUBJECT_SLUG] || {};
   wrap.innerHTML = "";
   CHAPTERS.forEach((c, idx) => {
     const b = document.createElement("button");
-    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
-    b.textContent = `${idx + 1}. ${c.title}`;
+    const m = isChapterMastered(idx, st);
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "") + (m ? " mastered" : "");
+    b.textContent = (m ? "🏆 " : "") + `${idx + 1}. ${c.title}`;
     b.onclick = () => renderChapter(idx);
     wrap.appendChild(b);
   });
@@ -208,20 +241,26 @@ function renderChapter(idx) {
   renderTabs(idx);
   const c = CHAPTERS[idx];
   const st = loadState()[SUBJECT_SLUG] || {};
+  const isStudied = !!st[`studied_${idx}`];
+  const isMastered = isChapterMastered(idx, st);
+
   let exHtml = c.exercises.map((ex, ei) => {
     const key = `ex_${idx}_${ei}`;
     const status = st[key] || "";
     const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    const warmup = ex.warmup || ("خطوة تبسيط: اقرأ المعطيات ببطء، طبّق القاعدة الأساسية في الخطوة 1، وجرّب على مثال أبسط أولاً ثم عد لهذا التمرين.");
     return `
       <div class="exo-card">
         <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
         <div class="exo-actions">
-          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
-          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
-          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn btn-outline" onclick="openHelp('hint_${idx}_${ei}','${key}')">💡 تلميح / Indice</button>
+          <button class="btn btn-warn" onclick="openHelp('warm_${idx}_${ei}','${key}')">🧩 تبسيط / تمهيد</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل المفصّل</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه وحللتُه</button>
           <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
         </div>
-        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>💡 تلميح:</strong> ${ex.hint}</div>
+        <div id="warm_${idx}_${ei}" class="reveal-box"><strong>🧩 تبسيط قبل الحل:</strong> ${warmup}</div>
         <div id="sol_${idx}_${ei}" class="reveal-box">
           <strong>الحل المفصّل:</strong> ${ex.solution}
           <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
@@ -230,21 +269,33 @@ function renderChapter(idx) {
       </div>`;
   }).join("");
 
-  let quizHtml = c.quiz.map((q, qi) => `
+  let quizHtml = c.quiz.map((q, qi) => {
+    const qState = st[`qq_${idx}_${qi}`] || "";
+    const fbTxt = qState === "passed" ? "✅ إجابة صحيحة — محتسبة في الإتقان." : (qState === "failed" ? "❌ إجابة خاطئة — حاول مجدداً بعد مراجعة الخطوة 1." : "");
+    return `
     <div class="quiz-q" id="qbox_${idx}_${qi}">
       <strong>سؤال ${qi+1}:</strong> ${q.q}
-      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
-      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
-    </div>`).join("");
+      ${q.options.map((opt, oi) => `<label class="quiz-opt ${(qState==='passed' && oi===q.answer)?'correct':''}" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;">${fbTxt}</div>
+    </div>`;
+  }).join("");
 
   document.getElementById("chapter-view").innerHTML = `
     <section class="card">
-      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+        <span>${isMastered ? "🏆 محور مُتقَن بالكامل" : (isStudied ? "📖 تمّت قراءة الدرس" : "⏳ قيد الدراسة")}</span>
+      </div>
       <h2 style="margin-top:0;">${c.title}</h2>
       ${c.step1_html}
+      <div style="margin-top:12px;">
+        <button class="btn ${isStudied?'btn-ok':'btn-primary'}" onclick="markStudied(${idx})">
+          ${isStudied ? "✅ قرأتُ الدرس وفهمتُ الشرح" : "📖 أتممتُ قراءة الدرس وفهمتُه"}
+        </button>
+      </div>
     </section>
     <section class="card">
-      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة)</span>
       <div class="guided">${c.step2_html}</div>
       ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
     </section>
@@ -253,19 +304,17 @@ function renderChapter(idx) {
       ${exHtml}
     </section>
     <section class="card">
-      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      <span class="step-badge">الخطوة 5 — اختبار المحور (مطلوب 100% للإتقان)</span>
       ${quizHtml}
     </section>`;
 }
 
-function toggleReveal(id) {
-  document.getElementById(id).classList.toggle("open");
-}
-function markEx(key, val, chIdx) {
-  toggleItem(key, val);
-  renderChapter(chIdx);
-}
+function toggleReveal(id) { document.getElementById(id).classList.toggle("open"); }
+function openHelp(id, key) { toggleReveal(id); recordAttempt(key); }
+function markStudied(chIdx) { setSubKey(`studied_${chIdx}`, true); renderChapter(chIdx); }
+function markEx(key, val, chIdx) { recordAttempt(key); setSubKey(key, val); renderChapter(chIdx); }
 function checkQuiz(chIdx, qi, chosen, answer) {
+  recordAttempt(`q_${chIdx}_${qi}`);
   const box = document.getElementById(`qbox_${chIdx}_${qi}`);
   const opts = box.querySelectorAll(".quiz-opt");
   opts.forEach((o, i) => {
@@ -276,16 +325,17 @@ function checkQuiz(chIdx, qi, chosen, answer) {
   const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
   const isOk = (chosen === answer);
   fb.textContent = isOk
-    ? "✅ أحسنت! إجابة صحيحة — تم احتسابها في التقدّم."
-    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 وحاول مجدداً.";
-  toggleItem(`qq_${chIdx}_${qi}`, isOk ? "passed" : "failed");
+    ? "✅ أحسنت! إجابة صحيحة — محتسبة في الإتقان."
+    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 أو التبسيط وحاول مجدداً.";
+  setSubKey(`qq_${chIdx}_${qi}`, isOk ? "passed" : "failed");
+  renderTabs(chIdx);
 }
 
 function renderEvals() {
   const wrap = document.getElementById("evals-view");
   wrap.innerHTML = EVALS.map((ev, i) => `
     <div class="exo-card">
-      <span class="lvl lvl-med">${ev.badge}</span>
+      <span class="lvl ${ev.authentic ? 'lvl-hard' : 'lvl-med'}">${ev.badge}</span>
       <h3 style="margin:6px 0;">${ev.title}</h3>
       <div>${ev.body_html}</div>
       <div class="exo-actions">

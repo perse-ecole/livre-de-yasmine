@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -155,40 +144,46 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-title">العلوم الإسلامية — 1 ج م ع ت<br><small style="font-size:13pt;">الفصل الثاني: دلائل قدرة الله · التجويد · الكسب الحلال · الشعائر والمعاملات</small></div>
   <div class="cover-sub">الدرس الذكي (5 خطوات) + 12 تمريناً + مواضيع DZExams محقّقة + اختبار فصلي</div>
   <div>
-    <span class="badge">الخطوة 1: أفهم الدرس</span>
-    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
-    <span class="badge">الخطوة 3: أتدرب</span>
-    <span class="badge">الخطوة 5: أختبر نفسي</span>
+    <span class="badge">1. أفهم الدرس</span>
+    <span class="badge">2. أتعلم الطريقة</span>
+    <span class="badge">3. أتدرب</span>
+    <span class="badge">5. أختبر نفسي</span>
   </div>
   <div class="cover-summary">
-    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    <strong>محتوى هذا الكتاب (طبعة اقتصادية أبيض/أسود):</strong><br>
     • دلائل قدرة الله في الكون (الأنعام 95–99) وأحكام النون والميم الساكنتين<br>• الكسب الحلال (حديث أبي هريرة)، الصلاة والصيام، والقرض والإعارة<br>
-    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+    • فروض واختبارات نموذجية + مواضيع DZExams حقيقية مفصولة بوضوح.
   </div>
   <div class="cover-info">
-    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+    <strong>المبدأ التربوي:</strong> شرح تدريجي واضح، أمثلة محلولة خطوة بخطوة، تمارين متدرجة، ثم التحقق في دفتر التصحيح المنفصل.
   </div>
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. دلائل قدرة الله في الكون (الأنعام 95–99) وأحكام النون والميم الساكنتين</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. الكسب الحلال (حديث أبي هريرة)، الصلاة والصيام، والقرض والإعارة</strong></span><span>6 تمارين + اختبار</span></div>
-  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+  <div class="toc-row"><span><strong>1. دلائل قدرة الله في الكون (الأنعام 95–99) وأحكام النون والميم الساكنتين</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>2. الكسب الحلال (حديث أبي هريرة)، الصلاة والصيام، والقرض والإعارة</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>2 مواضيع</span></div>
 </div>
 
 <div class="page-break"></div>
 <h2 class="lesson-title">المحور 1: دلائل قدرة الله في الكون (الأنعام 95–99) وأحكام النون والميم الساكنتين</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> استخراج دلائل القدرة الإلهية من سورة الأنعام وتطبيق أحكام النون الساكنة والتنوين والميم الساكنة بدقة.</p>
-              <ul>
-                <li><strong>إظهار حلقي:</strong> نْ/تنوين + (ء هـ ع ح غ خ) ← <span class="rtl-inline">مِنْ حَكِيمٍ</span>.</li>
-                <li><strong>إدغام:</strong> (يرملون) بغنة (ينمو) ← <span class="rtl-inline">مِنْ نِعْمَةٍ</span>، وبغير غنة (ل ر) ← <span class="rtl-inline">غَفُورٌ رَحِيمٌ</span>.</li>
-                <li><strong>إقلاب:</strong> (ب) ← <span class="rtl-inline">مِنْ بَعْدِ</span>. <strong>إخفاء حقيقي:</strong> باقي الحروف (15) ← <span class="rtl-inline">كُنْتُمْ</span>.</li>
-                <li><strong>الميم الساكنة:</strong> مع (ب) إخفاء شفوي (<span class="rtl-inline">تَرْمِيهِمْ بِحِجَارَةٍ</span>)، مع (م) إدغام شفوي، مع الباقي إظهار شفوي.</li>
-              </ul>
+              <p><strong>المكتسبات القبلية:</strong> أحكام المدّ الطبيعي والفرعي، ومفهوم الإعجاز العلمي والكوني في القرآن.</p>
+              <p><strong>الشرح المبسط للتجويد (كيف أفرق بين الأحكام الـ 4 بسهولة؟):</strong> انظر فقط إلى <strong>الحرف الذي يأتي بعد النون الساكنة (نْ) أو التنوين (ـً ـٍ ـٌ)</strong>:</p>
+              <table class="data-table">
+                <tr><th>الحرف الموالي</th><th>الحكم</th><th>السبب وكيفية النطق</th><th>مثال قرآني (DZExams)</th></tr>
+                <tr><td>ء هـ ع ح غ خ</td><td><strong>إظهار حلقي</strong></td><td>نُظهر النون بوضوح من غير غنة زائدة</td><td><span class="rtl-inline">مِنْ حَكِيمٍ</span></td></tr>
+                <tr><td>ي ر م ل و ن</td><td><strong>إدغام</strong></td><td>ندخل النون في الحرف الموالي (بغنة مع ينمو، وبلا غنة مع ل ر)</td><td><span class="rtl-inline">مِنْ نِعْمَةٍ / لَهُمْ مَغْفِرَةٌ</span></td></tr>
+                <tr><td>ب</td><td><strong>إقلاب</strong></td><td>نقلب النون ميماً مخفاة مع الغنة</td><td><span class="rtl-inline">مِنْ بَعْدِ</span></td></tr>
+                <tr><td>باقي الحروف (15)</td><td><strong>إخفاء حقيقي</strong></td><td>ننطق النون بحالة وسطى بين الإظهار والإدغام مع غنة</td><td><span class="rtl-inline">عَنْ سَيِّئَاتِهِمْ / كُنْتُمْ</span></td></tr>
+              </table>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>منهجية التحديد:</strong> انظر إلى الحرف الساكن (نْ أو مْ أو تنوين) ثم الحرف الذي بعده مباشرة: مثال «<span class='rtl-inline'>عَنْ سَيِّئَاتِهِمْ</span>» ← نْ + س (ليس من الحلق ولا يرملون ولا ب) ⇒ <strong>إخفاء حقيقي</strong>.</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (منهجية الإجابة عن سورة الأنعام 95–99 — aTRF.pdf):</strong><br>
+              • عند سؤالك عن <strong>دلائل قدرة الله</strong>: استخرج الدليل واشرحه بإيجاز (مثال: فلق الحب والنوى ← إخراج النبات الحي من البذرة الجامدة دليل على القدرة على البعث).<br>
+              • عند سؤالك عن <strong>حكم الميم الساكنة</strong> في <span class="rtl-inline">تَرْمِيهِمْ بِحِجَارَةٍ</span>: هنا الحرف الساكن هو <strong>ميم (مْ)</strong> وليس نوناً، وبعدها باء ⇒ الحكم هو <strong>إخفاء شفوي</strong> (وليس إقلاباً!).</p>
+            </div>
 <div class="warn"><strong>تنبيه:</strong> فرّق بين الإقلاب (نْ + ب) والإخفاء الشفوي (مْ + ب).</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> اشرح المفردتين من الأنعام: «مُسْتَوْدَعٌ» و«يَنْعِهِ».<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
@@ -206,11 +201,15 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 2: الكسب الحلال (حديث أبي هريرة)، الصلاة والصيام، والقرض والإعارة</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> استيعاب شروط قبول الدعاء (الكسب الحلال)، أحكام الصلاة والصيام وأعذار الإفطار، وضوابط القرض والعارية في التكافل.</p>
-              <p><strong>الحديث:</strong> عن أبي هريرة رضي الله عنه: «أَيُّهَا النَّاسُ إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا...» (رواه مسلم).</p>
+              <p><strong>المكتسبات القبلية:</strong> أركان الإسلام، ومفهوم الحلال والحرام في المعاملات.</p>
+              <p><strong>الدرس المعمّق:</strong> يربط حديث أبي هريرة رضي الله عنه («إنّ الله طيّب لا يقبل إلا طيّباً») بين <strong>العبادة</strong> و<strong>المعاملة المالية</strong>؛ فالدعاء رغم السفر والانكسار قد يُردّ إذا كان مطعم الإنسان ومشربه وملبسه من حرام! كما يُتمّم الإسلام بناء المجتمع بشعيرتَي <strong>الصلاة والصيام</strong> (تهذيب الفرد) وبعقود الإرفاق مثل <strong>القرض الحسن والعارية</strong> (التكافل بين الناس).</p>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>مثال محلول:</strong> عند التعريف بالصحابي: أبو هريرة عبد الرحمن بن صخر الدوسي، أسلم سنة 7 هـ، أكثر الصحابة رواية للحديث (5374 حديثاً)، توفي سنة 57 هـ.</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (نموذج تحرير بطاقة راوي الحديث + المقارنة الفقهية):</strong><br>
+              • <strong>التعريف بأبي هريرة:</strong> عبد الرحمن بن صخر الدوسي، أسلم عام خيبر (7 هـ)، لازم النبي ﷺ فكان أكثر الصحابة رواية للحديث (5374 حديثاً)، توفي سنة 57 هـ.<br>
+              • <strong>المقارنة بين القرض والعارية:</strong> في العارية (استعارة كتاب مثلاً) يرد المستعير <em>العين نفسها</em>؛ في القرض الحسن (استلاف 1000 دج) يرد المقترض <em>المثل</em> دون زيادة مشروطة (لأنّ كل قرض جرّ نفعاً مشروطاً فهو ربا).</p>
+            </div>
 <div class="warn"><strong>تنبيه:</strong> فرّق بين الإعارة (إباحة الانتفاع بعين مع ردها نفسها كالكتاب) والقرض (دفع مال لمن ينتفع به ويرد مثله).</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> اذكر سببَيْن لإجابة الدعاء وسببَيْن لردّه من حديث أبي هريرة.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>

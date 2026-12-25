@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -155,36 +144,41 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-title">علوم الطبيعة والحياة — 1 ج م ع ت<br><small style="font-size:13pt;">الفصل الثاني: التنفس والتخمر · التركيب الضوئي · التحكم في الوتيرة القلبية والتنفسية</small></div>
   <div class="cover-sub">الدرس الذكي (5 خطوات) + 18 تمريناً متدرّجاً + مواضيع DZExams + اختبار فصلي</div>
   <div>
-    <span class="badge">الخطوة 1: أفهم الدرس</span>
-    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
-    <span class="badge">الخطوة 3: أتدرب</span>
-    <span class="badge">الخطوة 5: أختبر نفسي</span>
+    <span class="badge">1. أفهم الدرس</span>
+    <span class="badge">2. أتعلم الطريقة</span>
+    <span class="badge">3. أتدرب</span>
+    <span class="badge">5. أختبر نفسي</span>
   </div>
   <div class="cover-summary">
-    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    <strong>محتوى هذا الكتاب (طبعة اقتصادية أبيض/أسود):</strong><br>
     • تحويل الطاقة الكيميائية الكامنة: التنفس والتخمر<br>• التركيب الضوئي وتحويل الطاقة الضوئية إلى كيميائية<br>• التحكم العصبي والهرموني في الوتيرة القلبية والتنفسية<br>
-    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+    • فروض واختبارات نموذجية + مواضيع DZExams حقيقية مفصولة بوضوح.
   </div>
   <div class="cover-info">
-    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+    <strong>المبدأ التربوي:</strong> شرح تدريجي واضح، أمثلة محلولة خطوة بخطوة، تمارين متدرجة، ثم التحقق في دفتر التصحيح المنفصل.
   </div>
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. تحويل الطاقة الكيميائية الكامنة: التنفس والتخمر</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. التركيب الضوئي وتحويل الطاقة الضوئية إلى كيميائية</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>3. التحكم العصبي والهرموني في الوتيرة القلبية والتنفسية</strong></span><span>6 تمارين + اختبار</span></div>
-  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+  <div class="toc-row"><span><strong>1. تحويل الطاقة الكيميائية الكامنة: التنفس والتخمر</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>2. التركيب الضوئي وتحويل الطاقة الضوئية إلى كيميائية</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>3. التحكم العصبي والهرموني في الوتيرة القلبية والتنفسية</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>2 مواضيع</span></div>
 </div>
 
 <div class="page-break"></div>
 <h2 class="lesson-title">المحور 1: تحويل الطاقة الكيميائية الكامنة: التنفس والتخمر</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> المقارنة الدقيقة بين التنفس (هدم كلي هوائي) والتخمر (هدم جزئي لاهوائي) وحساب المردود الطاقوي.</p>
-              <div class="formula">التنفس: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + طاقة كبيرة (2840 kJ)</div>
-              <div class="formula">التخمر الكحولي: C₆H₁₂O₆ → 2 CO₂ + 2 C₂H₅OH + طاقة ضعيفة (120 kJ)</div>
+              <p><strong>المكتسبات القبلية:</strong> التغذية والهضم في المتوسط، الغلوكوز كمصدر للطاقة، والكشف عن <span class="ltr">CO₂</span> برائق الكلس.</p>
+              <p><strong>الشرح المبسط:</strong> كل خلية حية تشبه محركاً يحتاج إلى وقود (الغلوكوز) لإنتاج الطاقة القابلة للاستعمال. إذا توفر الأكسجين (<span class="ltr">O₂</span>)، تحرق الخلية الغلوكوز <strong>كلياً</strong> (التنفس) وتستخرج كل طاقته. إذا غاب <span class="ltr">O₂</span>، تكتفي الخلية بتفكيكه <strong>جزئياً</strong> (التخمر) فتستخرج طاقة قليلة وتترك الباقي محبوساً في الإيثانول أو حمض اللبن.</p>
+              <div class="formula">التنفس (هدم كلي): C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + 2840 kJ</div>
+              <div class="formula">التخمر الكحولي (هدم جزئي): C₆H₁₂O₆ → 2 CO₂ + 2 C₂H₅OH + 120 kJ</div>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>منهجية التحليل والتفسير:</strong> في الوثائق التجريبية، صِف تغير المنحنى أولاً (يرتفع/ينخفض/يثبت) ثم قدّم السبب العلمي (استهلاك <span class='ltr'>O₂</span> أو تراكم حمض اللبن/الإيثانول).</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (منهجية استغلال وثيقة — WgsM.pdf):</strong> يعطي جدول قياسات لخميرة في وسطين (1: هوائي، 2: لاهوائي): في (1) استهلكت 100% من الغلوكوز وتضاعفت الكتلة الحيوية 8 مرات؛ في (2) استهلكت نفس الكمية لكن الكتلة تضاعفت مرتين فقط مع تشكل الإيثانول.<br>
+              • <strong>التحليل:</strong> نصف الأرقام في كل وسط.<br>
+              • <strong>التفسير:</strong> في الوسط الهوائي، الهدم الكلي حرر طاقة كبيرة سمحت بانقسام سريع للخلايا؛ في اللاهوائي، الهدم الجزئي حرر طاقة ضعيفة وبقيت بقية الطاقة الكيميائية الكامنة في جزيئات الإيثانول.</p>
+            </div>
 <div class="warn"><strong>خطأ شائع:</strong> الخلط بين التحليل (ماذا يحدث؟) والتفسير (لماذا يحدث؟).</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> قارن بين التنفس والتخمر من حيث: وجود <span class='ltr'>O₂</span>، نوع الهدم، والنواتج.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
@@ -202,11 +196,33 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 2: التركيب الضوئي وتحويل الطاقة الضوئية إلى كيميائية</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> فهم آلية التركيب الضوئي، دور اليخضور (طيف الامتصاص وطيف النشاط)، الثغور الورقية، والعوامل المحددة للإنتاج الحيوي.</p>
-              <div class="formula">6 CO₂ + 6 H₂O —(ضوء + يخضور)—→ C₆H₁₂O₆ + 6 O₂</div>
+              <p><strong>المكتسبات القبلية:</strong> النسغ الناقص (ماء + أملاح) والنسغ الكامل، وأنسجة الورقة والجذر.</p>
+              <p><strong>كيف يصنع النبات غذاءه من الهواء والماء؟</strong> النبات «كائن ذاتي التغذية»: يمتص الجذر الماء والأملاح عبر <strong>الأوبار الماصة</strong> فتصعد في <strong>الأوعية الخشبية</strong> نحو الورقة. في الورقة، يدخل <span class="ltr">CO₂</span> عبر <strong>الثغور</strong>، ويلتقط <strong>اليخضور</strong> داخل الصانعات الخضراء الطاقة الضوئية ليحول المادة المعدنية إلى غلوكوز ونشاء!</p>
+              <div class="svg-wrap">
+                <svg width="450" height="110" viewBox="0 0 450 110" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="15" width="120" height="80" rx="8" fill="#f8fafc" stroke="#111"/>
+                  <text x="70" y="42" text-anchor="middle" font-size="11" font-weight="bold">الضوء + اليخضور</text>
+                  <text x="70" y="65" text-anchor="middle" font-size="10">طيف أحمر وأزرق</text>
+                  <line x1="130" y1="55" x2="165" y2="55" stroke="#111" stroke-width="2"/>
+                  <polygon points="160,50 160,60 168,55" fill="#111"/>
+                  <rect x="170" y="15" width="130" height="80" rx="8" fill="#f1f5f9" stroke="#111"/>
+                  <text x="235" y="42" text-anchor="middle" font-size="11" font-weight="bold">الصانعة الخضراء</text>
+                  <text x="235" y="62" text-anchor="middle" font-size="10">CO₂ (ثغور) + H₂O (أوبار)</text>
+                  <line x1="300" y1="55" x2="335" y2="55" stroke="#111" stroke-width="2"/>
+                  <polygon points="330,50 330,60 338,55" fill="#111"/>
+                  <rect x="340" y="15" width="100" height="80" rx="8" fill="#f8fafc" stroke="#111"/>
+                  <text x="390" y="45" text-anchor="middle" font-size="11" font-weight="bold">مادة عضوية</text>
+                  <text x="390" y="66" text-anchor="middle" font-size="10">غلوكوز/نشاء + O₂</text>
+                </svg>
+              </div>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>مثال محلول:</strong> عند تسليط ضوء أخضر فقط على نبات مائي، ينخفض انطلاق فقاعات <span class='ltr'>O₂</span>. التفسير: اليخضور يعكس الإشعاعات الخضراء ولا يمتصها، بينما يمتص أساساً الأحمر والأزرق/البنفسجي.</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (منهجية الفرضيات — L2JiYTlw.pdf):</strong> عند إضافة نترات الألمنيوم للتربة، تنخفض كمية <span class="ltr">O₂</span> المنطلقة وينخفض الامتصاص الجذري ودمج <span class="ltr">CO₂</span>.<br>
+              • <strong>كيف أصوغ فرضيتين صحيحتين؟</strong> انظر للمتغيرات المقاسة في الشكل (ب): نلاحظ انخفاض الامتصاص الجذري وانخفاض دمج <span class="ltr">CO₂</span>، إذن:<br>
+              - الفرضية 1: يثبط نترات الألمنيوم امتصاص الماء والأملاح من الجذور.<br>
+              - الفرضية 2: يثبط دمج <span class="ltr">CO₂</span> في المادة العضوية على مستوى الورقة.</p>
+            </div>
 <div class="warn"><strong>تنبيه:</strong> النبات يتنفس ليلاً ونهاراً، لكنه يركّب ضوئياً نهاراً فقط.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> اذكر الشروط الأربعة الأساسية للتركيب الضوئي.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
@@ -224,14 +240,17 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 3: التحكم العصبي والهرموني في الوتيرة القلبية والتنفسية</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> فهم عمل البصلة السيسائية، الأعصاب الودية وقرب الودية، والأدرينالين في تكييف الوتيرة القلبية والتنفسية.</p>
-              <ul>
-                <li><strong>المعصّب الودي:</strong> يسرّع القلب أثناء الجهد. <strong>المعصّب قرب الودي (العصب X):</strong> يبطّئ القلب أثناء الراحة.</li>
-                <li><strong>الأدرينالين:</strong> هرمون تفرزه الكظرية في الدم عند الانفعال أو الجهد فيسرّع الوتيرتين.</li>
-              </ul>
+              <p><strong>المكتسبات القبلية:</strong> مكونات الجهاز العصبي (مراكز + أعصاب)، ودور الدم في نقل الغازات والمغذيات.</p>
+              <p><strong>كيف يتكيّف قلبك ورئتاك تلقائياً عند الجري؟</strong> القلب ينبض وحده بفضل نسيجه العقدي، لكن أثناء الجري تحتاج العضلات إلى كمية أكبر من <span class="ltr">O₂</span> والغلوكوز. تلتقط المستقبلات هذا التغير وتنبه <strong>البصلة السيسائية</strong> التي تنشط <strong>العصب الودي</strong> (مسرّع) وتكبح <strong>العصب قرب الودي X</strong> (مبطّئ)، كما تفرز الكظرية هرمون <strong>الأدرينالين</strong> في الدم.</p>
+              <div class="formula">التدفق القلبي Qc = Fc (الوتيرة القلبية) × Vs (حجم الضربة)</div>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>مثال محلول:</strong> عند قطع العصب (X) يرتفع النبض من 70 إلى 110 نبضة/دقيقة ⇒ العصب (X) يمارس كبحاً وتبطيئاً دائماً للقلب في الراحة.</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (تحليل تجربة قطع وتنبيه الأعصاب — anZvQlds.pdf):</strong><br>
+              • قطع العصب (X) ⇒ يرتفع النبض من 70 إلى 110: يدل أنّ العصب (X) يمارس تبطيئاً دائماً في الراحة.<br>
+              • تنبيه العصب الودي ⇒ يرتفع النبض بسرعة: يدل أنّ الودي له مفعول منشّط ومسرّع.<br>
+              • قطع العصبين معاً ⇒ يستمر القلب في النبض (بحوالي 95 نبضة/د): يثبت أنّ القلب ذاتي الحركة ولا يتوقف بقطع الأعصاب.</p>
+            </div>
 <div class="warn"><strong>تذكّر:</strong> النسيج العقدي يولّد النبض ذاتياً، والأعصاب تعدّله فقط.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> ما دور العصب الودي والعصب قرب الودي (X)؟<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>

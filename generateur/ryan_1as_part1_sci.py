@@ -1,6 +1,7 @@
 """Génération étoffée des matières scientifiques 1AS TCST T2 : Maths (avec 30 exos T2-C1 V3.2), Physique, SNV."""
 from ryan_1as_builder import build_subject
 from t2_c1_v32_data import V32_EXERCISES
+from ryan_1as_deep_guides import DEEP_GUIDES
 
 MATHS_SPEC = {
     "slug": "maths",
@@ -521,5 +522,11 @@ SNV_SPEC = {
 
 if __name__ == "__main__":
     for spec in (MATHS_SPEC, PHYSIQUE_SPEC, SNV_SPEC):
+        if spec["slug"] in DEEP_GUIDES:
+            for ch, g in zip(spec["chapters"], DEEP_GUIDES[spec["slug"]]):
+                ch["step1_html"] = g["step1_html"]
+                ch["step2_html"] = g["step2_html"]
+        for ev in spec["evaluations"]:
+            ev["authentic"] = ("DZExams" in ev["badge"])
         res = build_subject(spec)
         print("BUILT:", res)

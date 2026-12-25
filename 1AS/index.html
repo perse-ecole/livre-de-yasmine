@@ -255,18 +255,17 @@ const SUBJECTS = [
 function renderSubjects() {
   const grid = document.getElementById("subjects-grid");
   const st = JSON.parse(localStorage.getItem("ryan_1as_t2_progress_v1") || "{}");
-  let gDone = 0, gRetry = 0, gFailed = 0, gTotal = 0;
+  let gDone = 0, gRetry = 0, gFailed = 0, gTotal = 0, gStudied = 0, gAttempts = 0;
 
   grid.innerHTML = SUBJECTS.map(s => {
     const subState = st[s.slug] || {};
     const entries = Object.entries(subState);
+    const studied = entries.filter(([k, v]) => k.startsWith("studied_") && v === true).length;
+    const attempts = entries.filter(([k]) => k.startsWith("att_")).reduce((a, [, v]) => a + Number(v || 0), 0);
     const done = entries.filter(([k, v]) => (k.startsWith("ex_") && v === "done") || (k.startsWith("qq_") && v === "passed")).length;
     const retry = entries.filter(([k, v]) => k.startsWith("ex_") && v === "retry").length;
     const failed = entries.filter(([k, v]) => k.startsWith("qq_") && v === "failed").length;
-    gDone += done;
-    gRetry += retry;
-    gFailed += failed;
-    gTotal += s.totalItems;
+    gDone += done; gRetry += retry; gFailed += failed; gTotal += s.totalItems; gStudied += studied; gAttempts += attempts;
     const pct = Math.round((done / s.totalItems) * 100);
     return `
       <article class="subj-card">
@@ -274,7 +273,7 @@ function renderSubjects() {
           <span class="tag ${s.orig ? 'tag-orig' : ''}">${s.badge}</span>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
-          <small style="color:#0f766e;font-weight:700;">✅ ناجح: ${done}/${s.totalItems} (${pct}%) · 🔁 مراجعة: ${retry} · ❌ أخطاء: ${failed}</small>
+          <small style="color:#0f766e;font-weight:700;">📖 مقروء: ${studied} · 🎯 محاولات: ${attempts} · ✅ ناجح: ${done}/${s.totalItems} (${pct}%) · 🔁 مراجعة: ${retry + failed}</small>
         </div>
         <div class="actions">
           <a class="btn btn-main" href="${s.slug}/index.html">🚀 افتح الدرس التفاعلي (5 خطوات)</a>
@@ -286,7 +285,7 @@ function renderSubjects() {
 
   const gPct = gTotal ? Math.round((gDone / gTotal) * 100) : 0;
   document.getElementById("global-prog-bar").style.width = gPct + "%";
-  document.getElementById("global-prog-label").textContent = `✅ ${gDone}/${gTotal} (${gPct}%) · 🔁 للمراجعة: ${gRetry} · ❌ أخطاء اختبار: ${gFailed}`;
+  document.getElementById("global-prog-label").textContent = `📖 دروس مقروءة: ${gStudied} · 🎯 محاولات: ${gAttempts} · ✅ نجاحات: ${gDone}/${gTotal} (${gPct}%) · 🔁 للمراجعة: ${gRetry + gFailed}`;
 }
 
 function selectTrim(t) {

@@ -1,5 +1,6 @@
 """Génération étoffée des matières littéraires/islamiques 1AS TCST T2 : Arabe, Islamia, Français, Anglais."""
 from ryan_1as_builder import build_subject
+from ryan_1as_deep_guides import DEEP_GUIDES
 
 ARABE_SPEC = {
     "slug": "arabe",
@@ -353,5 +354,11 @@ ANGLAIS_SPEC = {
 
 if __name__ == "__main__":
     for spec in (ARABE_SPEC, ISLAMIA_SPEC, FRANCAIS_SPEC, ANGLAIS_SPEC):
+        if spec["slug"] in DEEP_GUIDES:
+            for ch, g in zip(spec["chapters"], DEEP_GUIDES[spec["slug"]]):
+                ch["step1_html"] = g["step1_html"]
+                ch["step2_html"] = g["step2_html"]
+        for ev in spec["evaluations"]:
+            ev["authentic"] = ("DZExams" in ev["badge"] or "VUpJ" in ev["badge"])
         res = build_subject(spec)
         print("BUILT:", res)

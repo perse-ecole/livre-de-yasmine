@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -155,42 +144,67 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-title">العلوم الفيزيائية — السنة الأولى ثانوي (1 ج م ع ت)<br><small style="font-size:13pt;">الفصل الثاني: القوة والحركات · كمية المادة · التركيز المولي والتمديد والغاز المثالي</small></div>
   <div class="cover-sub">الدرس الذكي (5 خطوات) + 18 تمريناً متدرّجاً + موضوع DZExams UXlQVGRL + اختبار فصلي</div>
   <div>
-    <span class="badge">الخطوة 1: أفهم الدرس</span>
-    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
-    <span class="badge">الخطوة 3: أتدرب</span>
-    <span class="badge">الخطوة 5: أختبر نفسي</span>
+    <span class="badge">1. أفهم الدرس</span>
+    <span class="badge">2. أتعلم الطريقة</span>
+    <span class="badge">3. أتدرب</span>
+    <span class="badge">5. أختبر نفسي</span>
   </div>
   <div class="cover-summary">
-    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    <strong>محتوى هذا الكتاب (طبعة اقتصادية أبيض/أسود):</strong><br>
     • القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)<br>• من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية<br>• التركيز المولي، قانون التمديد وقانون الغاز المثالي<br>
-    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+    • فروض واختبارات نموذجية + مواضيع DZExams حقيقية مفصولة بوضوح.
   </div>
   <div class="cover-info">
-    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+    <strong>المبدأ التربوي:</strong> شرح تدريجي واضح، أمثلة محلولة خطوة بخطوة، تمارين متدرجة، ثم التحقق في دفتر التصحيح المنفصل.
   </div>
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>3. التركيز المولي، قانون التمديد وقانون الغاز المثالي</strong></span><span>6 تمارين + اختبار</span></div>
-  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+  <div class="toc-row"><span><strong>1. القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>2. من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>3. التركيز المولي، قانون التمديد وقانون الغاز المثالي</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>2 مواضيع</span></div>
 </div>
 
 <div class="page-break"></div>
 <h2 class="lesson-title">المحور 1: القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> ربط تغيّر شعاع السرعة <span class="ltr">Δv⃗</span> بمجموع القوى <span class="ltr">ΣF⃗</span> وتطبيق مبدأ العطالة على الحركات المستقيمة والدائرية والقذيفة.</p>
+              <p><strong>المكتسبات القبلية:</strong> مفهوم السرعة المتوسطة (<span class="ltr">v = d / t</span>)، المرجع الأرضي، وتمثيل الشعاع (المبدأ، الحامل، الجهة، الطويلة).</p>
+              <p><strong>الفكرة الأساسية بكلمات بسيطة:</strong> تخيّل كرة تتدحرج على جليد أملس تماماً؛ لماذا تواصل حركتها دون أن يدفعها أحد؟ لأنّه لا توجد قوة توقفها! على عكس الاعتقاد الشائع، <strong>القوة لا تصنع الحركة، بل تُغيّر السرعة</strong> (إمّا قيمتها بالزيادة أو النقصان، وإمّا اتجاهها في المسار المنحني).</p>
               <div class="formula">vᵢ = (Mᵢ₋₁Mᵢ₊₁ · السلم) / (2τ) &nbsp;|&nbsp; Δv⃗(Mᵢ) = v⃗(Mᵢ₊₁) − v⃗(Mᵢ₋₁) &nbsp;|&nbsp; ΣF⃗ = 0⃗ ⇔ Δv⃗ = 0⃗</div>
+              <div class="svg-wrap">
+                <svg width="460" height="125" viewBox="0 0 460 125" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="8" width="140" height="108" rx="8" fill="#f8fafc" stroke="#334155"/>
+                  <text x="76" y="26" text-anchor="middle" font-size="11" font-weight="bold">مستقيمة منتظمة</text>
+                  <line x1="20" y1="62" x2="130" y2="62" stroke="#111" stroke-width="1.5"/>
+                  <circle cx="32" cy="62" r="3" fill="#111"/><circle cx="62" cy="62" r="3" fill="#111"/><circle cx="92" cy="62" r="3" fill="#111"/><circle cx="122" cy="62" r="3" fill="#111"/>
+                  <text x="76" y="96" text-anchor="middle" font-size="10">مسافات متساوية ⇐ ΣF = 0</text>
+                  <rect x="160" y="8" width="140" height="108" rx="8" fill="#f8fafc" stroke="#334155"/>
+                  <text x="230" y="26" text-anchor="middle" font-size="11" font-weight="bold">دائرية منتظمة</text>
+                  <circle cx="230" cy="64" r="24" fill="none" stroke="#111" stroke-width="1.5"/>
+                  <line x1="230" y1="40" x2="230" y2="60" stroke="#dc2626" stroke-width="2"/>
+                  <polygon points="226,56 234,56 230,63" fill="#dc2626"/>
+                  <text x="230" y="106" text-anchor="middle" font-size="10">القوة نحو المركز (جاذبة)</text>
+                  <rect x="314" y="8" width="140" height="108" rx="8" fill="#f8fafc" stroke="#334155"/>
+                  <text x="384" y="26" text-anchor="middle" font-size="11" font-weight="bold">حركة القذيفة</text>
+                  <path d="M 330 85 Q 384 30 438 85" fill="none" stroke="#111" stroke-width="1.8"/>
+                  <line x1="384" y1="57" x2="384" y2="82" stroke="#dc2626" stroke-width="2"/>
+                  <polygon points="380,78 388,78 384,85" fill="#dc2626"/>
+                  <text x="384" y="106" text-anchor="middle" font-size="10">أفقياً منتظمة / شاقولياً P⃗</text>
+                </svg>
+              </div>
               <ul>
-                <li><strong>مبدأ العطالة:</strong> يحافظ الجسم على سكونه أو حركته المستقيمة المنتظمة ما لم تؤثر فيه قوة تغيّر حالته.</li>
-                <li><strong>الحركة الدائرية المنتظمة:</strong> قيمة السرعة ثابتة لكن الحامل يتغير، فالقوة دوماً جاذبة نحو المركز.</li>
-                <li><strong>حركة القذيفة:</strong> أفقياً منتظمة (<span class="ltr">v_x</span> ثابتة)، وشاقولياً متغيرة تحت تأثير الثقل <span class="ltr">P⃗</span>.</li>
+                <li><strong>خصائص شعاع القوة <span class="ltr">F⃗</span>:</strong> له نفس حامل واتجاه شعاع تغير السرعة <span class="ltr">Δv⃗</span>.</li>
+                <li><strong>في القذيفة (بإهمال الهواء):</strong> أفقياً لا توجد قوة إذن <span class="ltr">v_x</span> ثابتة؛ شاقولياً يخضع الجسم لثقله <span class="ltr">P⃗</span> فقط فتتغير <span class="ltr">v_y</span> بانتظام.</li>
               </ul>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>مثال محلول:</strong> تصوير متعاقب بـ <span class="ltr">τ = 0.1 s</span> وسلم <span class="ltr">1 cm ↔ 0.5 m</span>: <span class="ltr">M₁M₃ = 4 cm</span> و <span class="ltr">M₃M₅ = 8 cm</span>. احسب <span class="ltr">v₂</span> و <span class="ltr">v₄</span>.</p>
-              <p><span class="ltr">v₂ = (4×0.5)/0.2 = 10 m/s</span> و <span class="ltr">v₄ = (8×0.5)/0.2 = 20 m/s</span> ⇒ حركة مستقيمة متسارعة بانتظام تخضع لقوة ثابتة في جهة الحركة.</p>
+              <p><strong>المثال 1 (حساب السرعة من التصوير المتعاقب):</strong> سجّلنا مواضع كرية كل <span class="ltr">τ = 0.05 s</span> بسلم <span class="ltr">1 cm ↔ 0.1 m</span>. وجدنا <span class="ltr">M₁M₃ = 3.0 cm</span> و <span class="ltr">M₃M₅ = 5.0 cm</span>.</p>
+              <p>• <strong>لماذا نضرب في السلم أولاً؟</strong> لأنّ <span class="ltr">3.0 cm</span> هي مسافة على الورقة وليست المسافة الحقيقية! <span class="ltr">d₁ = 3.0 × 0.1 = 0.30 m</span>.<br>
+              • <strong>لماذا نقسم على <span class="ltr">2τ</span>؟</strong> لأنّ بين <span class="ltr">M₁</span> و <span class="ltr">M₃</span> فترتين زمنيتين (<span class="ltr">2 × 0.05 = 0.10 s</span>):<br>
+              <span class="ltr">v₂ = 0.30 / 0.10 = 3.0 m/s</span>، وبالمثل <span class="ltr">v₄ = (5.0 × 0.1) / 0.10 = 5.0 m/s</span>.<br>
+              • <strong>الاستنتاج:</strong> <span class="ltr">v₄ > v₂</span> على مسار مستقيم ⇒ حركة مستقيمة متسارعة، تخضع لقوة ثابتة في جهة الحركة (<span class="ltr">Δv₃ = 5 − 3 = 2 m/s</span>).</p>
+              <p><strong>المثال 2 (تحليل حركة القذيفة — نموذج DZExams YkxZ):</strong> قذفت دراجة/كرة أفقياً من حافة ارتفاع بسرعة <span class="ltr">v₀ = 12 m/s</span>. في غياب الاحتكاك: <span class="ltr">v_x(t) = 12 m/s</span> تبقى ثابتة حتى الوصول للأرض، بينما <span class="ltr">v_y</span> تبدأ من 0 وتزداد نحو الأسفل بفعل الثقل <span class="ltr">P⃗</span>.</p>
             </div>
 <div class="warn"><strong>تنبيه:</strong> لا تنسَ التحويل بالسلم والقسمة على <span class='ltr'>2τ</span> عند حساب السرعة اللحظية <span class='ltr'>vᵢ</span>.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
@@ -209,17 +223,24 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 2: من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> حساب كمية المادة <span class="ltr">n</span> لمادة صلبة/سائلة أو غازية والربط مع عدد الأفراد الكيميائية <span class="ltr">N</span>.</p>
-              <div class="formula">n = m / M &nbsp;|&nbsp; n = N / N_A &nbsp;|&nbsp; n = V_g / V_m &nbsp;|&nbsp; d = M / 29</div>
-              <ul>
-                <li><span class="ltr">N_A = 6.02 × 10²³ mol⁻¹</span>، و <span class="ltr">V_m = 22.4 L/mol</span> في الشروط النظامية.</li>
-                <li>كثافة غاز بالنسبة للهواء: <span class="ltr">d = M(غاز) / 29</span>.</li>
-              </ul>
+              <p><strong>المكتسبات القبلية:</strong> رمز الذرة والجزيء، النسب المئوية والكسور العشرية، واستعمال القوى العشرية (<span class="ltr">10²³</span>).</p>
+              <p><strong>لماذا اخترع الكيميائيون «المول»؟</strong> الذرات صغيرة جداً لدرجة لا يمكن عدّها بالواحدة! مثلما يشتري التاجر البيض بـ«الصندوق» (30 بيضة) أو الورق بـ«الرزمة» (500 ورقة)، يعدّ الكيميائي الذرات والجزيئات بـ«<strong>المول</strong>» حيث يحتوي كل 1 مول على <span class="ltr">N_A = 6.02 × 10²³</span> فرداً كيميائياً.</p>
+              <div class="formula">n = m / M &nbsp;|&nbsp; n = N / N_A &nbsp;|&nbsp; n = V_g / V_m &nbsp;|&nbsp; n = (ρ · V) / M (للسوائل)</div>
+              <table class="data-table">
+                <tr><th>الحالة الفيزيائية</th><th>القانون الأنسب</th><th>وحدات يجب الانتباه إليها</th></tr>
+                <tr><td>مادة صلبة (كتلة <span class="ltr">m</span>)</td><td><span class="ltr">n = m / M</span></td><td><span class="ltr">m</span> بالغرام (<span class="ltr">g</span>)، <span class="ltr">M</span> بـ <span class="ltr">g/mol</span></td></tr>
+                <tr><td>مادة سائلة (حجم <span class="ltr">V</span> وكثافة)</td><td><span class="ltr">m = ρ · V</span> ثم <span class="ltr">n = m / M</span></td><td>توحيد وحدة الحجم بين <span class="ltr">ρ</span> و <span class="ltr">V</span></td></tr>
+                <tr><td>غاز (في شروط معينة)</td><td><span class="ltr">n = V_g / V_m</span></td><td><span class="ltr">V_g</span> باللتر، <span class="ltr">V_m = 22.4 L/mol</span> في الشروط النظامية</td></tr>
+              </table>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>مثال محلول:</strong> احسب كمية المادة في <span class="ltr">9 g</span> من <span class="ltr">H₂O</span> (<span class="ltr">H=1, O=16</span>).<br>
-              <span class="ltr">M(H₂O) = 18 g/mol ⇒ n = 9 / 18 = 0.5 mol</span>.</p>
+              <p><strong>المثال 1 (صلب):</strong> احسب كمية المادة وعدد الجزيئات في <span class="ltr">9 g</span> ماء <span class="ltr">H₂O</span> (<span class="ltr">H=1, O=16</span>).<br>
+              1) نحسب الكتلة المولية أولاً: <span class="ltr">M(H₂O) = 2(1) + 16 = 18 g/mol</span>.<br>
+              2) كمية المادة: <span class="ltr">n = 9 / 18 = 0.5 mol</span>.<br>
+              3) عدد الجزيئات: <span class="ltr">N = n × N_A = 0.5 × 6.02 × 10²³ = 3.01 × 10²³</span> جزيء.</p>
+              <p><strong>المثال 2 (سائل):</strong> عيّنة إيثانول <span class="ltr">C₂H₅OH</span> حجمها <span class="ltr">V = 57.5 mL</span> وكتلتها الحجمية <span class="ltr">ρ = 0.8 g/mL</span> (<span class="ltr">M = 46 g/mol</span>).<br>
+              • <strong>فخ شائع:</strong> لا تستعمل <span class="ltr">V_m = 22.4</span> لأنّ الإيثانول سائل وليس غازاً! نحسب كتلته أولاً: <span class="ltr">m = 0.8 × 57.5 = 46 g</span> ثم <span class="ltr">n = 46 / 46 = 1 mol</span>.</p>
             </div>
 <div class="warn"><strong>تذكّر:</strong> الكتلة <span class='ltr'>m</span> بالغرام، والحجم الغازي <span class='ltr'>V_g</span> باللتر.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
@@ -238,13 +259,16 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 3: التركيز المولي، قانون التمديد وقانون الغاز المثالي</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> حساب التركيز المولي <span class="ltr">C</span> والكتلي <span class="ltr">C_m</span>، تطبيق التمديد <span class="ltr">C₁V₁ = C₂V₂</span>، واستعمال <span class="ltr">PV = nRT</span>.</p>
-              <div class="formula">C = n/V = C_m/M &nbsp;|&nbsp; C₁V₁ = C₂V₂ &nbsp;|&nbsp; C₀ = (10 · P · d) / M &nbsp;|&nbsp; PV = nRT</div>
+              <p><strong>المكتسبات القبلية:</strong> حساب كمية المادة <span class="ltr">n = m / M</span>، والتحويل بين <span class="ltr">mL</span> و <span class="ltr">L</span> و <span class="ltr">m³</span>.</p>
+              <p><strong>الفهم الحدسي للتركيز والتمديد:</strong> إذا أذبت ملعقة سكر في كأس ماء، ثم أضفت نفس كمية الماء المقطر، هل تغيّر عدد حبيبات السكر؟ <strong>لا!</strong> كمية المادة <span class="ltr">n</span> تبقى ثابتة تماماً، لكن الحجم تضاعف فينخفض التركيز إلى النصف. هذا هو جوهر قانون التمديد <span class="ltr">C₁V₁ = C₂V₂</span>.</p>
+              <div class="formula">C = n / V &nbsp;|&nbsp; C_m = m / V = C · M &nbsp;|&nbsp; C₁ · V₁ = C₂ · V₂ &nbsp;|&nbsp; C₀ = (10 · P · d) / M &nbsp;|&nbsp; PV = nRT</div>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>مثال محلول:</strong> لتحضير <span class="ltr">100 mL</span> بتركيز <span class="ltr">0.1 mol/L</span> من محلول أم <span class="ltr">0.5 mol/L</span>:<br>
-              <span class="ltr">V₁ = (0.1 × 100) / 0.5 = 20 mL</span> بالماصة العيارية في حوجلة <span class="ltr">100 mL</span> ثم نكمل بالماء المقطر.</p>
+              <p><strong>المثال 1 (البروتوكول التجريبي للتمديد):</strong> لتحضير <span class="ltr">V₂ = 100 mL</span> بتركيز <span class="ltr">C₂ = 0.1 mol/L</span> من محلول أم <span class="ltr">C₁ = 0.5 mol/L</span>:<br>
+              1) نحسب الحجم الواجب أخذه: <span class="ltr">V₁ = (C₂V₂)/C₁ = (0.1×100)/0.5 = 20 mL</span>.<br>
+              2) <strong>الخطوات العملية:</strong> نأخذ <span class="ltr">20 mL</span> بماصّة عيارية مزوّدة بإجاصة مصّ، نفرغها في حوجلة عيارية سعتها <span class="ltr">100 mL</span>، نضيف الماء المقطر مع الرجّ ثم نكمل حتى خط العيار.</p>
+              <p><strong>المثال 2 (الغاز المثالي — نموذج DZExams UXlQVGRL):</strong> قارورة <span class="ltr">V = 2 L</span> فيها <span class="ltr">O₂</span> عند <span class="ltr">20 °C</span> وضغط <span class="ltr">1.2 bar</span>. نحول الوحدات الدولية أولاً: <span class="ltr">T = 20 + 273 = 293 K</span>، <span class="ltr">P = 1.2 × 10⁵ Pa</span>، <span class="ltr">V = 2 × 10⁻³ m³</span>، ثم نطبق <span class="ltr">n = PV / (RT)</span>.</p>
             </div>
 <div class="warn"><strong>تنبيه:</strong> في <span class='ltr'>PV = nRT</span>: <span class='ltr'>P</span> بالباسكال، <span class='ltr'>V</span> بـ <span class='ltr'>m³</span> (<span class='ltr'>1 L = 10⁻³ m³</span>)، و <span class='ltr'>T(K) = θ + 273</span>.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>

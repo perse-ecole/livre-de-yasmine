@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -156,35 +145,35 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-sub">الخطوة 4: أصحّح أخطائي — لا يُفتح إلا بعد المحاولة!</div>
   <div class="cover-summary">
     <strong>إرشاد مهم لريان:</strong><br>
-    • حاول في التمرين باستعمال التلميح أولاً قبل النظر إلى الحل.<br>
-    • إذا أخطأت، اقرأ «تذكير القاعدة» و«سبب الخطأ الشائع» ثم أعد حل التمرين من جديد.
+    • استعمل التلميح أو التبسيط أولاً إذا تعثرت.<br>
+    • عند الخطأ، اقرأ سبب الخطأ الشائع والقاعدة ثم أعد المحاولة.
   </div>
   <div class="cover-info">المصدر التربوي: البرنامج الرسمي 1AS TCST T2 + مواضيع الفيزياء TCST T2 في الأرشيف (UXlQVGRL, NldUNTdw, RDZQdE02)</div>
 </div>
 
 <h1 class="part-title">تصحيح المحور 1: القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)</h1>
-<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>72 / 3.6 = 20 m/s</span>. الحركة مستقيمة منتظمة إذن <span class='ltr'>ΣF⃗ = 0⃗</span> حسب مبدأ العطالة.<br><small><strong>تذكير القاعدة:</strong> km/h ÷ 3.6 = m/s. | <strong>خطأ شائع:</strong> الضرب في 3.6 بدل القسمة.</small></div>
-<div class="corr-item"><strong>حل تمرين 2:</strong> القوة موجّهة دوماً نحو مركز المسار الدائري (قوة جاذبة مركزية).<br><small><strong>تذكير القاعدة:</strong> القوة دوماً في نفس جهة Δv⃗. | <strong>خطأ شائع:</strong> الظن أنّ القوة مماسية للمسار.</small></div>
-<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>v₁ = (2.4 × 0.2) / 0.08 = 6 m/s</span>.<br><small><strong>تذكير القاعدة:</strong> vᵢ = d / (2τ). | <strong>خطأ شائع:</strong> القسمة على τ فقط.</small></div>
-<div class="corr-item"><strong>حل تمرين 4:</strong> يواصل حركته بحركة <strong>مستقيمة منتظمة</strong> وبنفس السرعة <span class='ltr'>5 m/s</span>.<br><small><strong>تذكير القاعدة:</strong> غياب القوى لا يوقف الجسم بل يحفظ سرعته. | <strong>خطأ شائع:</strong> القول إنه يتوقف فوراً.</small></div>
-<div class="corr-item"><strong>حل تمرين 5:</strong> أفقياً لا توجد قوة إذن <span class='ltr'>v_x = 10 m/s</span> ثابتة؛ شاقولياً يؤثر الثقل <span class='ltr'>P⃗</span> نحو الأسفل فتزداد <span class='ltr'>v_y</span> بانتظام.<br><small><strong>تذكير القاعدة:</strong> الحركة المنحنية للقذيفة محصلة حركتين مستقلتين. | <strong>خطأ شائع:</strong> جعل v_x تتناقص مع الزمن في غياب الاحتكاك.</small></div>
-<div class="corr-item"><strong>حل تمرين 6:</strong> <span class='ltr'>Δv₃ = 8 − 4 = 4 m/s</span>. إذا تساوت قيم <span class='ltr'>Δv</span> خلال فواصل زمنية متساوية فإنّ القوة ثابتة.<br><small><strong>تذكير القاعدة:</strong> Δv ثابت ⇔ القوة ثابتة. | <strong>خطأ شائع:</strong> الخلط بين v و Δv.</small></div>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>72 / 3.6 = 20 m/s</span>. الحركة مستقيمة منتظمة إذن <span class='ltr'>ΣF⃗ = 0⃗</span> حسب مبدأ العطالة.<br><small><strong>القاعدة:</strong> km/h ÷ 3.6 = m/s. | <strong>خطأ شائع:</strong> الضرب في 3.6 بدل القسمة.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> القوة موجّهة دوماً نحو مركز المسار الدائري (قوة جاذبة مركزية).<br><small><strong>القاعدة:</strong> القوة دوماً في نفس جهة Δv⃗. | <strong>خطأ شائع:</strong> الظن أنّ القوة مماسية للمسار.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>v₁ = (2.4 × 0.2) / 0.08 = 6 m/s</span>.<br><small><strong>القاعدة:</strong> vᵢ = d / (2τ). | <strong>خطأ شائع:</strong> القسمة على τ فقط.</small></div>
+<div class="corr-item"><strong>حل تمرين 4:</strong> يواصل حركته بحركة <strong>مستقيمة منتظمة</strong> وبنفس السرعة <span class='ltr'>5 m/s</span>.<br><small><strong>القاعدة:</strong> غياب القوى لا يوقف الجسم بل يحفظ سرعته. | <strong>خطأ شائع:</strong> القول إنه يتوقف فوراً.</small></div>
+<div class="corr-item"><strong>حل تمرين 5:</strong> أفقياً لا توجد قوة إذن <span class='ltr'>v_x = 10 m/s</span> ثابتة؛ شاقولياً يؤثر الثقل <span class='ltr'>P⃗</span> نحو الأسفل فتزداد <span class='ltr'>v_y</span> بانتظام.<br><small><strong>القاعدة:</strong> الحركة المنحنية للقذيفة محصلة حركتين مستقلتين. | <strong>خطأ شائع:</strong> جعل v_x تتناقص مع الزمن في غياب الاحتكاك.</small></div>
+<div class="corr-item"><strong>حل تمرين 6:</strong> <span class='ltr'>Δv₃ = 8 − 4 = 4 m/s</span>. إذا تساوت قيم <span class='ltr'>Δv</span> خلال فواصل زمنية متساوية فإنّ القوة ثابتة.<br><small><strong>القاعدة:</strong> Δv ثابت ⇔ القوة ثابتة. | <strong>خطأ شائع:</strong> الخلط بين v و Δv.</small></div>
 <div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (B) مستقيمة منتظمة أو سكون · س2: (C) تبقى ثابتة · س3: (A) 20 m/s · س4: (C) مركزية (نحو المركز)</div>
 <h1 class="part-title">تصحيح المحور 2: من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية</h1>
-<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>M = 44 g/mol</span>، <span class='ltr'>n = 22/44 = 0.5 mol</span>.<br><small><strong>تذكير القاعدة:</strong> n = m/M. | <strong>خطأ شائع:</strong> نسيان ×2 للأكسجين.</small></div>
-<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>n = 5.6 / 22.4 = 0.25 mol</span>.<br><small><strong>تذكير القاعدة:</strong> n = V_g / V_m. | <strong>خطأ شائع:</strong> الضرب بدل القسمة.</small></div>
-<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>M = 4×12 + 10 = 58 g/mol</span>؛ <span class='ltr'>d = 58 / 29 = 2</span> (أثقل من الهواء).<br><small><strong>تذكير القاعدة:</strong> d = M / 29. | <strong>خطأ شائع:</strong> وضع وحدة للكثافة (الكثافة بدون وحدة).</small></div>
-<div class="corr-item"><strong>حل تمرين 4:</strong> <span class='ltr'>m = 0.4 × 180 = 72 g</span>.<br><small><strong>تذكير القاعدة:</strong> m = n × M. | <strong>خطأ شائع:</strong> القسمة بدل الضرب.</small></div>
-<div class="corr-item"><strong>حل تمرين 5:</strong> <span class='ltr'>n = (3.01×10²³)/(6.02×10²³) = 0.5 mol</span>. <span class='ltr'>M(O₂)=32 g/mol ⇒ m = 0.5 × 32 = 16 g</span>.<br><small><strong>تذكير القاعدة:</strong> الربط بين N و n و m. | <strong>خطأ شائع:</strong> استعمال M(O)=16 بدل M(O₂)=32.</small></div>
-<div class="corr-item"><strong>حل تمرين 6:</strong> <span class='ltr'>m = 0.8 × 115 = 92 g</span> ⇒ <span class='ltr'>n = 92 / 46 = 2 mol</span>.<br><small><strong>تذكير القاعدة:</strong> للسوائل: m = ρ · V ثم n = m / M. | <strong>خطأ شائع:</strong> استعمال V_m للسوائل!</small></div>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>M = 44 g/mol</span>، <span class='ltr'>n = 22/44 = 0.5 mol</span>.<br><small><strong>القاعدة:</strong> n = m/M. | <strong>خطأ شائع:</strong> نسيان ×2 للأكسجين.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>n = 5.6 / 22.4 = 0.25 mol</span>.<br><small><strong>القاعدة:</strong> n = V_g / V_m. | <strong>خطأ شائع:</strong> الضرب بدل القسمة.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>M = 4×12 + 10 = 58 g/mol</span>؛ <span class='ltr'>d = 58 / 29 = 2</span> (أثقل من الهواء).<br><small><strong>القاعدة:</strong> d = M / 29. | <strong>خطأ شائع:</strong> وضع وحدة للكثافة (الكثافة بدون وحدة).</small></div>
+<div class="corr-item"><strong>حل تمرين 4:</strong> <span class='ltr'>m = 0.4 × 180 = 72 g</span>.<br><small><strong>القاعدة:</strong> m = n × M. | <strong>خطأ شائع:</strong> القسمة بدل الضرب.</small></div>
+<div class="corr-item"><strong>حل تمرين 5:</strong> <span class='ltr'>n = (3.01×10²³)/(6.02×10²³) = 0.5 mol</span>. <span class='ltr'>M(O₂)=32 g/mol ⇒ m = 0.5 × 32 = 16 g</span>.<br><small><strong>القاعدة:</strong> الربط بين N و n و m. | <strong>خطأ شائع:</strong> استعمال M(O)=16 بدل M(O₂)=32.</small></div>
+<div class="corr-item"><strong>حل تمرين 6:</strong> <span class='ltr'>m = 0.8 × 115 = 92 g</span> ⇒ <span class='ltr'>n = 92 / 46 = 2 mol</span>.<br><small><strong>القاعدة:</strong> للسوائل: m = ρ · V ثم n = m / M. | <strong>خطأ شائع:</strong> استعمال V_m للسوائل!</small></div>
 <div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (A) 0.5 mol · س2: (B) g/mol · س3: (B) M / 29 · س4: (A) 6.02 × 10²³</div>
 <h1 class="part-title">تصحيح المحور 3: التركيز المولي، قانون التمديد وقانون الغاز المثالي</h1>
-<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>C = 0.2 / 0.5 = 0.4 mol/L</span>.<br><small><strong>تذكير القاعدة:</strong> C = n/V (V باللتر). | <strong>خطأ شائع:</strong> القسمة على 500.</small></div>
-<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>C = 0.9 / 180 = 0.005 mol/L = 5 mmol/L</span>.<br><small><strong>تذكير القاعدة:</strong> C_m = C × M. | <strong>خطأ شائع:</strong> الضرب بدل القسمة.</small></div>
-<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>F = 200/25 = 8</span> ⇒ <span class='ltr'>C₂ = 0.8/8 = 0.1 mol/L</span>.<br><small><strong>تذكير القاعدة:</strong> n₁ = n₂ أثناء التمديد. | <strong>خطأ شائع:</strong> خلط حجم الماء المضاف بـ V₂.</small></div>
-<div class="corr-item"><strong>حل تمرين 4:</strong> <span class='ltr'>C₀ = (10 × 36 × 1.2) / 36.5 ≈ 11.84 mol/L</span>.<br><small><strong>تذكير القاعدة:</strong> قانون التركيز للمحلول التجاري. | <strong>خطأ شائع:</strong> نسيان العامل 10 في البسط.</small></div>
-<div class="corr-item"><strong>حل تمرين 5:</strong> <span class='ltr'>P = (0.1 × 8.314 × 300) / (2.49×10⁻³) ≈ 1.0 × 10⁵ Pa</span>.<br><small><strong>تذكير القاعدة:</strong> PV = nRT بالوحدات الدولية. | <strong>خطأ شائع:</strong> ترك V باللتر.</small></div>
-<div class="corr-item"><strong>حل تمرين 6:</strong> <span class='ltr'>T = 293 K</span>؛ <span class='ltr'>V_m = (8.314 × 293) / (1.2×10⁵) ≈ 0.0203 m³/mol = 20.3 L/mol</span>.<br><small><strong>تذكير القاعدة:</strong> الحجم المولي يتغير بتغير P و T. | <strong>خطأ شائع:</strong> افتراض V_m = 22.4 خارج الشروط النظامية.</small></div>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>C = 0.2 / 0.5 = 0.4 mol/L</span>.<br><small><strong>القاعدة:</strong> C = n/V (V باللتر). | <strong>خطأ شائع:</strong> القسمة على 500.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>C = 0.9 / 180 = 0.005 mol/L = 5 mmol/L</span>.<br><small><strong>القاعدة:</strong> C_m = C × M. | <strong>خطأ شائع:</strong> الضرب بدل القسمة.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>F = 200/25 = 8</span> ⇒ <span class='ltr'>C₂ = 0.8/8 = 0.1 mol/L</span>.<br><small><strong>القاعدة:</strong> n₁ = n₂ أثناء التمديد. | <strong>خطأ شائع:</strong> خلط حجم الماء المضاف بـ V₂.</small></div>
+<div class="corr-item"><strong>حل تمرين 4:</strong> <span class='ltr'>C₀ = (10 × 36 × 1.2) / 36.5 ≈ 11.84 mol/L</span>.<br><small><strong>القاعدة:</strong> قانون التركيز للمحلول التجاري. | <strong>خطأ شائع:</strong> نسيان العامل 10 في البسط.</small></div>
+<div class="corr-item"><strong>حل تمرين 5:</strong> <span class='ltr'>P = (0.1 × 8.314 × 300) / (2.49×10⁻³) ≈ 1.0 × 10⁵ Pa</span>.<br><small><strong>القاعدة:</strong> PV = nRT بالوحدات الدولية. | <strong>خطأ شائع:</strong> ترك V باللتر.</small></div>
+<div class="corr-item"><strong>حل تمرين 6:</strong> <span class='ltr'>T = 293 K</span>؛ <span class='ltr'>V_m = (8.314 × 293) / (1.2×10⁵) ≈ 0.0203 m³/mol = 20.3 L/mol</span>.<br><small><strong>القاعدة:</strong> الحجم المولي يتغير بتغير P و T. | <strong>خطأ شائع:</strong> افتراض V_m = 22.4 خارج الشروط النظامية.</small></div>
 <div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (C) تبقى محفوظة · س2: (B) 300 K · س3: (A) C_m = C · M · س4: (B) ماصة عيارية</div>
 <div class="page-break"></div>
 <h1 class="part-title">تصحيح الفروض والاختبارات الشاملة (الفصل الثاني)</h1>

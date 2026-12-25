@@ -39,7 +39,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     box-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
-.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
 .topbar a:hover { background: rgba(255,255,255,0.18); }
 .topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
 .container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
@@ -47,23 +47,26 @@ body.ltr-page { direction: ltr; text-align: left; }
     background: linear-gradient(135deg, #1e3a8a, #0f172a);
     color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
 }
-.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
 .hero p { margin: 0 0 14px 0; color: #cbd5e1; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
     display: inline-flex; align-items: center; gap: 6px;
     border: none; border-radius: 10px; padding: 9px 14px;
-    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
 }
 .btn-primary { background: #3b82f6; color: #fff; }
 .btn-light { background: #fff; color: #0f172a; }
 .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
 .btn-ok { background: var(--ok); color: #fff; }
+.btn-warn { background: #f59e0b; color: #0f172a; }
 .progress-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 14px 18px; margin-bottom: 20px;
 }
-.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.stat-pill { background: #f1f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 0.84rem; font-weight: 700; }
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 10px; }
 .progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
 .chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tab-btn {
@@ -71,6 +74,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
 }
 .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-btn.mastered { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(21,128,61,0.18); }
 .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
@@ -81,15 +85,14 @@ body.ltr-page { direction: ltr; text-align: left; }
     margin-bottom: 8px;
 }
 .formula {
-    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.02rem;
     background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
     padding: 10px 14px; margin: 10px 0; overflow-x: auto;
 }
+.svg-wrap { text-align: center; margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #fff; overflow-x: auto; }
 .guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
 .warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
-.exo-card {
-    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
-}
+.exo-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff; }
 .lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
 .lvl-easy { background: var(--ok-soft); color: var(--ok); }
 .lvl-med { background: var(--warn-soft); color: var(--warn); }
@@ -105,7 +108,7 @@ table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-
 table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
 table.data-table th { background: #f1f5f9; }
 @media (max-width: 640px) {
-    .hero h1 { font-size: 1.25rem; }
+    .hero h1 { font-size: 1.22rem; }
     .card { padding: 14px; }
 }
 </style>
@@ -133,9 +136,10 @@ table.data-table th { background: #f1f5f9; }
 
   <section class="progress-card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
-      <span id="prog-text">0%</span>
+      <strong>📊 لوحة متابعة تعلّم ريان (حفظ محلي تلقائي)</strong>
+      <span id="prog-pct">0%</span>
     </div>
+    <div class="stat-pills" id="prog-pills"></div>
     <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
   </section>
 
@@ -143,16 +147,16 @@ table.data-table th { background: #f1f5f9; }
   <div id="chapter-view"></div>
 
   <section class="card" id="evals-section">
-    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
-    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <span class="step-badge">الخطوة 5 — التقييم الشامل (فروض واختبارات الفصل الثاني)</span>
+    <h2 style="margin-top:0;">مواضيع DZExams الموثّقة + فروض واختبارات نموذجية للتدريب</h2>
     <div id="evals-view"></div>
   </section>
 </main>
 
 <script>
 const SUBJECT_SLUG = "arabe";
-const CHAPTERS = [{"title": "منهجية البناء الفكري: الشعر والنثر في صدر الإسلام وبني أمية", "step1_html": "\n              <p><strong>الهدف:</strong> تحليل قصيدة أو خطبة من صدر الإسلام/العصر الأموي واستخراج الفكرة العامة والأفكار الأساسية والنمط والمؤشرات.</p>\n              <ul>\n                <li><strong>خصائص شعر صدر الإسلام (حسان بن ثابت نموذجاً):</strong> التأثر بالقرآن الكريم، تهذيب الألفاظ، الدفاع عن الدعوة والرسول ﷺ، ونبذ العصبية القبلية.</li>\n                <li><strong>النمط الحجاجي:</strong> الإقناع بالحجة والبرهان (إنّ، قد، لأنّ، إذن، المقابلة).</li>\n                <li><strong>النمط الوصفي/السردي:</strong> وصف الوقائع والبطولات (الجمل الفعلية الماضية، النعوت، الأحوال).</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>منهجية الإجابة في البناء الفكري:</strong></p>\n              <p>1) اقرأ النص مرتين وحدد العصر والموضوع.<br>\n              2) في سؤال النمط: اذكر <strong>النمط الغالب + مؤشرين + مثالاً من النص لكل مؤشر</strong>.<br>\n              3) في التلخيص: استعمل ضمير الغائب، احذف التكرار، والتزم بتسلسل أفكار الشاعر.</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> ذكر النمط دون تمثيل من النص، أو النسخ الحرفي للأبيات في التلخيص.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر أثرين للقرآن الكريم في لغة الشعر وأغراضه في عصر صدر الإسلام.", "hint": "المعجم الديني وتراجع الهجاء القبلي.", "solution": "1) سهولة الألفاظ وإدخال المصطلحات الإسلامية (التقوى، الجنة، الجهاد). 2) توجيه الشعر للدفاع عن الإسلام والفتوحات.", "rule": "الأدب يتأثر بروح العصر.", "common_error": "خلط صدر الإسلام بالعصر الجاهلي."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "من هو شاعر الرسول ﷺ الذي برز في الرد على المشركين؟ اذكر سمة لأسلوبه.", "hint": "وردت قصيدته في مواضيع الأرشيف (VUpJ / ZHEr).", "solution": "حسان بن ثابت رضي الله عنه؛ يمتاز أسلوبه بجزالة اللفظ وقوة الحجة والتأثر بالقرآن.", "rule": "شعر الدعوة يجمع بين الفصاحة والالتزام.", "common_error": "نسيان ذكر التأثر بالقرآن."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد مؤشرين للنمط الحجاجي في خطبة إسلامية مع مثال افتراضي لكل مؤشر.", "hint": "التوكيد والتعليل.", "solution": "1) أدوات التوكيد (إنّ الصدق منجاة). 2) روابط التعليل والاستنتاج (لأنّ، إذن، فـ).", "rule": "الحجاج = إقناع بالحجة والمنطق.", "common_error": "عدم تقديم مثال."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما القيمتان اللتان يمكن استخراجهما من مدح الصحابة وشجاعتهم؟", "hint": "قيمة دينية وأخرى أخلاقية/اجتماعية.", "solution": "قيمة دينية (نصرة الحق والتمسك بالإسلام)، وقيمة أخلاقية/اجتماعية (الشجاعة، الوفاء، التآخي).", "rule": "القيم تُصاغ مصدراً واضحاً.", "common_error": "الخلط بين الفكرة العامة والقيمة."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اشرح معنى البيت: «وَأَحْسَنُ مِنْكَ لَمْ تَرَ قَطُّ عَيْنِي * وَأَجْمَلُ مِنْكَ لَمْ تَلِدِ النِّسَاءُ» وبيّن العاطفة السائدة.", "hint": "مدح الرسول ﷺ وكمال خلقه.", "solution": "يؤكد الشاعر أنّ عينيه لم تشهدا أجمل ولا أكمل خَلقاً وخُلقاً من النبي ﷺ؛ والعاطفة هي عاطفة الحب والإجلال الصادق.", "rule": "الشرح ينثر المعنى دون إخلال.", "common_error": "تكرار ألفاظ البيت كما هي."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "لخّص ثلاثة أبيات في الحكمة والأخلاق في 3 أسطر بضمير الغائب.", "hint": "اجمع الأفكار في فقرة مترابطة.", "solution": "يدعو الشاعر إلى التحلي بالصدق والأمانة وترك الغرور بالمال لأنّ المال زائل، مؤكداً أنّ تقوى الله هي الثروة الباقية.", "rule": "التلخيص يحافظ على الأفكار الأساسية فقط.", "common_error": "استعمال ضمير المتكلم."}], "quiz": [{"q": "من خصائص شعر صدر الإسلام:", "options": ["الفخر بالعصبية", "التأثر بالقرآن ومعانيه", "التعقيد اللفظي", "وصف الخمر"], "answer": 1}, {"q": "لإثبات النمط الغالب يجب ذكر:", "options": ["العنوان", "النمط + مؤشرين + أمثلة من النص", "اسم الشاعر", "عدد الأبيات"], "answer": 1}, {"q": "الضمير المستعمل في التلخيص هو:", "options": ["المتكلم", "المخاطب", "الغائب", "كل الضمائر"], "answer": 2}, {"q": "لقّب حسان بن ثابت بـ:", "options": ["شاعر الجاهلية", "شاعر الرسول ﷺ", "شاعر البلاط", "المتنبي"], "answer": 1}]}, {"title": "البلاغة: التشبيه، الاستعارة، الكناية والمحسنات البديعية", "step1_html": "\n              <p><strong>الهدف:</strong> التمييز بين التشبيه والاستعارة والكناية والمحسنات (الطباق والمقابلة والجناس) مع بيان الأثر البلاغي.</p>\n              <ul>\n                <li><strong>التشبيه البليغ:</strong> المشبه + المشبه به فقط («العلمُ نورٌ»).</li>\n                <li><strong>الاستعارة المكنية:</strong> ذكر المشبه وحذف المشبه به («بكت السماء»). <strong>التصريحية:</strong> حذف المشبه وذكر المشبه به («طلع البدر علينا»).</li>\n                <li><strong>الطباق:</strong> الجمع بين الكلمة وضدها (إيجاب: ليل/نهار؛ سلب: يعلم/لا يعلم).</li>\n              </ul>\n            ", "step2_html": "<p><strong>مثال محلول:</strong> «ضحكتِ السماءُ بقطرات المطر» ← شبّه السماء بإنسان يضحك، حذف المشبه به وترك قرينة «ضحكت» ⇒ <strong>استعارة مكنية</strong>، أثرها: التشخيص وتقوية المعنى.</p>", "mistakes_html": "<strong>خطأ شائع:</strong> الخلط بين التشبيه البليغ والاستعارة (في البليغ يذكر الطرفان معاً).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "ميّز التشبيه البليغ من الاستعارة: 1) «الأمُّ مدرسةٌ» 2) «بكتِ الغيومُ».", "hint": "وجود الطرفين معاً أم حذف أحدهما؟", "solution": "1) تشبيه بليغ. 2) استعارة مكنية.", "rule": "البليغ = طرفان؛ الاستعارة = طرف محذوف.", "common_error": "تسمية «الأم مدرسة» استعارة."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "استخرج الطباق وبيّن نوعه في: «يَعْلَمُونَ وَلَا يَعْلَمُونَ» و«الْخَيْرُ وَالشَّرُّ».", "hint": "إيجاب أم سلب؟", "solution": "«يعلمون / لا يعلمون»: طباق سلب. «الخير / الشر»: طباق إيجاب.", "rule": "طباق السلب يكون بالنفي أو الأمر والنهي.", "common_error": "تسمية الكلمة ونفيها طباق إيجاب."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "اشرح الكناية في: «فلانٌ نظيفُ اليدِ» وبيّن سرّ بلاغتها.", "hint": "صفة الأمانة والعفة.", "solution": "كناية عن صفة النزاهة والأمانة؛ سر بلاغتها الإيجاز وتقديم المعنى مصحوباً بالدليل.", "rule": "الكناية تعبير مجازي مع جواز المعنى الحقيقي.", "common_error": "تحويلها إلى استعارة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما الفرق بين الطباق والمقابلة؟ أعط مثالاً للمقابلة.", "hint": "كلمة ضد كلمة مقابل جملة ضد جملة.", "solution": "الطباق بين لفظين متضادين، والمقابلة بين معنيين أو أكثر في جملتين (مثل: فَلْيَضْحَكُوا قَلِيلاً وَلْيَبْكُوا كَثِيراً).", "rule": "المقابلة أوسع من الطباق.", "common_error": "القول إنّ المقابلة بين كلمتين فقط."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اشرح الاستعارة التصريحية في: «طلع البدرُ علينا» وحدد أركانها.", "hint": "المقصود بالبدر النبي ﷺ.", "solution": "شبّه الرسول ﷺ بالبدر في النور والهداية، حذف المشبه (الرسول) وصرّح بالمشبه به (البدر).", "rule": "التصريحية = التصريح بالمشبه به.", "common_error": "تسميتها استعارة مكنية."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "بيّن نوع المحسن البديعي وأثره في: «أرضُهمْ صَافِيَةٌ وَنُفُوسُهمْ وَافِيَةٌ».", "hint": "تشابه الحروف وتوافق الفاصلتين.", "solution": "جناس ناقص وسجع (صافية / وافية)؛ يحدث جرساً موسيقياً يطرب الأذن.", "rule": "المحسنات اللفظية تضفي إيقاعاً موسيقياً.", "common_error": "اعتباره جناساً تاماً."}], "quiz": [{"q": "جملة «الجنديُّ أسدٌ في الشجاعة» هي:", "options": ["تشبيه تام", "تشبيه مؤكد", "تشبيه بليغ", "استعارة"], "answer": 1}, {"q": "تسمى الاستعارة مكنية عند حذف:", "options": ["المشبه", "المشبه به", "الأداة", "وجه الشبه"], "answer": 1}, {"q": "«العلم والجهل» محسن بديعي نوعه:", "options": ["طباق إيجاب", "طباق سلب", "جناس", "سجع"], "answer": 0}, {"q": "«كثير الرماد» كناية عن:", "options": ["البخل", "الكرم", "الشجاعة", "الحزن"], "answer": 1}]}, {"title": "القواعد والصرف: اسم الفاعل والمفعول والممنوع من الصرف", "step1_html": "\n              <p><strong>الهدف:</strong> صياغة اسم الفاعل واسم المفعول وإعراب الممنوع من الصرف، وإعراب الجمل البسيطة.</p>\n              <ul>\n                <li><strong>اسم الفاعل:</strong> ثلاثي ← <span class=\"rtl-inline\">فاعِل</span>؛ غير ثلاثي ← ميم مضمومة وكسر ما قبل الآخر (<span class=\"rtl-inline\">مُكْرِم</span>).</li>\n                <li><strong>اسم المفعول:</strong> ثلاثي ← <span class=\"rtl-inline\">مَفْعُول</span>؛ غير ثلاثي ← ميم مضمومة وفتح ما قبل الآخر (<span class=\"rtl-inline\">مُكْرَم</span>).</li>\n                <li><strong>الممنوع من الصرف:</strong> يُجرّ بالفتحة نيابة عن الكسرة، ويُجر بالكسرة إذا عُرّف بـ «ال» أو أُضيف.</li>\n              </ul>\n            ", "step2_html": "<p><strong>مثال محلول:</strong> «صلّيتُ في مساجدَ واسعةٍ» ← مساجدَ: اسم مجرور بـ«في» وعلامة جره <strong>الفتحة نيابة عن الكسرة</strong> لأنّه ممنوع من الصرف (صيغة منتهى الجموع).</p>", "mistakes_html": "<strong>تنبيه:</strong> في غير الثلاثي انتبه للفرق بين الكسر (اسم الفاعل: مُتْقِن) والفتح (اسم المفعول: مُتْقَن).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "صُغ اسم الفاعل واسم المفعول من: «عَلِمَ» و«أَتْقَنَ».", "hint": "ثلاثي ثم رباعي.", "solution": "عَلِمَ ← عالِم / مَعْلُوم. أَتْقَنَ ← مُتْقِن / مُتْقَن.", "rule": "ميم مضمومة + كسر للفاعل وفتح للمفعول.", "common_error": "صياغة أتقن على وزن فاعل."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "ميّز الكلمة الممنوعة من الصرف: «مَدارِسُ — كُتُبٌ — عُمَرُ — قَلَمٌ».", "hint": "صيغة منتهى الجموع والعلم المعدول.", "solution": "«مدارسُ» (صيغة منتهى الجموع) و«عمرُ» (علم على وزن فُعَل).", "rule": "الممنوع من الصرف لا يُنوّن.", "common_error": "تنوين عُمر."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "أعرب «صحراءَ» و«الصحراءِ» في: «سرتُ في صحراءَ» و«سرتُ في الصحراءِ».", "hint": "التعريف بـ«ال» يردّ الكسرة.", "solution": "الأولى: مجرور بالفتحة نيابة عن الكسرة (ممنوع من الصرف). الثانية: مجرور بالكسرة الظاهرة لدخول «ال».", "rule": "الـ أو الإضافة ترفع المنع من الجر بالكسرة.", "common_error": "جر «صحراءَ» بالكسرة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "استخرج أسلوب الشرط وحدد أركانه في: «مَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا».", "hint": "أداة الشرط + فعل الشرط + جواب الشرط.", "solution": "الأداة: مَنْ (جازمة)؛ فعل الشرط: يَتَّقِ (مجزوم بحذف حرف العلة)؛ الجواب: يَجْعَلْ (مجزوم بالسكون).", "rule": "أدوات الشرط الجازمة تجزم فعلين.", "common_error": "عدم الانتباه لحذف حرف العلة في يتقِ."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اضبط بالشكل وأعرب «أفضلَ» في: «نلتقي في مكانٍ أفضلَ».", "hint": "نعت لمنعوت مجرور.", "solution": "أفضلَ: نعت مجرور وعلامة جره الفتحة نيابة عن الكسرة لأنّه ممنوع من الصرف (صفة على وزن أفعل).", "rule": "النعت يتبع المنعوت في المحل الإعرابي.", "common_error": "جرّه بالكسرة."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "حوّل الفعل المبني للمعلوم إلى مجهول وحدد نائب الفاعل: «شَهِدَ النَّاسُ فَتْحَ مَكَّةَ».", "hint": "ضم الأول وكسر ما قبل الآخر.", "solution": "«شُهِدَ فَتْحُ مَكَّةَ»؛ «فتحُ»: نائب فاعل مرفوع بالضمة الظاهرة.", "rule": "المفعول به يصير نائب فاعل مرفوعاً.", "common_error": "ترك «فتحَ» منصوباً."}], "quiz": [{"q": "اسم المفعول من «اِسْتَخْرَجَ»:", "options": ["مُسْتَخْرِج", "مُسْتَخْرَج", "خَارِج", "مَخْرُوج"], "answer": 1}, {"q": "يُجر الممنوع من الصرف بالكسرة إذا:", "options": ["كان نكرة", "عُرّف بـ «ال» أو أضيف", "كان جمعاً", "وقع فاعلاً"], "answer": 1}, {"q": "«مَنْ يَجْتَهِدْ يَنْجَحْ»: «يَنْجَحْ» فعل مضارع:", "options": ["مرفوع", "منصوب", "مجزوم (جواب الشرط)", "مبني"], "answer": 2}, {"q": "كلمة «مَصَابِيح» ممنوعة من الصرف لأنها:", "options": ["علم أعجمي", "صيغة منتهى الجموع", "ألف تأنيث", "صفة على وزن فعلان"], "answer": 1}]}];
-const EVALS = [{"badge": "فرض الفصل الثاني (نموذجي — مقتبس من VUpJ / ZHEr)", "title": "فرض الفصل الثاني في اللغة العربية — شعر صدر الإسلام", "body_html": "<p><strong>السند:</strong> قصيدة لحسان بن ثابت في مدح الرسول ﷺ.<br>1) بمَ خاطب الشاعر قومه؟ وما الغرض الشعري؟<br>2) استخرج من النص طباقاً وتشبيهاً واشرحهما.<br>3) أعرب: «مساجدَ» في «بنى المسلمون في مساجدَ كثيرةٍ».</p>", "solution_html": "<p>1) خاطبهم بالثبات ونصرة النبي ﷺ؛ الغرض: شعر الدعوة/المدح.<br>2) تشبيه بليغ/استعارة مع بيان الأركان والأثر البلاغي.<br>3) مساجدَ: اسم مجرور بالفتحة نيابة عن الكسرة (ممنوع من الصرف).</p>"}, {"badge": "اختبار الفصل الثاني النموذجي (ساعتان — 20 نقطة)", "title": "اختبار الفصل الثاني في اللغة العربية — بناء فكري + لغوي + وضعية", "body_html": "<p><strong>البناء الفكري (10 ن):</strong> نص نثري حول قيمة العلم والأمانة. حدّد الفكرة العامة، النمط الغالب ومؤشرين.<br><strong>البناء اللغوي (6 ن):</strong> صُغ اسم الفاعل من «أخلصَ»، وأعرب جملة الشرط.<br><strong>الوضعية الإدماجية (4 ن):</strong> اكتب فقرة حجاجية تقنع فيها زميلك بأهمية القراءة وتنظيم الوقت موظفاً استعارة وممنوعاً من الصرف.</p>", "solution_html": "<p><strong>البناء الفكري:</strong> الفكرة: أثر العلم والأمانة في نهضة المجتمع؛ النمط: حجاجي (أدوات التوكيد والروابط المنطقية).<br><strong>اللغوي:</strong> أخلصَ ← مُخْلِص.<br><strong>الوضعية:</strong> تُراعى الملاءمة والانسجام وتوظيف الاستعارة والممنوع من الصرف توظيفاً سليماً.</p>"}];
+const CHAPTERS = [{"title": "منهجية البناء الفكري: الشعر والنثر في صدر الإسلام وبني أمية", "step1_html": "\n              <p><strong>المكتسبات القبلية:</strong> أغراض الشعر العربي (المدح، الهجاء، الفخر)، وأنماط النصوص الأساسية.</p>\n              <p><strong>الفهم المبسط للعصر:</strong> مع مجيء الإسلام، انتقل الشعر من التفاخر بالقبيلة وشرب الخمر إلى الدفاع عن العقيدة والرسول ﷺ وتهذيب النفوس. لذا نجد في قصائد حسان بن ثابت وكعب بن مالك (الواردة في مواضيع الأرشيف VUpJ و ZHEr) لغةً واضحة قريبة من القرآن الكريم، وروحاً حجاجية لإقناع الخصوم.</p>\n              <table class=\"data-table\">\n                <tr><th>النمط الغالب</th><th>وظيفته</th><th>أهم مؤشراته للتمثيل</th></tr>\n                <tr><td>الحجاجي</td><td>الإقناع والدفاع عن فكرة</td><td>أدوات التوكيد (إنّ، قد)، التعليل (لأنّ، كي)، المقابلة</td></tr>\n                <tr><td>الوصفي / السردي</td><td>نقل الوقائع والبطولات</td><td>الأفعال الماضية، النعوت والأحوال، الصور البيانية</td></tr>\n              </table>\n            ", "step2_html": "\n              <p><strong>المثال 1 (تطبيق منهجي على قصيدة حسان بن ثابت — VUpJ.pdf):</strong><br>\n              • <strong>السؤال:</strong> ما النمط الغالب في الأبيات وما مؤشراته؟<br>\n              • <strong>الحل النموذجي:</strong> النمط الغالب هو <strong>الحجاجي</strong> (أو الوصفي حسب المقطع)؛ ومن مؤشراته: توظيف أدوات التوكيد مثل «لقد» و«إنّ»، والربط بالشرط والتعليل مع تقديم الحجة التاريخية، ثم نضع مثالاً حرفياً بين مزدوجتين من النص.</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> ذكر النمط دون تمثيل من النص، أو النسخ الحرفي للأبيات في التلخيص.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر أثرين للقرآن الكريم في لغة الشعر وأغراضه في عصر صدر الإسلام.", "hint": "المعجم الديني وتراجع الهجاء القبلي.", "solution": "1) سهولة الألفاظ وإدخال المصطلحات الإسلامية (التقوى، الجنة، الجهاد). 2) توجيه الشعر للدفاع عن الإسلام والفتوحات.", "rule": "الأدب يتأثر بروح العصر.", "common_error": "خلط صدر الإسلام بالعصر الجاهلي."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "من هو شاعر الرسول ﷺ الذي برز في الرد على المشركين؟ اذكر سمة لأسلوبه.", "hint": "وردت قصيدته في مواضيع الأرشيف (VUpJ / ZHEr).", "solution": "حسان بن ثابت رضي الله عنه؛ يمتاز أسلوبه بجزالة اللفظ وقوة الحجة والتأثر بالقرآن.", "rule": "شعر الدعوة يجمع بين الفصاحة والالتزام.", "common_error": "نسيان ذكر التأثر بالقرآن."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد مؤشرين للنمط الحجاجي في خطبة إسلامية مع مثال افتراضي لكل مؤشر.", "hint": "التوكيد والتعليل.", "solution": "1) أدوات التوكيد (إنّ الصدق منجاة). 2) روابط التعليل والاستنتاج (لأنّ، إذن، فـ).", "rule": "الحجاج = إقناع بالحجة والمنطق.", "common_error": "عدم تقديم مثال."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما القيمتان اللتان يمكن استخراجهما من مدح الصحابة وشجاعتهم؟", "hint": "قيمة دينية وأخرى أخلاقية/اجتماعية.", "solution": "قيمة دينية (نصرة الحق والتمسك بالإسلام)، وقيمة أخلاقية/اجتماعية (الشجاعة، الوفاء، التآخي).", "rule": "القيم تُصاغ مصدراً واضحاً.", "common_error": "الخلط بين الفكرة العامة والقيمة."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اشرح معنى البيت: «وَأَحْسَنُ مِنْكَ لَمْ تَرَ قَطُّ عَيْنِي * وَأَجْمَلُ مِنْكَ لَمْ تَلِدِ النِّسَاءُ» وبيّن العاطفة السائدة.", "hint": "مدح الرسول ﷺ وكمال خلقه.", "solution": "يؤكد الشاعر أنّ عينيه لم تشهدا أجمل ولا أكمل خَلقاً وخُلقاً من النبي ﷺ؛ والعاطفة هي عاطفة الحب والإجلال الصادق.", "rule": "الشرح ينثر المعنى دون إخلال.", "common_error": "تكرار ألفاظ البيت كما هي."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "لخّص ثلاثة أبيات في الحكمة والأخلاق في 3 أسطر بضمير الغائب.", "hint": "اجمع الأفكار في فقرة مترابطة.", "solution": "يدعو الشاعر إلى التحلي بالصدق والأمانة وترك الغرور بالمال لأنّ المال زائل، مؤكداً أنّ تقوى الله هي الثروة الباقية.", "rule": "التلخيص يحافظ على الأفكار الأساسية فقط.", "common_error": "استعمال ضمير المتكلم."}], "quiz": [{"q": "من خصائص شعر صدر الإسلام:", "options": ["الفخر بالعصبية", "التأثر بالقرآن ومعانيه", "التعقيد اللفظي", "وصف الخمر"], "answer": 1}, {"q": "لإثبات النمط الغالب يجب ذكر:", "options": ["العنوان", "النمط + مؤشرين + أمثلة من النص", "اسم الشاعر", "عدد الأبيات"], "answer": 1}, {"q": "الضمير المستعمل في التلخيص هو:", "options": ["المتكلم", "المخاطب", "الغائب", "كل الضمائر"], "answer": 2}, {"q": "لقّب حسان بن ثابت بـ:", "options": ["شاعر الجاهلية", "شاعر الرسول ﷺ", "شاعر البلاط", "المتنبي"], "answer": 1}]}, {"title": "البلاغة: التشبيه، الاستعارة، الكناية والمحسنات البديعية", "step1_html": "\n              <p><strong>المكتسبات القبلية:</strong> المعنى الحقيقي والمعنى المجازي للكلمة.</p>\n              <p><strong>خريطة الصور البيانية ببساطة:</strong></p>\n              <div class=\"svg-wrap\">\n                <svg width=\"450\" height=\"105\" viewBox=\"0 0 450 105\" xmlns=\"http://www.w3.org/2000/svg\">\n                  <rect x=\"10\" y=\"10\" width=\"135\" height=\"82\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#111\"/>\n                  <text x=\"77\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">التشبيه</text>\n                  <text x=\"77\" y=\"54\" text-anchor=\"middle\" font-size=\"10\">المشبه + المشبه به معاً</text>\n                  <text x=\"77\" y=\"74\" text-anchor=\"middle\" font-size=\"10\">مثال: العلمُ نورٌ (بليغ)</text>\n                  <rect x=\"157\" y=\"10\" width=\"135\" height=\"82\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#111\"/>\n                  <text x=\"224\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">الاستعارة</text>\n                  <text x=\"224\" y=\"54\" text-anchor=\"middle\" font-size=\"10\">حذف أحد الطرفين</text>\n                  <text x=\"224\" y=\"74\" text-anchor=\"middle\" font-size=\"10\">مكنية (بكت السماء) / تصريحية</text>\n                  <rect x=\"304\" y=\"10\" width=\"135\" height=\"82\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#111\"/>\n                  <text x=\"371\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">الكناية</text>\n                  <text x=\"371\" y=\"54\" text-anchor=\"middle\" font-size=\"10\">تعبير حقيقي مقصوده خفي</text>\n                  <text x=\"371\" y=\"74\" text-anchor=\"middle\" font-size=\"10\">مثال: نظيفُ اليد (الأمانة)</text>\n                </svg>\n              </div>\n            ", "step2_html": "\n              <p><strong>المثال 1 (منهجية شرح الصورة البيانية في البناء اللغوي):</strong><br>\n              في الامتحان، لا تكتفِ بتسمية الصورة! اتبع الخطوات الثلاث:<br>\n              1) <strong>النوع:</strong> استعارة مكنية.<br>\n              2) <strong>الشرح:</strong> شبّه الشاعر المعنوي/الجماد بالإنسان، فذكر المشبه وحذف المشبه به وترك قرينة تدل عليه.<br>\n              3) <strong>الأثر البلاغي:</strong> التشخيص أو التجسيم وتقوية المعنى وإبرازه في صورة حسية.</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> الخلط بين التشبيه البليغ والاستعارة (في البليغ يذكر الطرفان معاً).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "ميّز التشبيه البليغ من الاستعارة: 1) «الأمُّ مدرسةٌ» 2) «بكتِ الغيومُ».", "hint": "وجود الطرفين معاً أم حذف أحدهما؟", "solution": "1) تشبيه بليغ. 2) استعارة مكنية.", "rule": "البليغ = طرفان؛ الاستعارة = طرف محذوف.", "common_error": "تسمية «الأم مدرسة» استعارة."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "استخرج الطباق وبيّن نوعه في: «يَعْلَمُونَ وَلَا يَعْلَمُونَ» و«الْخَيْرُ وَالشَّرُّ».", "hint": "إيجاب أم سلب؟", "solution": "«يعلمون / لا يعلمون»: طباق سلب. «الخير / الشر»: طباق إيجاب.", "rule": "طباق السلب يكون بالنفي أو الأمر والنهي.", "common_error": "تسمية الكلمة ونفيها طباق إيجاب."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "اشرح الكناية في: «فلانٌ نظيفُ اليدِ» وبيّن سرّ بلاغتها.", "hint": "صفة الأمانة والعفة.", "solution": "كناية عن صفة النزاهة والأمانة؛ سر بلاغتها الإيجاز وتقديم المعنى مصحوباً بالدليل.", "rule": "الكناية تعبير مجازي مع جواز المعنى الحقيقي.", "common_error": "تحويلها إلى استعارة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما الفرق بين الطباق والمقابلة؟ أعط مثالاً للمقابلة.", "hint": "كلمة ضد كلمة مقابل جملة ضد جملة.", "solution": "الطباق بين لفظين متضادين، والمقابلة بين معنيين أو أكثر في جملتين (مثل: فَلْيَضْحَكُوا قَلِيلاً وَلْيَبْكُوا كَثِيراً).", "rule": "المقابلة أوسع من الطباق.", "common_error": "القول إنّ المقابلة بين كلمتين فقط."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اشرح الاستعارة التصريحية في: «طلع البدرُ علينا» وحدد أركانها.", "hint": "المقصود بالبدر النبي ﷺ.", "solution": "شبّه الرسول ﷺ بالبدر في النور والهداية، حذف المشبه (الرسول) وصرّح بالمشبه به (البدر).", "rule": "التصريحية = التصريح بالمشبه به.", "common_error": "تسميتها استعارة مكنية."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "بيّن نوع المحسن البديعي وأثره في: «أرضُهمْ صَافِيَةٌ وَنُفُوسُهمْ وَافِيَةٌ».", "hint": "تشابه الحروف وتوافق الفاصلتين.", "solution": "جناس ناقص وسجع (صافية / وافية)؛ يحدث جرساً موسيقياً يطرب الأذن.", "rule": "المحسنات اللفظية تضفي إيقاعاً موسيقياً.", "common_error": "اعتباره جناساً تاماً."}], "quiz": [{"q": "جملة «الجنديُّ أسدٌ في الشجاعة» هي:", "options": ["تشبيه تام", "تشبيه مؤكد", "تشبيه بليغ", "استعارة"], "answer": 1}, {"q": "تسمى الاستعارة مكنية عند حذف:", "options": ["المشبه", "المشبه به", "الأداة", "وجه الشبه"], "answer": 1}, {"q": "«العلم والجهل» محسن بديعي نوعه:", "options": ["طباق إيجاب", "طباق سلب", "جناس", "سجع"], "answer": 0}, {"q": "«كثير الرماد» كناية عن:", "options": ["البخل", "الكرم", "الشجاعة", "الحزن"], "answer": 1}]}, {"title": "القواعد والصرف: اسم الفاعل والمفعول والممنوع من الصرف", "step1_html": "\n              <p><strong>المكتسبات القبلية:</strong> الميزان الصرفي (فَعَلَ)، علامات الجر الأصلية والفرعية، وأسلوب الشرط.</p>\n              <p><strong>ملخص القواعد الأساسية للفصل الثاني:</strong></p>\n              <ul>\n                <li><strong>اسم الفاعل:</strong> يدل على من قام بالفعل (ثلاثي: <em>فاعِل</em> ← كاتِب؛ غير ثلاثي: ميم مضمومة وكسر ما قبل الآخر ← <em>مُكْرِم</em>).</li>\n                <li><strong>اسم المفعول:</strong> يدل على من وقع عليه الفعل (ثلاثي: <em>مَفْعُول</em> ← مَكْتُوب؛ غير ثلاثي: ميم مضمومة وفتح ما قبل الآخر ← <em>مُكْرَم</em>).</li>\n                <li><strong>الممنوع من الصرف:</strong> اسم معرب لا يدخله التنوين ويُجرّ بالفتحة نيابة عن الكسرة (مثل: مساجدَ، صحراءَ، إبراهيمَ، أفضلَ)، ويُجرّ بالكسرة إذا دخلته «ال» أو أُضيف.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>المثال 1 (إعراب الممنوع من الصرف في جملتين متقابلتين):</strong><br>\n              • «تنزّهتُ في <strong>حدائقَ</strong> جميلةٍ»: حدائقَ اسم مجرور بالفتحة نيابة عن الكسرة لأنّه ممنوع من الصرف (صيغة منتهى الجموع).<br>\n              • «تنزّهتُ في <strong>الحدائقِ</strong>» أو «<strong>حدائقِ</strong> المدينةِ»: يُجر بالكسرة الظاهرة لدخول «ال» أو الإضافة.</p>\n            ", "mistakes_html": "<strong>تنبيه:</strong> في غير الثلاثي انتبه للفرق بين الكسر (اسم الفاعل: مُتْقِن) والفتح (اسم المفعول: مُتْقَن).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "صُغ اسم الفاعل واسم المفعول من: «عَلِمَ» و«أَتْقَنَ».", "hint": "ثلاثي ثم رباعي.", "solution": "عَلِمَ ← عالِم / مَعْلُوم. أَتْقَنَ ← مُتْقِن / مُتْقَن.", "rule": "ميم مضمومة + كسر للفاعل وفتح للمفعول.", "common_error": "صياغة أتقن على وزن فاعل."}, {"level": "easy", "level_label": "سهل 🟢", "prompt": "ميّز الكلمة الممنوعة من الصرف: «مَدارِسُ — كُتُبٌ — عُمَرُ — قَلَمٌ».", "hint": "صيغة منتهى الجموع والعلم المعدول.", "solution": "«مدارسُ» (صيغة منتهى الجموع) و«عمرُ» (علم على وزن فُعَل).", "rule": "الممنوع من الصرف لا يُنوّن.", "common_error": "تنوين عُمر."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "أعرب «صحراءَ» و«الصحراءِ» في: «سرتُ في صحراءَ» و«سرتُ في الصحراءِ».", "hint": "التعريف بـ«ال» يردّ الكسرة.", "solution": "الأولى: مجرور بالفتحة نيابة عن الكسرة (ممنوع من الصرف). الثانية: مجرور بالكسرة الظاهرة لدخول «ال».", "rule": "الـ أو الإضافة ترفع المنع من الجر بالكسرة.", "common_error": "جر «صحراءَ» بالكسرة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "استخرج أسلوب الشرط وحدد أركانه في: «مَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا».", "hint": "أداة الشرط + فعل الشرط + جواب الشرط.", "solution": "الأداة: مَنْ (جازمة)؛ فعل الشرط: يَتَّقِ (مجزوم بحذف حرف العلة)؛ الجواب: يَجْعَلْ (مجزوم بالسكون).", "rule": "أدوات الشرط الجازمة تجزم فعلين.", "common_error": "عدم الانتباه لحذف حرف العلة في يتقِ."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اضبط بالشكل وأعرب «أفضلَ» في: «نلتقي في مكانٍ أفضلَ».", "hint": "نعت لمنعوت مجرور.", "solution": "أفضلَ: نعت مجرور وعلامة جره الفتحة نيابة عن الكسرة لأنّه ممنوع من الصرف (صفة على وزن أفعل).", "rule": "النعت يتبع المنعوت في المحل الإعرابي.", "common_error": "جرّه بالكسرة."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "حوّل الفعل المبني للمعلوم إلى مجهول وحدد نائب الفاعل: «شَهِدَ النَّاسُ فَتْحَ مَكَّةَ».", "hint": "ضم الأول وكسر ما قبل الآخر.", "solution": "«شُهِدَ فَتْحُ مَكَّةَ»؛ «فتحُ»: نائب فاعل مرفوع بالضمة الظاهرة.", "rule": "المفعول به يصير نائب فاعل مرفوعاً.", "common_error": "ترك «فتحَ» منصوباً."}], "quiz": [{"q": "اسم المفعول من «اِسْتَخْرَجَ»:", "options": ["مُسْتَخْرِج", "مُسْتَخْرَج", "خَارِج", "مَخْرُوج"], "answer": 1}, {"q": "يُجر الممنوع من الصرف بالكسرة إذا:", "options": ["كان نكرة", "عُرّف بـ «ال» أو أضيف", "كان جمعاً", "وقع فاعلاً"], "answer": 1}, {"q": "«مَنْ يَجْتَهِدْ يَنْجَحْ»: «يَنْجَحْ» فعل مضارع:", "options": ["مرفوع", "منصوب", "مجزوم (جواب الشرط)", "مبني"], "answer": 2}, {"q": "كلمة «مَصَابِيح» ممنوعة من الصرف لأنها:", "options": ["علم أعجمي", "صيغة منتهى الجموع", "ألف تأنيث", "صفة على وزن فعلان"], "answer": 1}]}];
+const EVALS = [{"badge": "فرض الفصل الثاني (نموذجي — مقتبس من VUpJ / ZHEr)", "title": "فرض الفصل الثاني في اللغة العربية — شعر صدر الإسلام", "body_html": "<p><strong>السند:</strong> قصيدة لحسان بن ثابت في مدح الرسول ﷺ.<br>1) بمَ خاطب الشاعر قومه؟ وما الغرض الشعري؟<br>2) استخرج من النص طباقاً وتشبيهاً واشرحهما.<br>3) أعرب: «مساجدَ» في «بنى المسلمون في مساجدَ كثيرةٍ».</p>", "solution_html": "<p>1) خاطبهم بالثبات ونصرة النبي ﷺ؛ الغرض: شعر الدعوة/المدح.<br>2) تشبيه بليغ/استعارة مع بيان الأركان والأثر البلاغي.<br>3) مساجدَ: اسم مجرور بالفتحة نيابة عن الكسرة (ممنوع من الصرف).</p>", "authentic": true}, {"badge": "اختبار الفصل الثاني النموذجي (ساعتان — 20 نقطة)", "title": "اختبار الفصل الثاني في اللغة العربية — بناء فكري + لغوي + وضعية", "body_html": "<p><strong>البناء الفكري (10 ن):</strong> نص نثري حول قيمة العلم والأمانة. حدّد الفكرة العامة، النمط الغالب ومؤشرين.<br><strong>البناء اللغوي (6 ن):</strong> صُغ اسم الفاعل من «أخلصَ»، وأعرب جملة الشرط.<br><strong>الوضعية الإدماجية (4 ن):</strong> اكتب فقرة حجاجية تقنع فيها زميلك بأهمية القراءة وتنظيم الوقت موظفاً استعارة وممنوعاً من الصرف.</p>", "solution_html": "<p><strong>البناء الفكري:</strong> الفكرة: أثر العلم والأمانة في نهضة المجتمع؛ النمط: حجاجي (أدوات التوكيد والروابط المنطقية).<br><strong>اللغوي:</strong> أخلصَ ← مُخْلِص.<br><strong>الوضعية:</strong> تُراعى الملاءمة والانسجام وتوظيف الاستعارة والممنوع من الصرف توظيفاً سليماً.</p>", "authentic": false}];
 const STORAGE_KEY = "ryan_1as_t2_progress_v1";
 
 function loadState() {
@@ -162,16 +166,38 @@ function saveState(st) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
   updateProgress();
 }
-function toggleItem(id, val) {
+function setSubKey(id, val) {
   const st = loadState();
   if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
   st[SUBJECT_SLUG][id] = val;
   saveState(st);
 }
+function recordAttempt(id) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][`att_${id}`] = (st[SUBJECT_SLUG][`att_${id}`] || 0) + 1;
+  saveState(st);
+}
+function isChapterMastered(ci, st) {
+  const c = CHAPTERS[ci];
+  if (!st[`studied_${ci}`]) return false;
+  let exDone = 0, exRetry = 0;
+  c.exercises.forEach((_, ei) => {
+    const v = st[`ex_${ci}_${ei}`];
+    if (v === "done") exDone++;
+    else if (v === "retry") exRetry++;
+  });
+  const minEx = Math.ceil(c.exercises.length * 0.75);
+  const allQuizOk = c.quiz.every((_, qi) => st[`qq_${ci}_${qi}`] === "passed");
+  return exRetry === 0 && exDone >= minEx && allQuizOk;
+}
 function updateProgress() {
   const st = loadState()[SUBJECT_SLUG] || {};
-  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0;
+  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0, studiedCh = 0, masteredCh = 0, attempts = 0;
+  Object.entries(st).forEach(([k, v]) => { if (k.startsWith("att_")) attempts += Number(v || 0); });
   CHAPTERS.forEach((c, ci) => {
+    if (st[`studied_${ci}`]) studiedCh++;
+    if (isChapterMastered(ci, st)) masteredCh++;
     c.exercises.forEach((_, ei) => {
       total++;
       const v = st[`ex_${ci}_${ei}`];
@@ -188,17 +214,24 @@ function updateProgress() {
   const doneTotal = doneEx + passedQ;
   const pct = total ? Math.round((doneTotal / total) * 100) : 0;
   document.getElementById("prog-bar").style.width = pct + "%";
-  document.getElementById("prog-text").textContent =
-    `✅ ناجح: ${doneTotal}/${total} (${pct}%) · 🔁 للمراجعة: ${retryEx} · ❌ أخطاء اختبار: ${failedQ}`;
+  document.getElementById("prog-pct").textContent = `${doneTotal} / ${total} (${pct}%)`;
+  document.getElementById("prog-pills").innerHTML = `
+    <span class="stat-pill">📖 دروس مقروءة: ${studiedCh}/${CHAPTERS.length}</span>
+    <span class="stat-pill">🎯 محاولات: ${attempts}</span>
+    <span class="stat-pill">✅ نجاحات: ${doneTotal}/${total}</span>
+    <span class="stat-pill">🔁 للمراجعة: ${retryEx + failedQ}</span>
+    <span class="stat-pill">🏆 محاور مُتقَنة: ${masteredCh}/${CHAPTERS.length}</span>`;
 }
 
 function renderTabs(activeIdx) {
   const wrap = document.getElementById("chapter-tabs");
+  const st = loadState()[SUBJECT_SLUG] || {};
   wrap.innerHTML = "";
   CHAPTERS.forEach((c, idx) => {
     const b = document.createElement("button");
-    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
-    b.textContent = `${idx + 1}. ${c.title}`;
+    const m = isChapterMastered(idx, st);
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "") + (m ? " mastered" : "");
+    b.textContent = (m ? "🏆 " : "") + `${idx + 1}. ${c.title}`;
     b.onclick = () => renderChapter(idx);
     wrap.appendChild(b);
   });
@@ -208,20 +241,26 @@ function renderChapter(idx) {
   renderTabs(idx);
   const c = CHAPTERS[idx];
   const st = loadState()[SUBJECT_SLUG] || {};
+  const isStudied = !!st[`studied_${idx}`];
+  const isMastered = isChapterMastered(idx, st);
+
   let exHtml = c.exercises.map((ex, ei) => {
     const key = `ex_${idx}_${ei}`;
     const status = st[key] || "";
     const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    const warmup = ex.warmup || ("خطوة تبسيط: اقرأ المعطيات ببطء، طبّق القاعدة الأساسية في الخطوة 1، وجرّب على مثال أبسط أولاً ثم عد لهذا التمرين.");
     return `
       <div class="exo-card">
         <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
         <div class="exo-actions">
-          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
-          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
-          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn btn-outline" onclick="openHelp('hint_${idx}_${ei}','${key}')">💡 تلميح / Indice</button>
+          <button class="btn btn-warn" onclick="openHelp('warm_${idx}_${ei}','${key}')">🧩 تبسيط / تمهيد</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل المفصّل</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه وحللتُه</button>
           <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
         </div>
-        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>💡 تلميح:</strong> ${ex.hint}</div>
+        <div id="warm_${idx}_${ei}" class="reveal-box"><strong>🧩 تبسيط قبل الحل:</strong> ${warmup}</div>
         <div id="sol_${idx}_${ei}" class="reveal-box">
           <strong>الحل المفصّل:</strong> ${ex.solution}
           <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
@@ -230,21 +269,33 @@ function renderChapter(idx) {
       </div>`;
   }).join("");
 
-  let quizHtml = c.quiz.map((q, qi) => `
+  let quizHtml = c.quiz.map((q, qi) => {
+    const qState = st[`qq_${idx}_${qi}`] || "";
+    const fbTxt = qState === "passed" ? "✅ إجابة صحيحة — محتسبة في الإتقان." : (qState === "failed" ? "❌ إجابة خاطئة — حاول مجدداً بعد مراجعة الخطوة 1." : "");
+    return `
     <div class="quiz-q" id="qbox_${idx}_${qi}">
       <strong>سؤال ${qi+1}:</strong> ${q.q}
-      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
-      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
-    </div>`).join("");
+      ${q.options.map((opt, oi) => `<label class="quiz-opt ${(qState==='passed' && oi===q.answer)?'correct':''}" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;">${fbTxt}</div>
+    </div>`;
+  }).join("");
 
   document.getElementById("chapter-view").innerHTML = `
     <section class="card">
-      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+        <span>${isMastered ? "🏆 محور مُتقَن بالكامل" : (isStudied ? "📖 تمّت قراءة الدرس" : "⏳ قيد الدراسة")}</span>
+      </div>
       <h2 style="margin-top:0;">${c.title}</h2>
       ${c.step1_html}
+      <div style="margin-top:12px;">
+        <button class="btn ${isStudied?'btn-ok':'btn-primary'}" onclick="markStudied(${idx})">
+          ${isStudied ? "✅ قرأتُ الدرس وفهمتُ الشرح" : "📖 أتممتُ قراءة الدرس وفهمتُه"}
+        </button>
+      </div>
     </section>
     <section class="card">
-      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة)</span>
       <div class="guided">${c.step2_html}</div>
       ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
     </section>
@@ -253,19 +304,17 @@ function renderChapter(idx) {
       ${exHtml}
     </section>
     <section class="card">
-      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      <span class="step-badge">الخطوة 5 — اختبار المحور (مطلوب 100% للإتقان)</span>
       ${quizHtml}
     </section>`;
 }
 
-function toggleReveal(id) {
-  document.getElementById(id).classList.toggle("open");
-}
-function markEx(key, val, chIdx) {
-  toggleItem(key, val);
-  renderChapter(chIdx);
-}
+function toggleReveal(id) { document.getElementById(id).classList.toggle("open"); }
+function openHelp(id, key) { toggleReveal(id); recordAttempt(key); }
+function markStudied(chIdx) { setSubKey(`studied_${chIdx}`, true); renderChapter(chIdx); }
+function markEx(key, val, chIdx) { recordAttempt(key); setSubKey(key, val); renderChapter(chIdx); }
 function checkQuiz(chIdx, qi, chosen, answer) {
+  recordAttempt(`q_${chIdx}_${qi}`);
   const box = document.getElementById(`qbox_${chIdx}_${qi}`);
   const opts = box.querySelectorAll(".quiz-opt");
   opts.forEach((o, i) => {
@@ -276,16 +325,17 @@ function checkQuiz(chIdx, qi, chosen, answer) {
   const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
   const isOk = (chosen === answer);
   fb.textContent = isOk
-    ? "✅ أحسنت! إجابة صحيحة — تم احتسابها في التقدّم."
-    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 وحاول مجدداً.";
-  toggleItem(`qq_${chIdx}_${qi}`, isOk ? "passed" : "failed");
+    ? "✅ أحسنت! إجابة صحيحة — محتسبة في الإتقان."
+    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 أو التبسيط وحاول مجدداً.";
+  setSubKey(`qq_${chIdx}_${qi}`, isOk ? "passed" : "failed");
+  renderTabs(chIdx);
 }
 
 function renderEvals() {
   const wrap = document.getElementById("evals-view");
   wrap.innerHTML = EVALS.map((ev, i) => `
     <div class="exo-card">
-      <span class="lvl lvl-med">${ev.badge}</span>
+      <span class="lvl ${ev.authentic ? 'lvl-hard' : 'lvl-med'}">${ev.badge}</span>
       <h3 style="margin:6px 0;">${ev.title}</h3>
       <div>${ev.body_html}</div>
       <div class="exo-actions">

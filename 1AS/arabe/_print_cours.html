@@ -15,7 +15,7 @@
 html, body { max-width: 100%; overflow-x: hidden; }
 body {
     font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
-    font-size: 9.7pt;
+    font-size: 9.6pt;
     line-height: 1.66;
     color: #111;
     margin: 0;
@@ -40,7 +40,7 @@ body.ltr-page { direction: ltr; text-align: left; }
     direction: ltr;
     text-align: center;
     font-weight: bold;
-    font-size: 10.2pt;
+    font-size: 10.1pt;
     padding: 2.4mm 3.8mm;
     border: 1px solid #222;
     border-right: 4px solid #111;
@@ -105,10 +105,7 @@ h1.part-title {
     margin: 0 0 3mm 0;
     background: #f4f4f4;
 }
-body.ltr-page h1.part-title {
-    border-right: none;
-    border-left: 5px solid #111;
-}
+body.ltr-page h1.part-title { border-right: none; border-left: 5px solid #111; }
 h2.lesson-title {
     font-size: 12.2pt;
     background: #f2f2f2;
@@ -119,10 +116,7 @@ h2.lesson-title {
     margin: 0 0 2.6mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h2.lesson-title {
-    border-right: 1.2px solid #111;
-    border-left: 5px solid #111;
-}
+body.ltr-page h2.lesson-title { border-right: 1.2px solid #111; border-left: 5px solid #111; }
 h3.sec-title {
     font-size: 10.2pt;
     background: #f6f6f6;
@@ -131,20 +125,15 @@ h3.sec-title {
     margin: 2.6mm 0 1.5mm 0;
     page-break-after: avoid;
 }
-body.ltr-page h3.sec-title {
-    border-right: none;
-    border-left: 3px solid #333;
-}
-.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
-.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+body.ltr-page h3.sec-title { border-right: none; border-left: 3px solid #333; }
+.box { border: 1px solid #444; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.4mm 3.4mm; margin: 1.8mm 0; background: #f7f7f7; page-break-inside: avoid; }
 .warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
 .exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
 .corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
-body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
-    border-right: 1px solid #444;
-    border-left: 3.5px solid #222;
-}
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item { border-right: 1px solid #444; border-left: 3.5px solid #222; }
 .lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+.svg-wrap { text-align: center; margin: 2.2mm 0; border: 1px solid #aaa; padding: 2mm; background: #fff; page-break-inside: avoid; }
 table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
 table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
 table.data-table th { background: #ececec; font-weight: bold; }
@@ -155,43 +144,43 @@ table.data-table th { background: #ececec; font-weight: bold; }
   <div class="cover-title">اللغة العربية وآدابها — 1 ج م ع ت<br><small style="font-size:13pt;">الفصل الثاني: نصوص صدر الإسلام · البلاغة · اسم الفاعل والمفعول والممنوع من الصرف</small></div>
   <div class="cover-sub">الدرس الذكي (5 خطوات) + 18 تمريناً متدرّجاً + فرض واختبار نموذجي</div>
   <div>
-    <span class="badge">الخطوة 1: أفهم الدرس</span>
-    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
-    <span class="badge">الخطوة 3: أتدرب</span>
-    <span class="badge">الخطوة 5: أختبر نفسي</span>
+    <span class="badge">1. أفهم الدرس</span>
+    <span class="badge">2. أتعلم الطريقة</span>
+    <span class="badge">3. أتدرب</span>
+    <span class="badge">5. أختبر نفسي</span>
   </div>
   <div class="cover-summary">
-    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    <strong>محتوى هذا الكتاب (طبعة اقتصادية أبيض/أسود):</strong><br>
     • منهجية البناء الفكري: الشعر والنثر في صدر الإسلام وبني أمية<br>• البلاغة: التشبيه، الاستعارة، الكناية والمحسنات البديعية<br>• القواعد والصرف: اسم الفاعل والمفعول والممنوع من الصرف<br>
-    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+    • فروض واختبارات نموذجية + مواضيع DZExams حقيقية مفصولة بوضوح.
   </div>
   <div class="cover-info">
-    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+    <strong>المبدأ التربوي:</strong> شرح تدريجي واضح، أمثلة محلولة خطوة بخطوة، تمارين متدرجة، ثم التحقق في دفتر التصحيح المنفصل.
   </div>
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. منهجية البناء الفكري: الشعر والنثر في صدر الإسلام وبني أمية</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. البلاغة: التشبيه، الاستعارة، الكناية والمحسنات البديعية</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>3. القواعد والصرف: اسم الفاعل والمفعول والممنوع من الصرف</strong></span><span>6 تمارين + اختبار</span></div>
-  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+  <div class="toc-row"><span><strong>1. منهجية البناء الفكري: الشعر والنثر في صدر الإسلام وبني أمية</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>2. البلاغة: التشبيه، الاستعارة، الكناية والمحسنات البديعية</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div><div class="toc-row"><span><strong>3. القواعد والصرف: اسم الفاعل والمفعول والممنوع من الصرف</strong></span><span>6 تمارين + 4 أسئلة اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>2 مواضيع</span></div>
 </div>
 
 <div class="page-break"></div>
 <h2 class="lesson-title">المحور 1: منهجية البناء الفكري: الشعر والنثر في صدر الإسلام وبني أمية</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> تحليل قصيدة أو خطبة من صدر الإسلام/العصر الأموي واستخراج الفكرة العامة والأفكار الأساسية والنمط والمؤشرات.</p>
-              <ul>
-                <li><strong>خصائص شعر صدر الإسلام (حسان بن ثابت نموذجاً):</strong> التأثر بالقرآن الكريم، تهذيب الألفاظ، الدفاع عن الدعوة والرسول ﷺ، ونبذ العصبية القبلية.</li>
-                <li><strong>النمط الحجاجي:</strong> الإقناع بالحجة والبرهان (إنّ، قد، لأنّ، إذن، المقابلة).</li>
-                <li><strong>النمط الوصفي/السردي:</strong> وصف الوقائع والبطولات (الجمل الفعلية الماضية، النعوت، الأحوال).</li>
-              </ul>
+              <p><strong>المكتسبات القبلية:</strong> أغراض الشعر العربي (المدح، الهجاء، الفخر)، وأنماط النصوص الأساسية.</p>
+              <p><strong>الفهم المبسط للعصر:</strong> مع مجيء الإسلام، انتقل الشعر من التفاخر بالقبيلة وشرب الخمر إلى الدفاع عن العقيدة والرسول ﷺ وتهذيب النفوس. لذا نجد في قصائد حسان بن ثابت وكعب بن مالك (الواردة في مواضيع الأرشيف VUpJ و ZHEr) لغةً واضحة قريبة من القرآن الكريم، وروحاً حجاجية لإقناع الخصوم.</p>
+              <table class="data-table">
+                <tr><th>النمط الغالب</th><th>وظيفته</th><th>أهم مؤشراته للتمثيل</th></tr>
+                <tr><td>الحجاجي</td><td>الإقناع والدفاع عن فكرة</td><td>أدوات التوكيد (إنّ، قد)، التعليل (لأنّ، كي)، المقابلة</td></tr>
+                <tr><td>الوصفي / السردي</td><td>نقل الوقائع والبطولات</td><td>الأفعال الماضية، النعوت والأحوال، الصور البيانية</td></tr>
+              </table>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>منهجية الإجابة في البناء الفكري:</strong></p>
-              <p>1) اقرأ النص مرتين وحدد العصر والموضوع.<br>
-              2) في سؤال النمط: اذكر <strong>النمط الغالب + مؤشرين + مثالاً من النص لكل مؤشر</strong>.<br>
-              3) في التلخيص: استعمل ضمير الغائب، احذف التكرار، والتزم بتسلسل أفكار الشاعر.</p>
+              <p><strong>المثال 1 (تطبيق منهجي على قصيدة حسان بن ثابت — VUpJ.pdf):</strong><br>
+              • <strong>السؤال:</strong> ما النمط الغالب في الأبيات وما مؤشراته؟<br>
+              • <strong>الحل النموذجي:</strong> النمط الغالب هو <strong>الحجاجي</strong> (أو الوصفي حسب المقطع)؛ ومن مؤشراته: توظيف أدوات التوكيد مثل «لقد» و«إنّ»، والربط بالشرط والتعليل مع تقديم الحجة التاريخية، ثم نضع مثالاً حرفياً بين مزدوجتين من النص.</p>
             </div>
 <div class="warn"><strong>خطأ شائع:</strong> ذكر النمط دون تمثيل من النص، أو النسخ الحرفي للأبيات في التلخيص.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
@@ -210,15 +199,33 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 2: البلاغة: التشبيه، الاستعارة، الكناية والمحسنات البديعية</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> التمييز بين التشبيه والاستعارة والكناية والمحسنات (الطباق والمقابلة والجناس) مع بيان الأثر البلاغي.</p>
-              <ul>
-                <li><strong>التشبيه البليغ:</strong> المشبه + المشبه به فقط («العلمُ نورٌ»).</li>
-                <li><strong>الاستعارة المكنية:</strong> ذكر المشبه وحذف المشبه به («بكت السماء»). <strong>التصريحية:</strong> حذف المشبه وذكر المشبه به («طلع البدر علينا»).</li>
-                <li><strong>الطباق:</strong> الجمع بين الكلمة وضدها (إيجاب: ليل/نهار؛ سلب: يعلم/لا يعلم).</li>
-              </ul>
+              <p><strong>المكتسبات القبلية:</strong> المعنى الحقيقي والمعنى المجازي للكلمة.</p>
+              <p><strong>خريطة الصور البيانية ببساطة:</strong></p>
+              <div class="svg-wrap">
+                <svg width="450" height="105" viewBox="0 0 450 105" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="10" width="135" height="82" rx="8" fill="#f8fafc" stroke="#111"/>
+                  <text x="77" y="34" text-anchor="middle" font-size="11" font-weight="bold">التشبيه</text>
+                  <text x="77" y="54" text-anchor="middle" font-size="10">المشبه + المشبه به معاً</text>
+                  <text x="77" y="74" text-anchor="middle" font-size="10">مثال: العلمُ نورٌ (بليغ)</text>
+                  <rect x="157" y="10" width="135" height="82" rx="8" fill="#f1f5f9" stroke="#111"/>
+                  <text x="224" y="34" text-anchor="middle" font-size="11" font-weight="bold">الاستعارة</text>
+                  <text x="224" y="54" text-anchor="middle" font-size="10">حذف أحد الطرفين</text>
+                  <text x="224" y="74" text-anchor="middle" font-size="10">مكنية (بكت السماء) / تصريحية</text>
+                  <rect x="304" y="10" width="135" height="82" rx="8" fill="#f8fafc" stroke="#111"/>
+                  <text x="371" y="34" text-anchor="middle" font-size="11" font-weight="bold">الكناية</text>
+                  <text x="371" y="54" text-anchor="middle" font-size="10">تعبير حقيقي مقصوده خفي</text>
+                  <text x="371" y="74" text-anchor="middle" font-size="10">مثال: نظيفُ اليد (الأمانة)</text>
+                </svg>
+              </div>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>مثال محلول:</strong> «ضحكتِ السماءُ بقطرات المطر» ← شبّه السماء بإنسان يضحك، حذف المشبه به وترك قرينة «ضحكت» ⇒ <strong>استعارة مكنية</strong>، أثرها: التشخيص وتقوية المعنى.</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (منهجية شرح الصورة البيانية في البناء اللغوي):</strong><br>
+              في الامتحان، لا تكتفِ بتسمية الصورة! اتبع الخطوات الثلاث:<br>
+              1) <strong>النوع:</strong> استعارة مكنية.<br>
+              2) <strong>الشرح:</strong> شبّه الشاعر المعنوي/الجماد بالإنسان، فذكر المشبه وحذف المشبه به وترك قرينة تدل عليه.<br>
+              3) <strong>الأثر البلاغي:</strong> التشخيص أو التجسيم وتقوية المعنى وإبرازه في صورة حسية.</p>
+            </div>
 <div class="warn"><strong>خطأ شائع:</strong> الخلط بين التشبيه البليغ والاستعارة (في البليغ يذكر الطرفان معاً).</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> ميّز التشبيه البليغ من الاستعارة: 1) «الأمُّ مدرسةٌ» 2) «بكتِ الغيومُ».<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
@@ -236,15 +243,20 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 3: القواعد والصرف: اسم الفاعل والمفعول والممنوع من الصرف</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> صياغة اسم الفاعل واسم المفعول وإعراب الممنوع من الصرف، وإعراب الجمل البسيطة.</p>
+              <p><strong>المكتسبات القبلية:</strong> الميزان الصرفي (فَعَلَ)، علامات الجر الأصلية والفرعية، وأسلوب الشرط.</p>
+              <p><strong>ملخص القواعد الأساسية للفصل الثاني:</strong></p>
               <ul>
-                <li><strong>اسم الفاعل:</strong> ثلاثي ← <span class="rtl-inline">فاعِل</span>؛ غير ثلاثي ← ميم مضمومة وكسر ما قبل الآخر (<span class="rtl-inline">مُكْرِم</span>).</li>
-                <li><strong>اسم المفعول:</strong> ثلاثي ← <span class="rtl-inline">مَفْعُول</span>؛ غير ثلاثي ← ميم مضمومة وفتح ما قبل الآخر (<span class="rtl-inline">مُكْرَم</span>).</li>
-                <li><strong>الممنوع من الصرف:</strong> يُجرّ بالفتحة نيابة عن الكسرة، ويُجر بالكسرة إذا عُرّف بـ «ال» أو أُضيف.</li>
+                <li><strong>اسم الفاعل:</strong> يدل على من قام بالفعل (ثلاثي: <em>فاعِل</em> ← كاتِب؛ غير ثلاثي: ميم مضمومة وكسر ما قبل الآخر ← <em>مُكْرِم</em>).</li>
+                <li><strong>اسم المفعول:</strong> يدل على من وقع عليه الفعل (ثلاثي: <em>مَفْعُول</em> ← مَكْتُوب؛ غير ثلاثي: ميم مضمومة وفتح ما قبل الآخر ← <em>مُكْرَم</em>).</li>
+                <li><strong>الممنوع من الصرف:</strong> اسم معرب لا يدخله التنوين ويُجرّ بالفتحة نيابة عن الكسرة (مثل: مساجدَ، صحراءَ، إبراهيمَ، أفضلَ)، ويُجرّ بالكسرة إذا دخلته «ال» أو أُضيف.</li>
               </ul>
             </div>
-<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
-<div class="guided"><p><strong>مثال محلول:</strong> «صلّيتُ في مساجدَ واسعةٍ» ← مساجدَ: اسم مجرور بـ«في» وعلامة جره <strong>الفتحة نيابة عن الكسرة</strong> لأنّه ممنوع من الصرف (صيغة منتهى الجموع).</p></div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (أمثلة محلولة خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>المثال 1 (إعراب الممنوع من الصرف في جملتين متقابلتين):</strong><br>
+              • «تنزّهتُ في <strong>حدائقَ</strong> جميلةٍ»: حدائقَ اسم مجرور بالفتحة نيابة عن الكسرة لأنّه ممنوع من الصرف (صيغة منتهى الجموع).<br>
+              • «تنزّهتُ في <strong>الحدائقِ</strong>» أو «<strong>حدائقِ</strong> المدينةِ»: يُجر بالكسرة الظاهرة لدخول «ال» أو الإضافة.</p>
+            </div>
 <div class="warn"><strong>تنبيه:</strong> في غير الثلاثي انتبه للفرق بين الكسر (اسم الفاعل: مُتْقِن) والفتح (اسم المفعول: مُتْقَن).</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
 <div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> صُغ اسم الفاعل واسم المفعول من: «عَلِمَ» و«أَتْقَنَ».<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
