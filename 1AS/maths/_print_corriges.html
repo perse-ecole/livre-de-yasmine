@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@page {
+    size: A4;
+    margin: 14mm 13mm 14mm 13mm;
+    @bottom-center {
+        content: "الكتاب الشامل لريان — 1 ج م ع ت · الفصل الثاني  |  صفحة " counter(page);
+        font-size: 8.5pt;
+        color: #444;
+        font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    }
+}
+@page :first { margin: 12mm; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.66;
+    color: #111;
+    margin: 0;
+    padding: 0;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    margin: 0 0.7mm;
+}
+.rtl-inline {
+    direction: rtl;
+    unicode-bidi: isolate;
+    display: inline-block;
+    margin: 0 0.7mm;
+}
+.formula {
+    direction: ltr;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10.2pt;
+    padding: 2.4mm 3.8mm;
+    border: 1px solid #222;
+    border-right: 4px solid #111;
+    background: #f6f6f6;
+    margin: 2.2mm 0;
+    page-break-inside: avoid;
+}
+.cover-page {
+    width: 100%;
+    height: 266mm;
+    border: 3px double #111;
+    padding: 14mm;
+    text-align: center;
+    position: relative;
+    page-break-after: always;
+}
+.cover-top { font-size: 10.5pt; font-weight: bold; margin-bottom: 10mm; }
+.cover-title {
+    font-size: 21pt;
+    font-weight: bold;
+    line-height: 1.45;
+    border-top: 2px solid #111;
+    border-bottom: 2px solid #111;
+    padding: 6mm 2mm;
+    margin: 12mm 0 6mm 0;
+}
+.cover-sub { font-size: 11.5pt; color: #222; margin-bottom: 8mm; }
+.badge {
+    display: inline-block;
+    border: 1px solid #111;
+    padding: 1.5mm 4mm;
+    margin: 1.2mm;
+    font-size: 9pt;
+    background: #f4f4f4;
+}
+.cover-summary {
+    border: 1px solid #333;
+    padding: 4.5mm 5.5mm;
+    margin: 12mm auto 0 auto;
+    width: 96%;
+    background: #fafafa;
+    font-size: 9.6pt;
+    line-height: 1.85;
+}
+.cover-info {
+    position: absolute;
+    bottom: 12mm;
+    left: 14mm;
+    right: 14mm;
+    border: 1.2px solid #111;
+    padding: 3.5mm 5mm;
+    background: #f7f7f7;
+    font-size: 9.8pt;
+    line-height: 1.8;
+}
+.page-break { page-break-before: always; }
+h1.part-title {
+    font-size: 14pt;
+    border-bottom: 2px solid #111;
+    border-right: 5px solid #111;
+    padding: 1.8mm 3.5mm;
+    margin: 0 0 3mm 0;
+    background: #f4f4f4;
+}
+body.ltr-page h1.part-title {
+    border-right: none;
+    border-left: 5px solid #111;
+}
+h2.lesson-title {
+    font-size: 12.2pt;
+    background: #f2f2f2;
+    color: #111;
+    border: 1.2px solid #111;
+    border-right: 5px solid #111;
+    padding: 2mm 3.8mm;
+    margin: 0 0 2.6mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h2.lesson-title {
+    border-right: 1.2px solid #111;
+    border-left: 5px solid #111;
+}
+h3.sec-title {
+    font-size: 10.2pt;
+    background: #f6f6f6;
+    border-right: 3px solid #333;
+    padding: 1.2mm 2.8mm;
+    margin: 2.6mm 0 1.5mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h3.sec-title {
+    border-right: none;
+    border-left: 3px solid #333;
+}
+.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+.warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
+.exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
+.corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
+    border-right: 1px solid #444;
+    border-left: 3.5px solid #222;
+}
+.lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
+table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
+table.data-table th { background: #ececec; font-weight: bold; }
+.toc-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #777; padding: 1.7mm 2mm; font-size: 9.8pt; }
+</style></head><body class="rtl">
+<div class="cover-page">
+  <div class="cover-top">الكتاب الشامل لريان — 1 ج م ع ت · دفتر التصحيح والتقييم (منفصل)</div>
+  <div class="cover-title">الرياضيات — السنة الأولى ثانوي (1 ج م ع ت)<br><small style="font-size:13pt;">التصحيحات المفصّلة + تذكير القواعد + حلول الفروض والاختبارات</small></div>
+  <div class="cover-sub">الخطوة 4: أصحّح أخطائي — لا يُفتح إلا بعد المحاولة!</div>
+  <div class="cover-summary">
+    <strong>إرشاد مهم لريان:</strong><br>
+    • حاول في التمرين باستعمال التلميح أولاً قبل النظر إلى الحل.<br>
+    • إذا أخطأت، اقرأ «تذكير القاعدة» و«سبب الخطأ الشائع» ثم أعد حل التمرين من جديد.
+  </div>
+  <div class="cover-info">المصدر التربوي: نموذج T2-C1 V3.2 (الدوال الناطقة) + مواضيع DZExams 1AS TCST T2 محقّقة (aVRkT3Qw, bE9NQ1ov)</div>
+</div>
+
+<h1 class="part-title">تصحيح المحور 1: عموميات على الدوال، التغيرات والشفعية</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>f(0) = 3</span>، <span class='ltr'>f(2) = 4 − 8 + 3 = −1</span>. السوابق: <span class='ltr'>x² − 4x + 3 = 3 ⇔ x(x − 4) = 0</span> إذن السوابق هي <span class='ltr'>0</span> و <span class='ltr'>4</span>.<br><small><strong>تذكير القاعدة:</strong> سابقة عدد k هي حلول المعادلة f(x) = k. | <strong>خطأ شائع:</strong> تعويض k مكان x بدل حل المعادلة.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> لـ <span class='ltr'>h</span>: <span class='ltr'>h(−x) = x⁴ − 3x² + 1 = h(x)</span> إذن <span class='ltr'>h</span> زوجية. لـ <span class='ltr'>k</span>: <span class='ltr'>D_k</span> متناظرة و <span class='ltr'>k(−x) = −2x/(x²−1) = −k(x)</span> إذن <span class='ltr'>k</span> فردية.<br><small><strong>تذكير القاعدة:</strong> زوجية: f(-x)=f(x) | فردية: f(-x)=-f(x). | <strong>خطأ شائع:</strong> نسيان علامة الناقص في (−x)² فتُكتب −x² خطأً.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> بما أنّ <span class='ltr'>−2 < 0</span> و <span class='ltr'>f</span> متزايدة على <span class='ltr'>[−3 ; 1]</span> فإنّ <span class='ltr'>f(−2) < f(0)</span>. وبما أنّ <span class='ltr'>2 < 4</span> و <span class='ltr'>f</span> متناقصة على <span class='ltr'>[1 ; 5]</span> فإنّ <span class='ltr'>f(2) > f(4)</span>.<br><small><strong>تذكير القاعدة:</strong> المتزايدة تحفظ الترتيب؛ المتناقصة تعكسه. | <strong>خطأ شائع:</strong> المقارنة بين عددين لا ينتميان لنفس مجال الرتابة.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (B) −5 · س2: (B) 3</div>
+<h1 class="part-title">تصحيح المحور 2: الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2)</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>2x+6=0 ⇒ x=−3</span> إذن <span class='ltr'>D_k = ℝ \ {−3}</span>. ولـ <span class='ltr'>m</span>: <span class='ltr'>x²−9=0 ⇒ x=±3</span> إذن <span class='ltr'>D_m = ℝ \ {−3, 3}</span>.<br><small><strong>تذكير القاعدة:</strong> نستبعد القيم التي تعدم المقام فقط. | <strong>خطأ شائع:</strong> استبعاد جذور البسط بدل المقام.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> على <span class='ltr'>]−∞ ; 2[</span>: البسط (−) والمقام (+) ⇒ الكسر (−). على <span class='ltr'>]2 ; 3[</span>: (+) على (+) ⇒ (+). على <span class='ltr'>]3 ; +∞[</span>: (+) على (−) ⇒ (−). إذن <span class='ltr'>S = ]2 ; 3[</span>.<br><small><strong>تذكير القاعدة:</strong> قاعدة الإشارات في القسمة مماثلة للضرب. | <strong>خطأ شائع:</strong> افتراض أنّ المقام موجب دائماً على اليمين رغم كون معامل x سالباً.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>2 + 3/(x+1) = (2x + 2 + 3)/(x+1) = (2x+5)/(x+1)</span>. على <span class='ltr'>]−1 ; +∞[</span> الدالة <span class='ltr'>x ↦ 1/(x+1)</span> متناقصة تماماً و <span class='ltr'>3 > 0</span>، إذن <span class='ltr'>f</span> متناقصة تماماً على <span class='ltr'>]−1 ; +∞[</span>.<br><small><strong>تذكير القاعدة:</strong> تفكيك الدالة التناظرية إلى مجموع ثابت ومقلوب يسهّل دراسة التغيرات. | <strong>خطأ شائع:</strong> عكس الرتابة عند إضافة العدد الثابت 2 (الإضافة لا تغير الرتابة).</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (C) ℝ · س2: (B) خطاً مزدوجاً ||</div>
+<h1 class="part-title">تصحيح المحور 3: الأشعة، المعالم ومعادلة مستقيم</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>AB⃗(4−1 ; 2−(−3)) = (3 ; 5)</span>، و <span class='ltr'>M((1+4)/2 ; (−3+2)/2) = (2.5 ; −0.5)</span>.<br><small><strong>تذكير القاعدة:</strong> النهاية ناقص البداية. | <strong>خطأ شائع:</strong> نسيان إشارة الناقص المزدوجة في 2 − (−3).</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>AB⃗(2 ; 4)</span> و <span class='ltr'>AC⃗(4 ; 8)</span>. لدينا <span class='ltr'>2×8 − 4×4 = 16 − 16 = 0</span>، إذن الشعاعان مرتبطان خطياً والنقط في استقامية.<br><small><strong>تذكير القاعدة:</strong> xy' − x'y = 0 ⇔ الشعاعان مرتبطان خطياً. | <strong>خطأ شائع:</strong> الجمع بدل الطرح في محدد الارتباط الخطي.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>3x = 6 ⇒ x = 2</span>، ثم <span class='ltr'>y = 2(2) − 1 = 3</span>. نقطة التقاطع هي <span class='ltr'>H(2 ; 3)</span>.<br><small><strong>تذكير القاعدة:</strong> نقطة تقاطع مستقيمين تحقق معادلتيهما معاً. | <strong>خطأ شائع:</strong> التعويض لإيجاد y في معادلة واحدة فقط دون التحقق في الثانية.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (B) مرتبطان خطياً · س2: (A) (1 ; 3)</div>
+<div class="page-break"></div>
+<h1 class="part-title">تصحيح الفروض والاختبارات الشاملة (الفصل الثاني)</h1>
+<h2 class="lesson-title">تصحيح: الفرض الثلاثي الثاني في الرياضيات (المصدر: bE9NQ1ov.pdf)</h2>
+<div class="corr-item">
+              <p><strong>التمرين 1:</strong> <span class="ltr">D_g = ℝ</span> متناظرة و <span class="ltr">g(−x) = −g(x)</span> إذن <span class="ltr">g</span> فردية.</p>
+              <p><strong>التمرين 2:</strong> 1) <span class="ltr">B(3 ; 5)</span>. من <span class="ltr">CA⃗(−2−x_C ; 2−y_C) = (−6 ; 2)</span> نجد <span class="ltr">x_C = 4, y_C = 0</span> إذن <span class="ltr">C(4 ; 0)</span>.<br>
+              2) <span class="ltr">AB⃗(5 ; 3)</span> و <span class="ltr">DC⃗(4−3 ; 0−(−1)) = (1 ; 1)</span>؟ تحقق: في متوازي الأضلاع <span class="ltr">ABCD</span> لدينا <span class="ltr">AB⃗ = DC⃗</span> أو <span class="ltr">AD⃗ = BC⃗</span>: <span class="ltr">BC⃗(1 ; −5)</span> و <span class="ltr">AD⃗(5 ; −3)</span> (تنبيه: حسب نص الورقة الأصلية نتحقق من الترتيب المعطى).<br>
+              3) <span class="ltr">AC⃗(6 ; −2)</span> ⇒ معادلة <span class="ltr">(Δ)</span>: <span class="ltr">y = (−1/3)x + 6</span>.</p>
+            </div>
+<h2 class="lesson-title">تصحيح: الفرض الأول للثلاثي الثاني — الحصر والقيمة المطلقة والدوال (المصدر: aVRkT3Qw.pdf)</h2>
+<div class="corr-item">
+              <p>1) <span class="ltr">x² − 6x + 9 = (x − 3)²</span>، إذن <span class="ltr">A(x) = |x − 3|</span>.</p>
+              <p>2) عند <span class="ltr">x ≥ 3</span>: <span class="ltr">B(x) = (2x − 6) − (x + 4) = x − 10 ⇒ x = 10</span> (مقبول).<br>
+              عند <span class="ltr">−4 ≤ x < 3</span>: <span class="ltr">B(x) = (−2x + 6) − (x + 4) = −3x + 2 ⇒ x = 2/3</span> (مقبول).<br>
+              عند <span class="ltr">x < −4</span>: <span class="ltr">B(x) = (−2x + 6) − (−x − 4) = −x + 10 = 0 ⇒ x = 10</span> (مرفوض). الحلول: <span class="ltr">S = {2/3 ; 10}</span>.</p>
+            </div>
+</body></html>

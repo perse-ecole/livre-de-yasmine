@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français — 1AS TCST (Trimestre 2) — كتاب ريان 1AS</title>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #132033;
+    --muted: #52627a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --hard: #b91c1c;
+    --border: #dce4f0;
+}
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Consolas", "DejaVu Sans", monospace; background: #f1f5f9; padding: 0 5px; border-radius: 4px; }
+.rtl-inline { direction: rtl; unicode-bidi: isolate; display: inline-block; }
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #0f172a; color: #fff;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a:hover { background: rgba(255,255,255,0.18); }
+.topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
+.container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
+}
+.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero p { margin: 0 0 14px 0; color: #cbd5e1; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 9px 14px;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-light { background: #fff; color: #0f172a; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+.btn-ok { background: var(--ok); color: #fff; }
+.progress-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 20px;
+}
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
+.chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.step-badge {
+    display: inline-block; font-size: 0.82rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    margin-bottom: 8px;
+}
+.formula {
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0; overflow-x: auto;
+}
+.guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.exo-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
+}
+.lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
+.lvl-easy { background: var(--ok-soft); color: var(--ok); }
+.lvl-med { background: var(--warn-soft); color: var(--warn); }
+.lvl-hard { background: #fef2f2; color: var(--hard); }
+.exo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.reveal-box { display: none; margin-top: 10px; padding: 11px 13px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8; }
+.reveal-box.open { display: block; }
+.quiz-q { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 10px 0; }
+.quiz-opt { display: block; margin: 6px 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+.quiz-opt.wrong { background: #fef2f2; border-color: var(--hard); }
+table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; overflow-x: auto; display: block; }
+table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+table.data-table th { background: #f1f5f9; }
+@media (max-width: 640px) {
+    .hero h1 { font-size: 1.25rem; }
+    .card { padding: 14px; }
+}
+</style>
+</head>
+<body class="ltr-page">
+<header class="topbar">
+  <span class="brand">RYAN · 1AS TCST · 1 ج م ع ت</span>
+  <nav style="display:flex;flex-wrap:wrap;gap:6px;">
+    <a href="../index.html">🏠 بوابة ريان 1AS</a>
+    <a href="../../index.html">📚 البوابة الرئيسية</a>
+    <a href="1AS_Francais_T2_Cours_Exercices.pdf" target="_blank">📄 PDF الدرس والتمارين</a>
+    <a href="1AS_Francais_T2_Corriges_Evaluations.pdf" target="_blank">✅ PDF التصحيح</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Français — 1AS TCST (Trimestre 2)</h1>
+    <p>Le texte explicatif & de vulgarisation scientifique · Objectivité · Procédés explicatifs — Cours original aligné au programme officiel algérien 1AS TCST T2 (0 PDF Français dans l'archive RAR)</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="1AS_Francais_T2_Cours_Exercices.pdf" target="_blank">⬇️ تحميل كتاب الدرس والتمارين (A4 N&B)</a>
+      <a class="btn btn-light" href="1AS_Francais_T2_Corriges_Evaluations.pdf" target="_blank">⬇️ تحميل دفتر التصحيح المنفصل</a>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
+      <span id="prog-text">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
+  </section>
+
+  <div class="chapter-tabs" id="chapter-tabs"></div>
+  <div id="chapter-view"></div>
+
+  <section class="card" id="evals-section">
+    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
+    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <div id="evals-view"></div>
+  </section>
+</main>
+
+<script>
+const SUBJECT_SLUG = "francais";
+const CHAPTERS = [{"title": "Le texte explicatif et ses procédés (définition, reformulation, illustration)", "step1_html": "\n              <p><strong>Objectif :</strong> Identifier la visée informative/explicative d'un texte scientifique et repérer les procédés utilisés pour faire comprendre un phénomène.</p>\n              <ul>\n                <li><strong>Visée :</strong> Expliquer un phénomène (« comment ? » et « pourquoi ? ») de façon neutre et objective.</li>\n                <li><strong>Procédés explicatifs clés :</strong>\n                  <br>• <em>La définition :</em> « est / désigne / signifie... »\n                  <br>• <em>La reformulation :</em> « c'est-à-dire / autrement dit / en d'autres termes... »\n                  <br>• <em>L'illustration :</em> « par exemple / comme / tel que... »\n                  <br>• <em>L'énumération :</em> lister des éléments (deux points, tirets, virgules).</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>Méthode résolue pas à pas :</strong> Repérez le procédé dans la phrase :<br>\n              <em>« La photosynthèse, c'est-à-dire la fabrication de matière organique par les plantes grâce à la lumière, libère du dioxygène. »</em></p>\n              <p><strong>Étape 1 :</strong> Repérer le connecteur <strong>« c'est-à-dire »</strong>.<br>\n              <strong>Étape 2 :</strong> Conclure qu'il s'agit d'une <strong>reformulation</strong> qui clarifie un terme scientifique pour le lecteur.</p>\n            ", "mistakes_html": "<strong>Erreur fréquente à éviter :</strong> Confondre la <em>définition</em> (verbe être / désigner) et la <em>reformulation</em> (c'est-à-dire / autrement dit).", "exercises": [{"level": "easy", "level_label": "Facile 🟢", "prompt": "Identifiez le procédé explicatif : « Les énergies renouvelables, comme le solaire et l'éolien, sont inépuisables. »", "hint": "Regardez le mot introducteur « comme ».", "solution": "Il s'agit d'une <strong>illustration</strong> (exemple) introduite par « comme ».", "rule": "comme / par exemple / tel que ⇒ illustration.", "common_error": "Prendre un exemple pour une définition complète."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Relevez deux marques d'objectivité dans un texte scientifique (pronoms, temps verbaux).", "hint": "L'auteur s'efface-t-il ? Quel temps exprime une vérité générale ?", "solution": "1) Absence du « je » / emploi du pronom neutre « il » ou « on » et de tournures impersonnelles (« il existe », « il faut »). 2) Emploi du <strong>présent de vérité générale</strong>.", "rule": "Un texte explicatif est objectivé : pas de sentiments personnels.", "common_error": "Dire que « on » est toujours subjectif alors qu'en sciences il a valeur générale."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Rédigez en 4 lignes une courte explication de l'effet de serre en utilisant obligatoirement une définition et une reformulation.", "hint": "Structure : Définition + « autrement dit... » + conséquence.", "solution": "L'effet de serre est un phénomène naturel qui retient une partie de la chaleur solaire dans l'atmosphère. Autrement dit, certains gaz jouent le rôle d'une vitre protectrice autour de la Terre, permettant une température favorable à la vie.", "rule": "Enchaîner définition + reformulation rend l'explication claire.", "common_error": "Utiliser « je pense que » dans un texte explicatif."}], "quiz": [{"q": "Le marqueur « autrement dit » introduit :", "options": ["Une cause", "Une reformulation", "Une opposition", "Un but"], "answer": 1}, {"q": "Le temps verbal dominant dans un texte explicatif est :", "options": ["Le futur simple", "Le passé simple", "Le présent de vérité générale", "L'imparfait"], "answer": 2}]}, {"title": "La voix passive et les rapports logiques (cause / conséquence)", "step1_html": "\n              <p><strong>Objectif :</strong> Transformer une phrase active en phrase passive pour mettre en valeur l'objet de l'action scientifique, et exprimer la cause et la conséquence.</p>\n              <div class=\"formula\">Actif : Sujet + Verbe + COD &nbsp;⇒&nbsp; Passif : COD + être (même temps) + Participe passé + par + Sujet</div>\n              <ul>\n                <li><strong>Cause :</strong> parce que, car, puisque, grâce à (+ positif), à cause de (+ négatif).</li>\n                <li><strong>Conséquence :</strong> donc, par conséquent, c'est pourquoi, si bien que.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>Exemple résolu :</strong> Mettez à la voix passive : <em>« Les racines absorbent l'eau du sol. »</em></p>\n              <p>1) COD = « L'eau du sol » devient sujet.<br>2) « absorbent » (présent) ⇒ « est absorbée » (accord féminin singulier avec « eau »).<br>3) Résultat : <strong>« L'eau du sol est absorbée par les racines. »</strong></p>\n            ", "mistakes_html": "<strong>Attention :</strong> Au passé composé actif (« a absorbé »), l'auxiliaire « être » se met au passé composé : « <strong>a été absorbée</strong> ».", "exercises": [{"level": "easy", "level_label": "Facile 🟢", "prompt": "Complétez avec « grâce à » ou « à cause de » : « La récolte a augmenté ______ l'irrigation moderne. »", "hint": "Le résultat est-il positif ou négatif ?", "solution": "<strong>grâce à</strong> (cause à effet positif).", "rule": "grâce à = cause positive | à cause de = cause négative.", "common_error": "Utiliser « à cause de » pour un succès."}, {"level": "med", "level_label": "Intermédiaire 🟡", "prompt": "Transformez à la voix passive : « La chlorophylle capte l'énergie lumineuse. »", "hint": "« énergie lumineuse » est féminin singulier.", "solution": "« L'énergie lumineuse <strong>est captée</strong> par la chlorophylle. »", "rule": "Accord du participe passé avec le sujet passif.", "common_error": "Oublier le « e » du féminin à « captée »."}, {"level": "hard", "level_label": "Avancé 🔴", "prompt": "Exprimez le même fait par la conséquence puis par la cause : « Pollution de l'air / maladies respiratoires ».", "hint": "Utilisez « c'est pourquoi » puis « parce que ».", "solution": "Conséquence : « L'air est pollué, <strong>c'est pourquoi</strong> les maladies respiratoires augmentent. » Cause : « Les maladies respiratoires augmentent <strong>parce que</strong> l'air est pollué. »", "rule": "Cause et conséquence inversent l'ordre logique de la phrase.", "common_error": "Mettre « donc » devant la cause."}], "quiz": [{"q": "À la voix passive, « Les chercheurs ont découvert un vaccin » devient :", "options": ["Un vaccin est découvert...", "Un vaccin a été découvert par les chercheurs.", "Un vaccin fut découvert...", "Un vaccin sera découvert..."], "answer": 1}, {"q": "« Par conséquent » exprime :", "options": ["La cause", "Le but", "La conséquence", "La concession"], "answer": 2}]}];
+const EVALS = [{"badge": "Devoir blanc original — Programme 1AS TCST T2", "title": "Sujet d'entraînement T2 — Texte explicatif sur le dessalement de l'eau de mer", "body_html": "<p><strong>Texte :</strong> Le dessalement désigne le procédé qui permet de transformer l'eau salée en eau potable, c'est-à-dire propre à la consommation. En Algérie, plusieurs stations fonctionnent par osmose inverse.<br>1) Quelle est la visée du texte ?<br>2) Relevez une définition et une reformulation.<br>3) Réécrivez à la forme passive : « Les stations produisent l'eau potable. »</p>", "solution_html": "<p>1) Visée explicative / informative.<br>2) Définition : « Le dessalement désigne le procédé... » ; Reformulation : « c'est-à-dire propre à la consommation ».<br>3) « L'eau potable est produite par les stations. »</p>"}];
+const STORAGE_KEY = "ryan_1as_t2_progress_v1";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+  updateProgress();
+}
+function toggleItem(id, val) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][id] = val;
+  saveState(st);
+}
+function updateProgress() {
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let total = 0, done = 0;
+  CHAPTERS.forEach((c, ci) => {
+    c.exercises.forEach((_, ei) => {
+      total++;
+      if (st[`ex_${ci}_${ei}`] === "done") done++;
+    });
+    total++;
+    if (st[`quiz_${ci}`]) done++;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("prog-bar").style.width = pct + "%";
+  document.getElementById("prog-text").textContent = `${done} / ${total} (${pct}%)`;
+}
+
+function renderTabs(activeIdx) {
+  const wrap = document.getElementById("chapter-tabs");
+  wrap.innerHTML = "";
+  CHAPTERS.forEach((c, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = `${idx + 1}. ${c.title}`;
+    b.onclick = () => renderChapter(idx);
+    wrap.appendChild(b);
+  });
+}
+
+function renderChapter(idx) {
+  renderTabs(idx);
+  const c = CHAPTERS[idx];
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let exHtml = c.exercises.map((ex, ei) => {
+    const key = `ex_${idx}_${ei}`;
+    const status = st[key] || "";
+    const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    return `
+      <div class="exo-card">
+        <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
+        <div class="exo-actions">
+          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
+        </div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="sol_${idx}_${ei}" class="reveal-box">
+          <strong>الحل المفصّل:</strong> ${ex.solution}
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
+          <small><strong>القاعدة:</strong> ${ex.rule} | <strong>تجنّب:</strong> ${ex.common_error}</small>
+        </div>
+      </div>`;
+  }).join("");
+
+  let quizHtml = c.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qbox_${idx}_${qi}">
+      <strong>سؤال ${qi+1}:</strong> ${q.q}
+      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
+    </div>`).join("");
+
+  document.getElementById("chapter-view").innerHTML = `
+    <section class="card">
+      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <h2 style="margin-top:0;">${c.title}</h2>
+      ${c.step1_html}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <div class="guided">${c.step2_html}</div>
+      ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 3 و 4 — أتدرب وأصحح أخطائي</span>
+      ${exHtml}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      ${quizHtml}
+    </section>`;
+}
+
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+function markEx(key, val, chIdx) {
+  toggleItem(key, val);
+  renderChapter(chIdx);
+}
+function checkQuiz(chIdx, qi, chosen, answer) {
+  const box = document.getElementById(`qbox_${chIdx}_${qi}`);
+  const opts = box.querySelectorAll(".quiz-opt");
+  opts.forEach((o, i) => {
+    o.classList.remove("correct", "wrong");
+    if (i === answer) o.classList.add("correct");
+    else if (i === chosen) o.classList.add("wrong");
+  });
+  const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
+  fb.textContent = chosen === answer ? "✅ أحسنت! إجابة صحيحة." : "❌ راجع الخطوة 1 وحاول مجدداً.";
+  toggleItem(`quiz_${chIdx}`, true);
+}
+
+function renderEvals() {
+  const wrap = document.getElementById("evals-view");
+  wrap.innerHTML = EVALS.map((ev, i) => `
+    <div class="exo-card">
+      <span class="lvl lvl-med">${ev.badge}</span>
+      <h3 style="margin:6px 0;">${ev.title}</h3>
+      <div>${ev.body_html}</div>
+      <div class="exo-actions">
+        <button class="btn btn-primary" onclick="toggleReveal('ev_sol_${i}')">👁️ أظهر التصحيح النموذجي</button>
+      </div>
+      <div id="ev_sol_${i}" class="reveal-box">${ev.solution_html}</div>
+    </div>`).join("");
+}
+
+renderChapter(0);
+renderEvals();
+updateProgress();
+</script>
+</body></html>

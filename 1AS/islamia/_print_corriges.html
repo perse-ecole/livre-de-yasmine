@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@page {
+    size: A4;
+    margin: 14mm 13mm 14mm 13mm;
+    @bottom-center {
+        content: "الكتاب الشامل لريان — 1 ج م ع ت · الفصل الثاني  |  صفحة " counter(page);
+        font-size: 8.5pt;
+        color: #444;
+        font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    }
+}
+@page :first { margin: 12mm; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.66;
+    color: #111;
+    margin: 0;
+    padding: 0;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    margin: 0 0.7mm;
+}
+.rtl-inline {
+    direction: rtl;
+    unicode-bidi: isolate;
+    display: inline-block;
+    margin: 0 0.7mm;
+}
+.formula {
+    direction: ltr;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10.2pt;
+    padding: 2.4mm 3.8mm;
+    border: 1px solid #222;
+    border-right: 4px solid #111;
+    background: #f6f6f6;
+    margin: 2.2mm 0;
+    page-break-inside: avoid;
+}
+.cover-page {
+    width: 100%;
+    height: 266mm;
+    border: 3px double #111;
+    padding: 14mm;
+    text-align: center;
+    position: relative;
+    page-break-after: always;
+}
+.cover-top { font-size: 10.5pt; font-weight: bold; margin-bottom: 10mm; }
+.cover-title {
+    font-size: 21pt;
+    font-weight: bold;
+    line-height: 1.45;
+    border-top: 2px solid #111;
+    border-bottom: 2px solid #111;
+    padding: 6mm 2mm;
+    margin: 12mm 0 6mm 0;
+}
+.cover-sub { font-size: 11.5pt; color: #222; margin-bottom: 8mm; }
+.badge {
+    display: inline-block;
+    border: 1px solid #111;
+    padding: 1.5mm 4mm;
+    margin: 1.2mm;
+    font-size: 9pt;
+    background: #f4f4f4;
+}
+.cover-summary {
+    border: 1px solid #333;
+    padding: 4.5mm 5.5mm;
+    margin: 12mm auto 0 auto;
+    width: 96%;
+    background: #fafafa;
+    font-size: 9.6pt;
+    line-height: 1.85;
+}
+.cover-info {
+    position: absolute;
+    bottom: 12mm;
+    left: 14mm;
+    right: 14mm;
+    border: 1.2px solid #111;
+    padding: 3.5mm 5mm;
+    background: #f7f7f7;
+    font-size: 9.8pt;
+    line-height: 1.8;
+}
+.page-break { page-break-before: always; }
+h1.part-title {
+    font-size: 14pt;
+    border-bottom: 2px solid #111;
+    border-right: 5px solid #111;
+    padding: 1.8mm 3.5mm;
+    margin: 0 0 3mm 0;
+    background: #f4f4f4;
+}
+body.ltr-page h1.part-title {
+    border-right: none;
+    border-left: 5px solid #111;
+}
+h2.lesson-title {
+    font-size: 12.2pt;
+    background: #f2f2f2;
+    color: #111;
+    border: 1.2px solid #111;
+    border-right: 5px solid #111;
+    padding: 2mm 3.8mm;
+    margin: 0 0 2.6mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h2.lesson-title {
+    border-right: 1.2px solid #111;
+    border-left: 5px solid #111;
+}
+h3.sec-title {
+    font-size: 10.2pt;
+    background: #f6f6f6;
+    border-right: 3px solid #333;
+    padding: 1.2mm 2.8mm;
+    margin: 2.6mm 0 1.5mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h3.sec-title {
+    border-right: none;
+    border-left: 3px solid #333;
+}
+.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+.warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
+.exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
+.corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
+    border-right: 1px solid #444;
+    border-left: 3.5px solid #222;
+}
+.lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
+table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
+table.data-table th { background: #ececec; font-weight: bold; }
+.toc-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #777; padding: 1.7mm 2mm; font-size: 9.8pt; }
+</style></head><body class="rtl">
+<div class="cover-page">
+  <div class="cover-top">الكتاب الشامل لريان — 1 ج م ع ت · دفتر التصحيح والتقييم (منفصل)</div>
+  <div class="cover-title">العلوم الإسلامية — 1 ج م ع ت<br><small style="font-size:13pt;">التصحيحات المفصّلة + تذكير القواعد + حلول الفروض والاختبارات</small></div>
+  <div class="cover-sub">الخطوة 4: أصحّح أخطائي — لا يُفتح إلا بعد المحاولة!</div>
+  <div class="cover-summary">
+    <strong>إرشاد مهم لريان:</strong><br>
+    • حاول في التمرين باستعمال التلميح أولاً قبل النظر إلى الحل.<br>
+    • إذا أخطأت، اقرأ «تذكير القاعدة» و«سبب الخطأ الشائع» ثم أعد حل التمرين من جديد.
+  </div>
+  <div class="cover-info">المصدر التربوي: مواضيع DZExams 1AS T2 الموثّقة (aTRF / blJlaGFv / dzexams-1as-tarbia-islamia.pdf)</div>
+</div>
+
+<h1 class="part-title">تصحيح المحور 1: من دلائل قدرة الله تعالى في الكون (الأنعام 95–99) وأحكام النون الساكنة</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> «مُسْتَوْدَعٌ»: موضع الاستقرار المؤقت (كالرحم أو القبر). «يَنْعِهِ»: نضجه وطيبه عند الإثمار.<br><small><strong>تذكير القاعدة:</strong> فهم المفردات القرآنية يثبّت استنباط الفوائد. | <strong>خطأ شائع:</strong> الخلط بين المستقر والمستودع.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> 1) إدغام بغنة (نْ + ن). 2) إخفاء حقيقي (نْ + ت). 3) إخفاء شفوي (مْ + ب).<br><small><strong>تذكير القاعدة:</strong> نْ + حروف ينمو = إدغام بغنة | مْ + ب = إخفاء شفوي. | <strong>خطأ شائع:</strong> تسمية «ترميهم بحجارة» إقلاباً (الإقلاب للنون الساكنة فقط).</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> 1) إثبات وحدانية الله وقدرته على البعث. 2) وجوب التفكر في آيات الله الكونية. 3) شكر الله على تسخير الشمس والقمر والنجوم والنبات لخدمة الإنسان.<br><small><strong>تذكير القاعدة:</strong> القرآن يدعو إلى الإيمان القائم على التأمل والعلم. | <strong>خطأ شائع:</strong> سرد الآيات نثراً دون صياغة فوائد مركّزة.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (B) إظهار حلقي · س2: (B) 6</div>
+<h1 class="part-title">تصحيح المحور 2: الكسب الحلال (حديث أبي هريرة) وشعيرتا الصلاة والصيام</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> أسباب الإجابة: السفر والانكسار، التضرع وإلحاح الدعاء. أسباب الرد: أكل الحرام، شرب الحرام، ولبس الحرام.<br><small><strong>تذكير القاعدة:</strong> طيب الكسب شرط أساس لقبول العمل والدعاء. | <strong>خطأ شائع:</strong> نسيان ذكر أنّ السفر من أسباب إجابة الدعاء.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> 1) المسافر والمريض مرضاً يُرجى شفاؤه: يفطر ويقضي. 2) الحامل والمرضع إذا خافتا على نفسيهما أو ولديهما: تفطران وتقضيان. 3) العاجز عن الصيام لكبر أو مرض مزمن: يفطر ويطعم مسكيناً عن كل يوم (الفدية).<br><small><strong>تذكير القاعدة:</strong> الإسلام دين يسر ورفع حرج. | <strong>خطأ شائع:</strong> التسوية بين القضاء والفدية دون تفريق.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> تربوياً: تقوية الإرادة وضبط الشهوات وتنمية مراقبة الله (التقوى). اجتماعياً: غرس روح التكافل والتضامن والرفق بالمحتاجين.<br><small><strong>تذكير القاعدة:</strong> الشعائر التعبدية تجمع بين تزكية الروح وإصلاح المجتمع. | <strong>خطأ شائع:</strong> الاختصار على الجانب الصحي فقط.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (B) أبو هريرة · س2: (B) الإفطار والفدية (إطعام مسكين)</div>
+<div class="page-break"></div>
+<h1 class="part-title">تصحيح الفروض والاختبارات الشاملة (الفصل الثاني)</h1>
+<h2 class="lesson-title">تصحيح: فرض الفصل الثاني في العلوم الإسلامية (المصدر: aTRF... / dzexams-1as-tarbia-islamia.pdf)</h2>
+<div class="corr-item"><p><span class='rtl-inline'>مِنْ نِعْمَةٍ</span>: إدغام بغنة | <span class='rtl-inline'>مِنْ حَكِيمٍ</span>: إظهار حلقي | <span class='rtl-inline'>عَنْ سَيِّئَاتِهِمْ</span>: إخفاء حقيقي | <span class='rtl-inline'>كُنْتُمْ شُهَدَاءَ</span>: إظهار شفوي (مْ + ش).</p></div>
+</body></html>

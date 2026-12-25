@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اللغة العربية وآدابها — 1 ج م ع ت (الفصل الثاني) — كتاب ريان 1AS</title>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #132033;
+    --muted: #52627a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --hard: #b91c1c;
+    --border: #dce4f0;
+}
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Consolas", "DejaVu Sans", monospace; background: #f1f5f9; padding: 0 5px; border-radius: 4px; }
+.rtl-inline { direction: rtl; unicode-bidi: isolate; display: inline-block; }
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #0f172a; color: #fff;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a:hover { background: rgba(255,255,255,0.18); }
+.topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
+.container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
+}
+.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero p { margin: 0 0 14px 0; color: #cbd5e1; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 9px 14px;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-light { background: #fff; color: #0f172a; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+.btn-ok { background: var(--ok); color: #fff; }
+.progress-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 20px;
+}
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
+.chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.step-badge {
+    display: inline-block; font-size: 0.82rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    margin-bottom: 8px;
+}
+.formula {
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0; overflow-x: auto;
+}
+.guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.exo-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
+}
+.lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
+.lvl-easy { background: var(--ok-soft); color: var(--ok); }
+.lvl-med { background: var(--warn-soft); color: var(--warn); }
+.lvl-hard { background: #fef2f2; color: var(--hard); }
+.exo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.reveal-box { display: none; margin-top: 10px; padding: 11px 13px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8; }
+.reveal-box.open { display: block; }
+.quiz-q { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 10px 0; }
+.quiz-opt { display: block; margin: 6px 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+.quiz-opt.wrong { background: #fef2f2; border-color: var(--hard); }
+table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; overflow-x: auto; display: block; }
+table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+table.data-table th { background: #f1f5f9; }
+@media (max-width: 640px) {
+    .hero h1 { font-size: 1.25rem; }
+    .card { padding: 14px; }
+}
+</style>
+</head>
+<body class="rtl">
+<header class="topbar">
+  <span class="brand">RYAN · 1AS TCST · 1 ج م ع ت</span>
+  <nav style="display:flex;flex-wrap:wrap;gap:6px;">
+    <a href="../index.html">🏠 بوابة ريان 1AS</a>
+    <a href="../../index.html">📚 البوابة الرئيسية</a>
+    <a href="1AS_Arabe_T2_Cours_Exercices.pdf" target="_blank">📄 PDF الدرس والتمارين</a>
+    <a href="1AS_Arabe_T2_Corriges_Evaluations.pdf" target="_blank">✅ PDF التصحيح</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>اللغة العربية وآدابها — 1 ج م ع ت (الفصل الثاني)</h1>
+    <p>الأدب في صدر الإسلام والأموي · البلاغة (التشبيه والاستعارة) · القواعد والصرف — البرنامج الرسمي 1AS TCST T2 + مواضيع اللغة العربية 1AS TCST T2 في أرشيف DZExams</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="1AS_Arabe_T2_Cours_Exercices.pdf" target="_blank">⬇️ تحميل كتاب الدرس والتمارين (A4 N&B)</a>
+      <a class="btn btn-light" href="1AS_Arabe_T2_Corriges_Evaluations.pdf" target="_blank">⬇️ تحميل دفتر التصحيح المنفصل</a>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
+      <span id="prog-text">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
+  </section>
+
+  <div class="chapter-tabs" id="chapter-tabs"></div>
+  <div id="chapter-view"></div>
+
+  <section class="card" id="evals-section">
+    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
+    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <div id="evals-view"></div>
+  </section>
+</main>
+
+<script>
+const SUBJECT_SLUG = "arabe";
+const CHAPTERS = [{"title": "منهجية البناء الفكري: الشعر في صدر الإسلام وبني أمية", "step1_html": "\n              <p><strong>الهدف:</strong> تحليل نص شعري من عصر صدر الإسلام أو العصر الأموي، واستخراج الفكرة العامة والأفكار الأساسية والقيم.</p>\n              <ul>\n                <li><strong>خصائص شعر صدر الإسلام:</strong> التأثر بالقرآن الكريم، تهذيب الألفاظ، الدفاع عن الدعوة والفتوحات، ونبذ العصبية القبلية.</li>\n                <li><strong>أنماط النصوص الشائعة في الفصل الثاني:</strong> النمط الحجاجي (الإقناع بالحجة والدليل)، والنمط الوصفي/السردي في شعر الحماسة والطبيعة.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>كيف أجيب عن أسئلة البناء الفكري بذكاء؟</strong></p>\n              <p><strong>الخطوة 1:</strong> اقرأ النص مرتين وحدد العصر (جاهلي / إسلامي / أموي) والموضوع (مدح، رثاء، فخر، زهد).</p>\n              <p><strong>الخطوة 2:</strong> في سؤال «النمط»، اذكر النمط + مؤشرين مع التمثيل من النص (مثال: الحجاج ← أدوات التوكيد + التعليل).</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> ذكر النمط دون تقديم مؤشرات أو أمثلة من النص مما يُضيع نصف العلامة.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "اذكر أثرين للقرآن الكريم في لغة الشعر وأغراضه في عصر صدر الإسلام.", "hint": "فكّر في المعجم الديني وفي تراجع الهجاء القبلي.", "solution": "1) سهولة الألفاظ وهجر الغريب الوحشي وإدخال مصطلحات إسلامية (الجنة، الجهاد، التقوى). 2) توجيه الشعر لخدمة الدعوة والرد على خصومها.", "rule": "الأدب مرآة لعصره وقيمه.", "common_error": "الخلط بين خصائص العصر الجاهلي وصدر الإسلام."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "حدّد مؤشرين للنمط الحجاجي في خطبة أو قصيدة ذات طابع إقناعي.", "hint": "أدوات التوكيد والربط المنطقي.", "solution": "استعمال أدوات التوكيد (<span class='rtl-inline'>إنّ، قد، لام التوكيد</span>) وروابط التعليل والاستنتاج (<span class='rtl-inline'>لأنّ، إذن، فـ</span>) مع الاستشهاد بالحجج.", "rule": "كل نمط يُثبت بمؤشرين + مثالين من النص.", "common_error": "ذكر اسم النمط فقط دون تمثيل."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "لخّص مضمون ثلاثة أبيات شعرية بأسلوبك الخاص في فقرة متماسكة (لا تتجاوز 3 أسطر).", "hint": "استعمل ضمير الغائب وتجنب النسخ الحرفي لألفاظ الشاعر.", "solution": "يُصاغ التلخيص بضمير الغائب، مع الجمع بين الأفكار الأساسية في النص وحذف الشواهد والتكرار، واحترام تسلسل المعاني.", "rule": "التلخيص يعيد بناء المعنى بأسلوبك دون إخلال.", "common_error": "التحدث بضمير المتكلم (يقول الشاعر: أنا...) بدل التلخيص المباشر."}], "quiz": [{"q": "من خصائص شعر صدر الإسلام:", "options": ["الفخر بالقبيلة والعصبية", "التأثر بألفاظ القرآن ومعانيه", "تعقيد الألفاظ", "وصف الخمر"], "answer": 1}, {"q": "لإثبات النمط الغالب في البكالوريا والثانوي يجب ذكر:", "options": ["العنوان فقط", "النمط + مؤشراته + التمثيل من النص", "اسم الشاعر", "عدد الأبيات"], "answer": 1}]}, {"title": "البلاغة: التشبيه، الاستعارة والكناية", "step1_html": "\n              <p><strong>الهدف:</strong> التمييز بدقة بين التشبيه (بأركانه الأربعة) والاستعارة (المكنية والتصريحية) والكناية مع بيان أثرها البلاغي.</p>\n              <ul>\n                <li><strong>التشبيه التام:</strong> المشبه + أداة التشبيه + المشبه به + وجه الشبه (مثال: العلمُ كالنورِ في الهداية).</li>\n                <li><strong>الاستعارة:</strong> تشبيه حُذف أحد طرفيه (المشبه به ← مكنية، المشبه ← تصريحية).</li>\n                <li><strong>أثرها البلاغي:</strong> تقوية المعنى وتوضيحه، التشخيص أو التجسيم، وإثارة خيال القارئ.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> اشرح الصورة البيانية: «ضحكتِ السماءُ بقطراتِ المطر».</p>\n              <p><strong>الخطوة 1:</strong> هل الضحك حقيقي للسماء؟ لا، هو تعبير مجازي.</p>\n              <p><strong>الخطوة 2:</strong> شبّه الشاعر السماء بإنسان يضحك، فذكر المشبه (السماء) وحذف المشبه به (الإنسان) وترك قرينة تدل عليه (ضحكت) ⇒ <strong>استعارة مكنية</strong>.</p>\n              <p><strong>الأثر البلاغي:</strong> تشخيص الطبيعة وبعث الحياة فيها.</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> تصنيف الاستعارة تشبيهاً بليغاً! تذكّر: في التشبيه البليغ يوجد <strong>الطرفان معاً</strong> (المشبه والمشبه به)، مثل: «العلمُ نورٌ».", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "حدّد نوع الصورة البيانية في كل جملة: 1) «الأمُّ مدرسةٌ» 2) «بكتِ الغيومُ».", "hint": "تأمل وجود الطرفين في الأولى وحذف المشبه به في الثانية.", "solution": "1) تشبيه بليغ (ذكر المشبه الأم والمشبه به مدرسة وحذفت الأداة ووجه الشبه). 2) استعارة مكنية (شبه الغيوم بالإنسان الذي يبكي).", "rule": "تشبيه بليغ = طرفان مذكوران | استعارة = طرف محذوف.", "common_error": "اعتبار «الأم مدرسة» استعارة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "اشرح الكناية في قولنا: «فلانٌ نظيفُ اليدِ» وبيّن سرّ بلاغتها.", "hint": "المعنى الحقيقي ممكن لكن المقصود معنى ملازم له.", "solution": "كناية عن صفة الأمانة والنزاهة والعفة. سر بلاغتها: الإتيان بالمعنى مصحوباً بالدليل في إيجاز وتجسيم.", "rule": "الكناية تعبير أريد به لازم معناه مع جواز إرادة المعنى الأصلي.", "common_error": "الخلط بين الكناية والاستعارة (في الكناية المعنى الحقيقي ممكن)."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "بيّن نوع الاستعارة في: «طلعَ البدرُ علينا» (في الترحيب بالرسول ﷺ) واشرحها.", "hint": "المقصود بالبدر هنا إنسان، فهل ذُكر المشبه أم المشبه به؟", "solution": "استعارة تصريحية: شبّه الرسول ﷺ بالبدر في الإشراق والهداية، فحذف المشبه وصرّح بالمشبه به (البدر).", "rule": "التصريحية يُصرَّح فيها بالمشبه به ويُحذف المشبه.", "common_error": "تسميتها استعارة مكنية."}], "quiz": [{"q": "جملة «الجنديُّ أسدٌ في الشجاعة» هي:", "options": ["تشبيه تام", "تشبيه مؤكد", "تشبيه بليغ", "استعارة مكنية"], "answer": 1}, {"q": "تسمى الاستعارة مكنية عندما يُحذف:", "options": ["المشبه", "المشبه به", "الأداة فقط", "وجه الشبه"], "answer": 1}]}, {"title": "القواعد والصرف: المشتقات (اسم الفاعل والمفعول) والممنوع من الصرف", "step1_html": "\n              <p><strong>الهدف:</strong> صياغة اسم الفاعل واسم المفعول وإعراب الممنوع من الصرف بعلامته الفرعية.</p>\n              <ul>\n                <li><strong>اسم الفاعل:</strong> من الثلاثي على وزن <span class=\"rtl-inline\">فاعِل</span> (كاتِب)، ومن غير الثلاثي بإبدال حرف المضارعة ميماً مضمومة وكسر ما قبل الآخر (<span class=\"rtl-inline\">مُجْتَهِد</span>).</li>\n                <li><strong>اسم المفعول:</strong> من الثلاثي على وزن <span class=\"rtl-inline\">مَفْعُول</span> (مَكْتُوب)، ومن غير الثلاثي ميم مضمومة وفتح ما قبل الآخر (<span class=\"rtl-inline\">مُحْتَرَم</span>).</li>\n                <li><strong>الممنوع من الصرف:</strong> اسم لا يُنوّن ويُجر بالفتحة نيابة عن الكسرة إلا إذا عُرّف بـ «ال» أو أضيف.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> أعرب كلمة «مساجدَ» في: «صلّيتُ في مساجدَ واسعةٍ» و «صلّيتُ في المساجدِ».</p>\n              <p><strong>الأولى:</strong> اسم مجرور بـ«في» وعلامة جره <strong>الفتحة نيابة عن الكسرة</strong> لأنّه ممنوع من الصرف (صيغة منتهى الجموع).</p>\n              <p><strong>الثانية:</strong> اسم مجرور بـ«في» وعلامة جره <strong>الكسرة الظاهرة</strong> لأنّه معرّف بـ «ال».</p>\n            ", "mistakes_html": "<strong>تنبيه:</strong> في غير الثلاثي، الكسر قبل الآخر لاسم الفاعل (مُكْرِم) والفتح لاسم المفعول (مُكْرَم).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "صُغ اسم الفاعل واسم المفعول من الفعلين: «عَلِمَ» و«أَتْقَنَ».", "hint": "الأول ثلاثي والثاني رباعي (مضارعه يُتْقِنُ).", "solution": "عَلِمَ ← عالِم / مَعْلُوم. أَتْقَنَ ← مُتْقِن / مُتْقَن.", "rule": "الثلاثي: فاعل/مفعول | غير الثلاثي: ميم مضمومة + كسر/فتح ما قبل الآخر.", "common_error": "صياغة اسم الفاعل من غير الثلاثي على وزن فاعل."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "استخرج الممنوع من الصرف وبيّن سبب منعه في: «سافرتُ إلى صحراءَ شاسعةٍ مع إبراهيمَ».", "hint": "ابحث عن ألف التأنيث الممدودة والعلم الأعجمي.", "solution": "«صحراءَ»: اسم مختوم بألف التأنيث الممدودة. «إبراهيمَ»: علم أعجمي زائد على ثلاثة أحرف.", "rule": "الممنوع من الصرف يُجر بالفتحة نيابة عن الكسرة.", "common_error": "تنوين العلم الأعجمي أو الاسم المختوم بألف ممدودة زائدة."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "اضبط بالشكل وأعرب «أفضلَ» في: «نلتقي في مكانٍ أفضلَ».", "hint": "«أفضل» صفة على وزن أفعل (ممنوع من الصرف) تصف نكرة مجرورة.", "solution": "أفضلَ: نعت مجرور وعلامة جره الفتحة نيابة عن الكسرة لأنّه ممنوع من الصرف (صفة على وزن أفعل).", "rule": "النعت يتبع المنعوت في الإعراب لا في نوع الحركة الفرعية.", "common_error": "جر «أفضل» بالكسرة أو جعله منصوباً."}], "quiz": [{"q": "اسم المفعول من الفعل «اِسْتَخْرَجَ» هو:", "options": ["مُسْتَخْرِج", "مُسْتَخْرَج", "خَارِج", "مَخْرُوج"], "answer": 1}, {"q": "يُجرّ الممنوع من الصرف بالكسرة الظاهرة إذا:", "options": ["كان نكرة", "عُرّف بـ «ال» أو أضيف", "كان جمعاً", "وقع فاعلاً"], "answer": 1}]}];
+const EVALS = [{"badge": "موضوع نموذجي للفصل الثاني — 1 ج م ع ت", "title": "نموذج فرض الفصل الثاني في اللغة العربية (بناء فكري + لغوي)", "body_html": "<p><strong>السند:</strong> نص في الحكمة والدعوة إلى العلم والأخلاق.<br>1) استخرج من النص قيمة تربوية وأخرى اجتماعية.<br>2) حدّد نوع الصورة البيانية في: «العلمُ مصباحُ العقولِ».<br>3) أعرب كلمة «مصابيحَ» في جملة: «اهتدينا بمصابيحَ مضيئةٍ».</p>", "solution_html": "<p>1) قيمة تربوية: طلب العلم؛ قيمة اجتماعية: التعاون ونفع الناس.<br>2) تشبيه بليغ (العلم مشبه، مصباح مشبه به).<br>3) مصابيحَ: اسم مجرور بالباء وعلامة جره الفتحة نيابة عن الكسرة لأنّه ممنوع من الصرف (صيغة منتهى الجموع).</p>"}];
+const STORAGE_KEY = "ryan_1as_t2_progress_v1";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+  updateProgress();
+}
+function toggleItem(id, val) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][id] = val;
+  saveState(st);
+}
+function updateProgress() {
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let total = 0, done = 0;
+  CHAPTERS.forEach((c, ci) => {
+    c.exercises.forEach((_, ei) => {
+      total++;
+      if (st[`ex_${ci}_${ei}`] === "done") done++;
+    });
+    total++;
+    if (st[`quiz_${ci}`]) done++;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("prog-bar").style.width = pct + "%";
+  document.getElementById("prog-text").textContent = `${done} / ${total} (${pct}%)`;
+}
+
+function renderTabs(activeIdx) {
+  const wrap = document.getElementById("chapter-tabs");
+  wrap.innerHTML = "";
+  CHAPTERS.forEach((c, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = `${idx + 1}. ${c.title}`;
+    b.onclick = () => renderChapter(idx);
+    wrap.appendChild(b);
+  });
+}
+
+function renderChapter(idx) {
+  renderTabs(idx);
+  const c = CHAPTERS[idx];
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let exHtml = c.exercises.map((ex, ei) => {
+    const key = `ex_${idx}_${ei}`;
+    const status = st[key] || "";
+    const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    return `
+      <div class="exo-card">
+        <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
+        <div class="exo-actions">
+          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
+        </div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="sol_${idx}_${ei}" class="reveal-box">
+          <strong>الحل المفصّل:</strong> ${ex.solution}
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
+          <small><strong>القاعدة:</strong> ${ex.rule} | <strong>تجنّب:</strong> ${ex.common_error}</small>
+        </div>
+      </div>`;
+  }).join("");
+
+  let quizHtml = c.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qbox_${idx}_${qi}">
+      <strong>سؤال ${qi+1}:</strong> ${q.q}
+      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
+    </div>`).join("");
+
+  document.getElementById("chapter-view").innerHTML = `
+    <section class="card">
+      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <h2 style="margin-top:0;">${c.title}</h2>
+      ${c.step1_html}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <div class="guided">${c.step2_html}</div>
+      ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 3 و 4 — أتدرب وأصحح أخطائي</span>
+      ${exHtml}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      ${quizHtml}
+    </section>`;
+}
+
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+function markEx(key, val, chIdx) {
+  toggleItem(key, val);
+  renderChapter(chIdx);
+}
+function checkQuiz(chIdx, qi, chosen, answer) {
+  const box = document.getElementById(`qbox_${chIdx}_${qi}`);
+  const opts = box.querySelectorAll(".quiz-opt");
+  opts.forEach((o, i) => {
+    o.classList.remove("correct", "wrong");
+    if (i === answer) o.classList.add("correct");
+    else if (i === chosen) o.classList.add("wrong");
+  });
+  const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
+  fb.textContent = chosen === answer ? "✅ أحسنت! إجابة صحيحة." : "❌ راجع الخطوة 1 وحاول مجدداً.";
+  toggleItem(`quiz_${chIdx}`, true);
+}
+
+function renderEvals() {
+  const wrap = document.getElementById("evals-view");
+  wrap.innerHTML = EVALS.map((ev, i) => `
+    <div class="exo-card">
+      <span class="lvl lvl-med">${ev.badge}</span>
+      <h3 style="margin:6px 0;">${ev.title}</h3>
+      <div>${ev.body_html}</div>
+      <div class="exo-actions">
+        <button class="btn btn-primary" onclick="toggleReveal('ev_sol_${i}')">👁️ أظهر التصحيح النموذجي</button>
+      </div>
+      <div id="ev_sol_${i}" class="reveal-box">${ev.solution_html}</div>
+    </div>`).join("");
+}
+
+renderChapter(0);
+renderEvals();
+updateProgress();
+</script>
+</body></html>

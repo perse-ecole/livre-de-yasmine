@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@page {
+    size: A4;
+    margin: 14mm 13mm 14mm 13mm;
+    @bottom-center {
+        content: "الكتاب الشامل لريان — 1 ج م ع ت · الفصل الثاني  |  صفحة " counter(page);
+        font-size: 8.5pt;
+        color: #444;
+        font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    }
+}
+@page :first { margin: 12mm; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.66;
+    color: #111;
+    margin: 0;
+    padding: 0;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    margin: 0 0.7mm;
+}
+.rtl-inline {
+    direction: rtl;
+    unicode-bidi: isolate;
+    display: inline-block;
+    margin: 0 0.7mm;
+}
+.formula {
+    direction: ltr;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10.2pt;
+    padding: 2.4mm 3.8mm;
+    border: 1px solid #222;
+    border-right: 4px solid #111;
+    background: #f6f6f6;
+    margin: 2.2mm 0;
+    page-break-inside: avoid;
+}
+.cover-page {
+    width: 100%;
+    height: 266mm;
+    border: 3px double #111;
+    padding: 14mm;
+    text-align: center;
+    position: relative;
+    page-break-after: always;
+}
+.cover-top { font-size: 10.5pt; font-weight: bold; margin-bottom: 10mm; }
+.cover-title {
+    font-size: 21pt;
+    font-weight: bold;
+    line-height: 1.45;
+    border-top: 2px solid #111;
+    border-bottom: 2px solid #111;
+    padding: 6mm 2mm;
+    margin: 12mm 0 6mm 0;
+}
+.cover-sub { font-size: 11.5pt; color: #222; margin-bottom: 8mm; }
+.badge {
+    display: inline-block;
+    border: 1px solid #111;
+    padding: 1.5mm 4mm;
+    margin: 1.2mm;
+    font-size: 9pt;
+    background: #f4f4f4;
+}
+.cover-summary {
+    border: 1px solid #333;
+    padding: 4.5mm 5.5mm;
+    margin: 12mm auto 0 auto;
+    width: 96%;
+    background: #fafafa;
+    font-size: 9.6pt;
+    line-height: 1.85;
+}
+.cover-info {
+    position: absolute;
+    bottom: 12mm;
+    left: 14mm;
+    right: 14mm;
+    border: 1.2px solid #111;
+    padding: 3.5mm 5mm;
+    background: #f7f7f7;
+    font-size: 9.8pt;
+    line-height: 1.8;
+}
+.page-break { page-break-before: always; }
+h1.part-title {
+    font-size: 14pt;
+    border-bottom: 2px solid #111;
+    border-right: 5px solid #111;
+    padding: 1.8mm 3.5mm;
+    margin: 0 0 3mm 0;
+    background: #f4f4f4;
+}
+body.ltr-page h1.part-title {
+    border-right: none;
+    border-left: 5px solid #111;
+}
+h2.lesson-title {
+    font-size: 12.2pt;
+    background: #f2f2f2;
+    color: #111;
+    border: 1.2px solid #111;
+    border-right: 5px solid #111;
+    padding: 2mm 3.8mm;
+    margin: 0 0 2.6mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h2.lesson-title {
+    border-right: 1.2px solid #111;
+    border-left: 5px solid #111;
+}
+h3.sec-title {
+    font-size: 10.2pt;
+    background: #f6f6f6;
+    border-right: 3px solid #333;
+    padding: 1.2mm 2.8mm;
+    margin: 2.6mm 0 1.5mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h3.sec-title {
+    border-right: none;
+    border-left: 3px solid #333;
+}
+.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+.warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
+.exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
+.corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
+    border-right: 1px solid #444;
+    border-left: 3.5px solid #222;
+}
+.lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
+table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
+table.data-table th { background: #ececec; font-weight: bold; }
+.toc-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #777; padding: 1.7mm 2mm; font-size: 9.8pt; }
+</style></head><body class="rtl">
+<div class="cover-page">
+  <div class="cover-top">الكتاب الشامل لريان — السنة الأولى ثانوي جذع مشترك علوم وتكنولوجيا (1 ج م ع ت) · الفصل الثاني</div>
+  <div class="cover-title">العلوم الإسلامية — 1 ج م ع ت<br><small style="font-size:13pt;">الفصل الثاني: دلائل قدرة الله · الكسب الحلال · شعائر الإسلام · أحكام التجويد</small></div>
+  <div class="cover-sub">الدرس الذكي (5 خطوات) + نصوص شرعية مضبوطة + مواضيع DZExams محقّقة</div>
+  <div>
+    <span class="badge">الخطوة 1: أفهم الدرس</span>
+    <span class="badge">الخطوة 2: أتعلم الطريقة</span>
+    <span class="badge">الخطوة 3: أتدرب</span>
+    <span class="badge">الخطوة 5: أختبر نفسي</span>
+  </div>
+  <div class="cover-summary">
+    <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
+    • من دلائل قدرة الله تعالى في الكون (الأنعام 95–99) وأحكام النون الساكنة<br>• الكسب الحلال (حديث أبي هريرة) وشعيرتا الصلاة والصيام<br>
+    • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
+  </div>
+  <div class="cover-info">
+    <strong>الهدف التربوي:</strong> يقرأ ريان الدرس بوضوح، يتقن الطريقة بالمثال المحلول، يتدرّج في التمارين، ثم يتحقّق من فهمه في دفتر التصحيح المنفصل.
+  </div>
+</div>
+<h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
+<div class="box">
+  <div class="toc-row"><span><strong>1. من دلائل قدرة الله تعالى في الكون (الأنعام 95–99) وأحكام النون الساكنة</strong></span><span>3 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. الكسب الحلال (حديث أبي هريرة) وشعيرتا الصلاة والصيام</strong></span><span>3 تمارين + اختبار</span></div>
+  <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
+</div>
+
+<div class="page-break"></div>
+<h2 class="lesson-title">المحور 1: من دلائل قدرة الله تعالى في الكون (الأنعام 95–99) وأحكام النون الساكنة</h2>
+<h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
+<div class="box">
+              <p><strong>الهدف:</strong> استخراج دلائل قدرة الله من سورة الأنعام (95–99) وتطبيق أحكام النون الساكنة والتنوين بدقة.</p>
+              <ul>
+                <li><strong>دلائل القدرة الإلهية:</strong> فلق الحب والنوى، إخراج الحي من الميت، فلق الإصباح، جعل الشمس والقمر حسباناً، والنجوم للاهتداء.</li>
+                <li><strong>أحكام النون الساكنة والتنوين:</strong>
+                  <br>• <strong>الإظهار الحلقي:</strong> عند (ء هـ ع ح غ خ) ← مثل: <span class="rtl-inline">مِنْ حَكِيمٍ</span>.
+                  <br>• <strong>الإدغام:</strong> عند (يرملون) بغنة (ينمو) أو بغير غنة (ل ر) ← مثل: <span class="rtl-inline">لَهُمْ مَغْفِرَةٌ / مِنْ نِعْمَةٍ</span>.
+                  <br>• <strong>الإقلاب:</strong> عند (ب) ← قلب النون ميماً مخفاة.
+                  <br>• <strong>الإخفاء الحقيقي:</strong> عند باقي الحروف (15 حرفاً) ← مثل: <span class="rtl-inline">كُنْتُمْ</span>.
+                </li>
+              </ul>
+            </div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>منهجية تحديد حكم التجويد في الامتحان:</strong></p>
+              <p><strong>الخطوة 1:</strong> ابحث عن النون الساكنة (نْ) أو التنوين (ـً ـٍ ـٌ) أو الميم الساكنة.</p>
+              <p><strong>الخطوة 2:</strong> انظر إلى <strong>الحرف الذي يليها مباشرة</strong> (ولو في الكلمة الموالية)، ثم طبّق القاعدة:</p>
+              <p>مثال من موضوع DZExams: «<span class="rtl-inline">مِنْ حَكِيمٍ</span>» ← بعد النون الساكنة جاء حرف «ح» (من حروف الحلق) ⇒ <strong>إظهار حلقي</strong>.</p>
+            </div>
+<div class="warn"><strong>تنبيه مهم:</strong> في أحكام الميم الساكنة: قبل «ب» يسمى <strong>إخفاءً شفوياً</strong> (مثل: تَرْمِيهِمْ بِحِجَارَةٍ)، وقبل «م» إدغاماً شفوياً، وقبل الباقي إظهاراً شفوياً.</div>
+<h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
+<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> اشرح الكلمتين القرآنيتين: «مُسْتَوْدَعٌ» و«يَنْعِهِ» (الواردتين في سورة الأنعام).<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 2 (متوسط 🟡):</strong> بيّن نوع الحكم التجويدي في: 1) <span class='rtl-inline'>مِنْ نِعْمَةٍ</span> 2) <span class='rtl-inline'>كُنْتُمْ</span> 3) <span class='rtl-inline'>تَرْمِيهِمْ بِحِجَارَةٍ</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 3 (متقدّم 🔴):</strong> استخرج 3 فوائد وأحكام من آيات فلق الحب والنوى (الأنعام 95–99) واربطها بمسؤولية المسلم تجاه الكون.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<h3 class="sec-title">الخطوة 5 — أختبر نفسي (اختبار سريع للمحور 1)</h3>
+<div class="box"><strong>س1:</strong> الحكم التجويدي في «مِنْ حَكِيمٍ» هو:<br><small>(A) إدغام &nbsp;|&nbsp; (B) إظهار حلقي &nbsp;|&nbsp; (C) إخفاء &nbsp;|&nbsp; (D) إقلاب</small></div>
+<div class="box"><strong>س2:</strong> عدد حروف الإظهار الحلقي هو:<br><small>(A) 4 &nbsp;|&nbsp; (B) 6 &nbsp;|&nbsp; (C) 15 &nbsp;|&nbsp; (D) 2</small></div>
+<div class="page-break"></div>
+<h2 class="lesson-title">المحور 2: الكسب الحلال (حديث أبي هريرة) وشعيرتا الصلاة والصيام</h2>
+<h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
+<div class="box">
+              <p><strong>الهدف:</strong> استيعاب أهمية الكسب الحلال وأثره في قبول الدعاء، ومعرفة أحكام الصلاة والصيام.</p>
+              <p><strong>الحديث النبوي:</strong> عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «أَيُّهَا النَّاسُ إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا...» (رواه مسلم).</p>
+              <ul>
+                <li><strong>الكسب الحلال:</strong> تحصيل الرزق بطرق مشروعة بعيدة عن الغش والربا والسرقة.</li>
+                <li><strong>أسباب إجابة الدعاء المستنبطة من الحديث:</strong> طيب المطعم والملبس، السفر، التضرع وإلحاح الدعاء («يا رب يا رب»).</li>
+                <li><strong>الصلاة والصيام:</strong> عبادتان تهذّبان النفس وتعلّمان الانضباط والتقوى والتكافل.</li>
+              </ul>
+            </div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>مثال محلول (من موضوع DZExams blJlaGFv):</strong> ما المقصود بالكسب الحلال وما أثره على الفرد والمجتمع؟</p>
+              <p><strong>الجواب النموذجي:</strong> الكسب الحلال هو المال المكتسب بالعمل المشروع دون ظلم أو غش؛ أثره على الفرد: البركة وطمأنينة القلب وقبول الدعاء؛ وعلى المجتمع: شيوع الثقة والأمان وتقليص الآفات.</p>
+            </div>
+<div class="warn"><strong>لا تنسَ:</strong> عند التعريف بالصحابي راوي الحديث اذكر اسمه الكامل بإيجاز (أبو هريرة عبد الرحمن بن صخر الدوسي)، إسلامه، ومكانته في رواية الحديث.</div>
+<h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
+<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> اذكر سببَيْن لإجابة الدعاء وسببَيْن لردّه من خلال حديث أبي هريرة رضي الله عنه.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 2 (متوسط 🟡):</strong> اذكر ثلاثة أعذار مبيحة للإفطار في شهر رمضان مع بيان الحكم المترتب على كل عذر.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 3 (متقدّم 🔴):</strong> بيّن الحكمة التربوية والاجتماعية من تشريع الصيام في حياة الشاب المسلم.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<h3 class="sec-title">الخطوة 5 — أختبر نفسي (اختبار سريع للمحور 2)</h3>
+<div class="box"><strong>س1:</strong> راوي حديث «إن الله طيب لا يقبل إلا طيباً» هو:<br><small>(A) أنس بن مالك &nbsp;|&nbsp; (B) أبو هريرة &nbsp;|&nbsp; (C) ابن عمر &nbsp;|&nbsp; (D) عائشة رضي الله عنها</small></div>
+<div class="box"><strong>س2:</strong> حكم الكبير العاجز عن الصيام عجزاً دائماً هو:<br><small>(A) القضاء لاحقاً &nbsp;|&nbsp; (B) الإفطار والفدية (إطعام مسكين) &nbsp;|&nbsp; (C) الكفارة المغلظة &nbsp;|&nbsp; (D) الصيام بالقوة</small></div>
+<div class="page-break"></div>
+<h1 class="part-title">الخطوة 5 — التقييم الشامل (فروض واختبارات الفصل الثاني)</h1>
+<h2 class="lesson-title">فرض الفصل الثاني في العلوم الإسلامية (المصدر: aTRF... / dzexams-1as-tarbia-islamia.pdf) <small>(موضوع DZExams موثّق (ثانوية قايد أحمد 2024/2025))</small></h2>
+<div class="box"><p><strong>الجزء الأول:</strong> استخراج دلائل قدرة الله من سورة الأنعام 95–99.<br><strong>الجزء الثاني:</strong> بيّن نوع الحكم التجويدي في: <span class='rtl-inline'>مِنْ نِعْمَةٍ</span>، <span class='rtl-inline'>مِنْ حَكِيمٍ</span>، <span class='rtl-inline'>عَنْ سَيِّئَاتِهِمْ</span>، <span class='rtl-inline'>كُنْتُمْ شُهَدَاءَ</span>.</p></div>
+</body></html>

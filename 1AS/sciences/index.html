@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علوم الطبيعة والحياة — 1 ج م ع ت (الفصل الثاني) — كتاب ريان 1AS</title>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #132033;
+    --muted: #52627a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --hard: #b91c1c;
+    --border: #dce4f0;
+}
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Consolas", "DejaVu Sans", monospace; background: #f1f5f9; padding: 0 5px; border-radius: 4px; }
+.rtl-inline { direction: rtl; unicode-bidi: isolate; display: inline-block; }
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #0f172a; color: #fff;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a:hover { background: rgba(255,255,255,0.18); }
+.topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
+.container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
+}
+.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero p { margin: 0 0 14px 0; color: #cbd5e1; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 9px 14px;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-light { background: #fff; color: #0f172a; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+.btn-ok { background: var(--ok); color: #fff; }
+.progress-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 20px;
+}
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
+.chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.step-badge {
+    display: inline-block; font-size: 0.82rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    margin-bottom: 8px;
+}
+.formula {
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0; overflow-x: auto;
+}
+.guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.exo-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
+}
+.lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
+.lvl-easy { background: var(--ok-soft); color: var(--ok); }
+.lvl-med { background: var(--warn-soft); color: var(--warn); }
+.lvl-hard { background: #fef2f2; color: var(--hard); }
+.exo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.reveal-box { display: none; margin-top: 10px; padding: 11px 13px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8; }
+.reveal-box.open { display: block; }
+.quiz-q { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 10px 0; }
+.quiz-opt { display: block; margin: 6px 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+.quiz-opt.wrong { background: #fef2f2; border-color: var(--hard); }
+table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; overflow-x: auto; display: block; }
+table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+table.data-table th { background: #f1f5f9; }
+@media (max-width: 640px) {
+    .hero h1 { font-size: 1.25rem; }
+    .card { padding: 14px; }
+}
+</style>
+</head>
+<body class="rtl">
+<header class="topbar">
+  <span class="brand">RYAN · 1AS TCST · 1 ج م ع ت</span>
+  <nav style="display:flex;flex-wrap:wrap;gap:6px;">
+    <a href="../index.html">🏠 بوابة ريان 1AS</a>
+    <a href="../../index.html">📚 البوابة الرئيسية</a>
+    <a href="1AS_Sciences_SNV_T2_Cours_Exercices.pdf" target="_blank">📄 PDF الدرس والتمارين</a>
+    <a href="1AS_Sciences_SNV_T2_Corriges_Evaluations.pdf" target="_blank">✅ PDF التصحيح</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>علوم الطبيعة والحياة — 1 ج م ع ت (الفصل الثاني)</h1>
+    <p>التنفس والتخمر · التركيب الضوئي وتحويل الطاقة · التحكم العصبي والهرموني — البرنامج الرسمي 1AS TCST T2 + مواضيع علوم الطبيعة والحياة TCST T2 (أرشيف DZExams)</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="1AS_Sciences_SNV_T2_Cours_Exercices.pdf" target="_blank">⬇️ تحميل كتاب الدرس والتمارين (A4 N&B)</a>
+      <a class="btn btn-light" href="1AS_Sciences_SNV_T2_Corriges_Evaluations.pdf" target="_blank">⬇️ تحميل دفتر التصحيح المنفصل</a>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
+      <span id="prog-text">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
+  </section>
+
+  <div class="chapter-tabs" id="chapter-tabs"></div>
+  <div id="chapter-view"></div>
+
+  <section class="card" id="evals-section">
+    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
+    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <div id="evals-view"></div>
+  </section>
+</main>
+
+<script>
+const SUBJECT_SLUG = "sciences";
+const CHAPTERS = [{"title": "تحويل الطاقة الكيميائية الكامنة: التنفس والتخمر", "step1_html": "\n              <p><strong>الهدف:</strong> التمييز بين ظاهرتي التنفس والتخمر من حيث الشروط، النواتج، والمردود الطاقوي.</p>\n              <div class=\"formula\">التنفس: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + طاقة كبيرة (حوالي 2840 kJ)</div>\n              <ul>\n                <li><strong>التنفس:</strong> هدم كلي لمادة الأيض (الغلوكوز) في وسط هوائي (بوجود <span class=\"ltr\">O₂</span>)، ينتج <span class=\"ltr\">CO₂</span> والماء وطاقة عالية.</li>\n                <li><strong>التخمر الكحولي (عند الخميرة):</strong> هدم جزئي في وسط لاهوائي، ينتج <span class=\"ltr\">CO₂</span> وإيثانول <span class=\"ltr\">C₂H₅OH</span> وطاقة ضعيفة (تبقى طاقة مخزّنة في الإيثانول).</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>منهجية تحليل وثيقة تجريبية (الخميرة في وسطين):</strong></p>\n              <p><strong>الخطوة 1 (الملاحظة):</strong> في الوسط الهوائي، تتكاثر الخميرة بسرعة وتستهلك الغلوكوز كلياً؛ في الوسط اللاهوائي، تتكاثر ببطء ويظهر الإيثانول.</p>\n              <p><strong>الخطوة 2 (التفسير):</strong> يرتبط النمو السريع بارتفاع الطاقة المحرّرة أثناء التنفس (هدم كلي)، بينما الهدم الجزئي في التخمر يحرّر طاقة أقل.</p>\n            ", "mistakes_html": "<strong>خطأ منهجي شائع:</strong> الخلط بين «الملاحظة/التحليل» (وصف ما تراه في المنحنى أو الجدول) و«التفسير» (لماذا حدث ذلك؟).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "قارن في جدول مختصر بين التنفس والتخمر الكحولي من حيث: وجود <span class='ltr'>O₂</span>، نوع الهدم، والنواتج.", "hint": "تذكّر أنّ التخمر يحدث في غياب <span class='ltr'>O₂</span> وينتج مادة عضوية (كحول).", "solution": "التنفس: بوجود <span class='ltr'>O₂</span>، هدم كلي، نواتجه معدنية (<span class='ltr'>CO₂ + H₂O</span>) + طاقة كبيرة. التخمر: غياب <span class='ltr'>O₂</span>، هدم جزئي، نواتجه <span class='ltr'>CO₂</span> + إيثانول + طاقة ضعيفة.", "rule": "المردود الطاقوي للتنفس أكبر بكثير من التخمر.", "common_error": "اعتبار التخمر لا ينتج غاز CO₂."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "خلال جهد عضلي عنيف ونقص <span class='ltr'>O₂</span> في العضلة، يشعر الرياضي بتعب وتشنج. سمِّ الظاهرة الحادثة والناتج المسبّب للتعب.", "hint": "العضلة تقوم بتخمر من نوع خاص في غياب الأكسجين الكافي.", "solution": "الظاهرة هي <strong>التخمر اللبني</strong> وينتج عنه تراكم <strong>حمض اللبن</strong> في العضلة مما يسبب التعب والتشنج.", "rule": "التخمر عند الخميرة كحولي، وعند العضلة لبني.", "common_error": "القول إنّ العضلة تنتج كحولاً إيثيلياً."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "نضع <span class='ltr'>180 g</span> من الغلوكوز مع خميرة في وسطين متماثلين (أ: هوائي، ب: لاهوائي). فسر لماذا تكون كتلة الخميرة المتشكّلة في (أ) أكبر بـ 10 مرات من (ب).", "hint": "اربط بين كمية الطاقة المتحررة وانقسام الخلايا.", "solution": "في الوسط (أ) يحدث تنفس (هدم كلي للغلوكوز)، فتتحرّر طاقة كبيرة تُستعمل في التكاثر السريع للخلايا؛ أمّا في (ب) فيحدث تخمر (هدم جزئي) وتبقى معظم الطاقة محبوسة في الإيثانول.", "rule": "النمو يتناسب طردياً مع الطاقة المتحررة القابلة للاستعمال.", "common_error": "نسيان ذكر أنّ الطاقة المتبقية تظل في الكحول الناتج."}], "quiz": [{"q": "الوسط اللاهوائي يعني غياب:", "options": ["CO₂", "O₂", "الماء", "الغلوكوز"], "answer": 1}, {"q": "الناتج العضوي للتخمر الكحولي هو:", "options": ["حمض اللبن", "الإيثانول", "النشاء", "اليخضور"], "answer": 1}]}, {"title": "التركيب الضوئي وتحويل الطاقة الضوئية إلى كيميائية", "step1_html": "\n              <p><strong>الهدف:</strong> فهم آلية التركيب الضوئي عند النبات الأخضر ودور اليخضور والثغور.</p>\n              <div class=\"formula\">6 CO₂ + 6 H₂O —(ضوء + يخضور)—→ C₆H₁₂O₆ + 6 O₂</div>\n              <ul>\n                <li><strong>مقر امتصاص الضوء:</strong> الصانعات الخضراء (اليخضور يمتص أساساً الإشعاعات الحمراء والزرقاء، ويعكس الخضراء).</li>\n                <li><strong>مدخل <span class=\"ltr\">CO₂</span> ومخرج <span class=\"ltr\">O₂</span>:</strong> الثغور الورقية في البشرة.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> عند تعريض نبات أخضر لإضاءة خضراء فقط، ينخفض انطلاق <span class=\"ltr\">O₂</span> بشكل حاد. فسّر ذلك.</p>\n              <p><strong>التفسير العلمي:</strong> اليخضور يعكس الضوء الأخضر ولا يمتصه، وبالتالي لا تتوفر الطاقة الضوئية اللازمة لحدوث التركيب الضوئي فينعدم أو يضعف انطلاق <span class=\"ltr\">O₂</span>.</p>\n            ", "mistakes_html": "<strong>تنبيه:</strong> النبات الأخضر يتنفس ليلاً ونهاراً، لكنه يقوم بالتركيب الضوئي نهاراً فقط (بوجود الضوء).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "ما هي الشروط الأربعة الأساسية لحدوث التركيب الضوئي؟", "hint": "مادتان معدنيتان + عامل فيزيائي + صبغة نباتية.", "solution": "الضوء، اليخضور، غاز الفحم (<span class='ltr'>CO₂</span>)، والماء والأملاح المعدنية.", "rule": "تركيب المادة العضوية يحتاج ضوءاً ويخضوراً ومواد معدنية.", "common_error": "ذكر الأكسجين كشرط بدل ناتج."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "لماذا نكشف عن النشاء في الأوراق المعرضة للضوء باستعمال ماء اليود؟", "hint": "ماذا يشكّل الغلوكوز الفائض في الورقة؟", "solution": "يتلون النشاء بالأزرق البنفسجي مع ماء اليود، مما يثبت أنّ الورقة ركّبت مادة عضوية بفضل الضوء.", "rule": "ماء اليود + نشاء ← لون أزرق بنفسجي.", "common_error": "استعمال محلول فهلنغ للكشف عن النشاء."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "كيف يؤثر ارتفاع تركيز <span class='ltr'>CO₂</span> في البيوت البلاستيكية على مردود المحاصيل؟", "hint": "<span class='ltr'>CO₂</span> هو المصدر الوحيد للكربون عند النبات.", "solution": "يُعدّ <span class='ltr'>CO₂</span> عاملاً محدّداً؛ فرفع نسبته مع إضاءة كافية يزيد من سرعة التركيب الضوئي وبالتالي يرفع إنتاج الكتلة الحيوية.", "rule": "التحكم في العوامل المناخية يرفع الإنتاج الزراعي.", "common_error": "إهمال دور الحرارة والإضاءة المرافقة."}], "quiz": [{"q": "الإشعاعات الأكثر فعالية في التركيب الضوئي هي:", "options": ["الخضراء", "الحمراء والبنفسجية/الزرقاء", "تحت الحمراء", "الصفراء فقط"], "answer": 1}, {"q": "تنفذ الغازات التنفسية واليخضورية عبر:", "options": ["الأوبار الماصة", "الثغور الورقية", "اللحاء", "الأوعية الخشبية"], "answer": 1}]}, {"title": "التحكم العصبي والهرموني في الوتيرة القلبية والتنفسية", "step1_html": "\n              <p><strong>الهدف:</strong> فهم كيف تتكيّف الوتيرة القلبية والتنفسية مع الجهد العضلي تحت إشراف الجهاز العصبي الإعاشي والهرمونات.</p>\n              <ul>\n                <li><strong>المعصّب الودي (Sympathique):</strong> يُسرّع نبض القلب (مفعول منشّط).</li>\n                <li><strong>المعصّب قرب الودي / العصب الرئوي المعدي (X):</strong> يُبطئ نبض القلب (مفعول مبطّئ).</li>\n                <li><strong>المركز البصلي (البصلة السيسائية):</strong> ينسّق الوتيرتين القلبية والتنفسية عبر الرسائل العصبية.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> عند قطع العصب الرئوي المعدي (X) عند حيوان، يرتفع نبض قلبه من 70 إلى 110 نبضة/دقيقة. ماذا تستنتج؟</p>\n              <p><strong>الاستنتاج:</strong> العصب (X) (قرب الودي) يمارس تأثيراً <strong>مبطّئاً دائماً</strong> على القلب في حالة الراحة، وبقطعه يزول هذا الكبح فترتفع الوتيرة.</p>\n            ", "mistakes_html": "<strong>لا تخلط:</strong> القلب ينبض تلقائياً (النسيج العقدي)، والأعصاب فقط <strong>تعدّل</strong> الوتيرة (تسريعاً أو تبطيئاً) ولا تنشئها.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "ما دور كل من العصب الودي والعصب قرب الودي (العصب X) في تنظيم ضربات القلب؟", "hint": "أحدهما يسرّع والآخر يبطّئ.", "solution": "العصب الودي يسرّع الوتيرة القلبية (أثناء الجهد)، بينما العصب قرب الودي (X) يبطّئ الوتيرة القلبية (أثناء الراحة).", "rule": "تنظيم القلب مزدوج ومتضاد (ودي / قرب ودي).", "common_error": "عكس دور العصبين."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "لماذا يزداد تدفق الدم والوتيرة التنفسية أثناء الركض؟", "hint": "فكّر في حاجة العضلات للغلوكوز و<span class='ltr'>O₂</span> والتخلص من <span class='ltr'>CO₂</span>.", "solution": "لتزويد العضلات النشطة بكمية أكبر من <span class='ltr'>O₂</span> والمغذيات لإنتاج الطاقة، والتخلص السريع من <span class='ltr'>CO₂</span> الفائض.", "rule": "الاستجابة القلبية والتنفسية تضمن التوازن الطاقوي للعضوية.", "common_error": "الاكتفاء بذكر الأكسجين دون طرح CO₂."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "أثناء الخوف المفاجئ، يتسارع القلب حتى قبل بذل جهد عضلي. ما المادة الهرمونية المسؤولة ومن يفرزها؟", "hint": "غدة فوق الكلية تفرز هرمون الطوارئ.", "solution": "هرمون <strong>الأدرينالين</strong> الذي تفرزه لبّ الغدة الكظرية في الدم، فيؤثر على القلب ويسرّع وتيرته.", "rule": "التنظيم الهرموني يكمّل التنظيم العصبي.", "common_error": "نسيان أنّ الهرمون ينتقل عبر الدم وليس عبر الألياف العصبية."}], "quiz": [{"q": "المركز العصبي المنظّم للوتيرة التنفسية والقلبية يقع في:", "options": ["المخيخ", "البصلة السيسائية", "النخاع الشوكي فقط", "القشرة المخية فقط"], "answer": 1}, {"q": "العصب الذي يبطّئ ضربات القلب هو:", "options": ["الودي", "قرب الودي (X)", "الوركي", "البصري"], "answer": 1}]}];
+const EVALS = [{"badge": "موضوع DZExams TCST T2 (مقتبس ومُحقّق)", "title": "وضعية إدماجية — التنفس والتخمر والتركيب الضوئي", "body_html": "<p>يقوم فلاح بزراعة الطماطم داخل بيوت بلاستيكية شتاءً مع توفير إضاءة إضافية وتغذية بـ <span class='ltr'>CO₂</span>. 1) فسّر سبب زيادة المحصول. 2) لماذا يحرص على التهوية الدائمة لتربة النبات؟</p>", "solution_html": "<p>1) الإضاءة و<span class='ltr'>CO₂</span> يرفعان وتيرة التركيب الضوئي فتزداد المادة العضوية المصنّعة. 2) التهوية توفّر <span class='ltr'>O₂</span> لجذور النبات للقيام بالتنفس الخلوي الضروري لامتصاص الأملاح المعدنية ونمو الجذور.</p>"}];
+const STORAGE_KEY = "ryan_1as_t2_progress_v1";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+  updateProgress();
+}
+function toggleItem(id, val) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][id] = val;
+  saveState(st);
+}
+function updateProgress() {
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let total = 0, done = 0;
+  CHAPTERS.forEach((c, ci) => {
+    c.exercises.forEach((_, ei) => {
+      total++;
+      if (st[`ex_${ci}_${ei}`] === "done") done++;
+    });
+    total++;
+    if (st[`quiz_${ci}`]) done++;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("prog-bar").style.width = pct + "%";
+  document.getElementById("prog-text").textContent = `${done} / ${total} (${pct}%)`;
+}
+
+function renderTabs(activeIdx) {
+  const wrap = document.getElementById("chapter-tabs");
+  wrap.innerHTML = "";
+  CHAPTERS.forEach((c, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = `${idx + 1}. ${c.title}`;
+    b.onclick = () => renderChapter(idx);
+    wrap.appendChild(b);
+  });
+}
+
+function renderChapter(idx) {
+  renderTabs(idx);
+  const c = CHAPTERS[idx];
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let exHtml = c.exercises.map((ex, ei) => {
+    const key = `ex_${idx}_${ei}`;
+    const status = st[key] || "";
+    const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    return `
+      <div class="exo-card">
+        <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
+        <div class="exo-actions">
+          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
+        </div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="sol_${idx}_${ei}" class="reveal-box">
+          <strong>الحل المفصّل:</strong> ${ex.solution}
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
+          <small><strong>القاعدة:</strong> ${ex.rule} | <strong>تجنّب:</strong> ${ex.common_error}</small>
+        </div>
+      </div>`;
+  }).join("");
+
+  let quizHtml = c.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qbox_${idx}_${qi}">
+      <strong>سؤال ${qi+1}:</strong> ${q.q}
+      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
+    </div>`).join("");
+
+  document.getElementById("chapter-view").innerHTML = `
+    <section class="card">
+      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <h2 style="margin-top:0;">${c.title}</h2>
+      ${c.step1_html}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <div class="guided">${c.step2_html}</div>
+      ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 3 و 4 — أتدرب وأصحح أخطائي</span>
+      ${exHtml}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      ${quizHtml}
+    </section>`;
+}
+
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+function markEx(key, val, chIdx) {
+  toggleItem(key, val);
+  renderChapter(chIdx);
+}
+function checkQuiz(chIdx, qi, chosen, answer) {
+  const box = document.getElementById(`qbox_${chIdx}_${qi}`);
+  const opts = box.querySelectorAll(".quiz-opt");
+  opts.forEach((o, i) => {
+    o.classList.remove("correct", "wrong");
+    if (i === answer) o.classList.add("correct");
+    else if (i === chosen) o.classList.add("wrong");
+  });
+  const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
+  fb.textContent = chosen === answer ? "✅ أحسنت! إجابة صحيحة." : "❌ راجع الخطوة 1 وحاول مجدداً.";
+  toggleItem(`quiz_${chIdx}`, true);
+}
+
+function renderEvals() {
+  const wrap = document.getElementById("evals-view");
+  wrap.innerHTML = EVALS.map((ev, i) => `
+    <div class="exo-card">
+      <span class="lvl lvl-med">${ev.badge}</span>
+      <h3 style="margin:6px 0;">${ev.title}</h3>
+      <div>${ev.body_html}</div>
+      <div class="exo-actions">
+        <button class="btn btn-primary" onclick="toggleReveal('ev_sol_${i}')">👁️ أظهر التصحيح النموذجي</button>
+      </div>
+      <div id="ev_sol_${i}" class="reveal-box">${ev.solution_html}</div>
+    </div>`).join("");
+}
+
+renderChapter(0);
+renderEvals();
+updateProgress();
+</script>
+</body></html>

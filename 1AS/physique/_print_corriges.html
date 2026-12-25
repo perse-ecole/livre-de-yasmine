@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@page {
+    size: A4;
+    margin: 14mm 13mm 14mm 13mm;
+    @bottom-center {
+        content: "الكتاب الشامل لريان — 1 ج م ع ت · الفصل الثاني  |  صفحة " counter(page);
+        font-size: 8.5pt;
+        color: #444;
+        font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    }
+}
+@page :first { margin: 12mm; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    font-family: "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.66;
+    color: #111;
+    margin: 0;
+    padding: 0;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    margin: 0 0.7mm;
+}
+.rtl-inline {
+    direction: rtl;
+    unicode-bidi: isolate;
+    display: inline-block;
+    margin: 0 0.7mm;
+}
+.formula {
+    direction: ltr;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10.2pt;
+    padding: 2.4mm 3.8mm;
+    border: 1px solid #222;
+    border-right: 4px solid #111;
+    background: #f6f6f6;
+    margin: 2.2mm 0;
+    page-break-inside: avoid;
+}
+.cover-page {
+    width: 100%;
+    height: 266mm;
+    border: 3px double #111;
+    padding: 14mm;
+    text-align: center;
+    position: relative;
+    page-break-after: always;
+}
+.cover-top { font-size: 10.5pt; font-weight: bold; margin-bottom: 10mm; }
+.cover-title {
+    font-size: 21pt;
+    font-weight: bold;
+    line-height: 1.45;
+    border-top: 2px solid #111;
+    border-bottom: 2px solid #111;
+    padding: 6mm 2mm;
+    margin: 12mm 0 6mm 0;
+}
+.cover-sub { font-size: 11.5pt; color: #222; margin-bottom: 8mm; }
+.badge {
+    display: inline-block;
+    border: 1px solid #111;
+    padding: 1.5mm 4mm;
+    margin: 1.2mm;
+    font-size: 9pt;
+    background: #f4f4f4;
+}
+.cover-summary {
+    border: 1px solid #333;
+    padding: 4.5mm 5.5mm;
+    margin: 12mm auto 0 auto;
+    width: 96%;
+    background: #fafafa;
+    font-size: 9.6pt;
+    line-height: 1.85;
+}
+.cover-info {
+    position: absolute;
+    bottom: 12mm;
+    left: 14mm;
+    right: 14mm;
+    border: 1.2px solid #111;
+    padding: 3.5mm 5mm;
+    background: #f7f7f7;
+    font-size: 9.8pt;
+    line-height: 1.8;
+}
+.page-break { page-break-before: always; }
+h1.part-title {
+    font-size: 14pt;
+    border-bottom: 2px solid #111;
+    border-right: 5px solid #111;
+    padding: 1.8mm 3.5mm;
+    margin: 0 0 3mm 0;
+    background: #f4f4f4;
+}
+body.ltr-page h1.part-title {
+    border-right: none;
+    border-left: 5px solid #111;
+}
+h2.lesson-title {
+    font-size: 12.2pt;
+    background: #f2f2f2;
+    color: #111;
+    border: 1.2px solid #111;
+    border-right: 5px solid #111;
+    padding: 2mm 3.8mm;
+    margin: 0 0 2.6mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h2.lesson-title {
+    border-right: 1.2px solid #111;
+    border-left: 5px solid #111;
+}
+h3.sec-title {
+    font-size: 10.2pt;
+    background: #f6f6f6;
+    border-right: 3px solid #333;
+    padding: 1.2mm 2.8mm;
+    margin: 2.6mm 0 1.5mm 0;
+    page-break-after: avoid;
+}
+body.ltr-page h3.sec-title {
+    border-right: none;
+    border-left: 3px solid #333;
+}
+.box { border: 1px solid #444; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #fcfcfc; page-break-inside: avoid; }
+.guided { border: 1px solid #444; border-right: 3.5px solid #222; padding: 2.3mm 3.3mm; margin: 1.7mm 0; background: #f7f7f7; page-break-inside: avoid; }
+.warn { border: 1px solid #333; border-right: 3.5px solid #555; padding: 2.1mm 3.3mm; margin: 1.7mm 0; background: #f2f2f2; page-break-inside: avoid; }
+.exo { border: 1px dashed #333; padding: 2.1mm 3.2mm; margin: 1.7mm 0; page-break-inside: avoid; }
+.corr-item { border: 1px solid #666; border-right: 3.5px solid #111; padding: 2.3mm 3.3mm; margin: 1.9mm 0; background: #fafafa; page-break-inside: avoid; }
+body.ltr-page .guided, body.ltr-page .warn, body.ltr-page .corr-item {
+    border-right: 1px solid #444;
+    border-left: 3.5px solid #222;
+}
+.lines { border-bottom: 1px dotted #888; height: 5.5mm; margin: 0.7mm 0; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9pt; page-break-inside: avoid; }
+table.data-table th, table.data-table td { border: 1px solid #222; padding: 1.4mm 2mm; text-align: center; }
+table.data-table th { background: #ececec; font-weight: bold; }
+.toc-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #777; padding: 1.7mm 2mm; font-size: 9.8pt; }
+</style></head><body class="rtl">
+<div class="cover-page">
+  <div class="cover-top">الكتاب الشامل لريان — 1 ج م ع ت · دفتر التصحيح والتقييم (منفصل)</div>
+  <div class="cover-title">العلوم الفيزيائية — السنة الأولى ثانوي (1 ج م ع ت)<br><small style="font-size:13pt;">التصحيحات المفصّلة + تذكير القواعد + حلول الفروض والاختبارات</small></div>
+  <div class="cover-sub">الخطوة 4: أصحّح أخطائي — لا يُفتح إلا بعد المحاولة!</div>
+  <div class="cover-summary">
+    <strong>إرشاد مهم لريان:</strong><br>
+    • حاول في التمرين باستعمال التلميح أولاً قبل النظر إلى الحل.<br>
+    • إذا أخطأت، اقرأ «تذكير القاعدة» و«سبب الخطأ الشائع» ثم أعد حل التمرين من جديد.
+  </div>
+  <div class="cover-info">المصدر التربوي: البرنامج الرسمي 1AS TCST T2 + مواضيع الفيزياء TCST T2 في أرشيف DZExams (منها UXlQVGRL)</div>
+</div>
+
+<h1 class="part-title">تصحيح المحور 1: القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> نعم، محصلة القوى معدومة (<span class='ltr'>ΣF⃗ = 0⃗</span>) لأنّ الحركة مستقيمة منتظمة (السرعة ثابتة قيمةً واتجاهاً).<br><small><strong>تذكير القاعدة:</strong> حركة مستقيمة منتظمة ⇔ ΣF⃗ = 0⃗. | <strong>خطأ شائع:</strong> الظن أنّ الجسم المتحرك يحتاج دائماً إلى قوة محركة صافية.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>d = 2.4 × 0.2 = 0.48 m</span>، إذن <span class='ltr'>v₁ = 0.48 / (2 × 0.04) = 6 m/s</span>.<br><small><strong>تذكير القاعدة:</strong> vᵢ = Mᵢ₋₁Mᵢ₊₁ / (2τ). | <strong>خطأ شائع:</strong> القسمة على τ=0.04 بدل 2τ=0.08.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> القوة الوحيدة هي الثقل <span class='ltr'>P⃗</span> الشاقولي نحو الأسفل. أفقياً لا توجد قوة إذن <span class='ltr'>v_x</span> ثابتة (حركة منتظمة)، وشاقولياً القوة هي <span class='ltr'>P⃗</span> إذن <span class='ltr'>v_y</span> تتزايد بانتظام.<br><small><strong>تذكير القاعدة:</strong> حركة القذيفة تجمع بين حركة أفقية منتظمة وحركة شاقولية متسارعة. | <strong>خطأ شائع:</strong> القول إنّ القوة الأفقية تدفع القذيفة بعد مغادرتها اليد.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (B) مستقيمة منتظمة أو سكون · س2: (B) m/s</div>
+<h1 class="part-title">تصحيح المحور 2: من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>M(CO₂) = 12 + 2×16 = 44 g/mol</span>. إذن <span class='ltr'>n = 22 / 44 = 0.5 mol</span>.<br><small><strong>تذكير القاعدة:</strong> n = m / M. | <strong>خطأ شائع:</strong> نسيان ضرب M(O) في 2.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>V_g = 0.25 × 22.4 = 5.6 L</span>.<br><small><strong>تذكير القاعدة:</strong> V_g = n × V_m. | <strong>خطأ شائع:</strong> القسمة بدل الضرب.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>N = 0.02 × 6.02 × 10²³ = 1.204 × 10²²</span> جزيء.<br><small><strong>تذكير القاعدة:</strong> N = n × N_A. | <strong>خطأ شائع:</strong> إهمال الأس 10²³ في النتيجة.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (A) 0.5 mol · س2: (B) g/mol</div>
+<h1 class="part-title">تصحيح المحور 3: التركيز المولي، قانون التمديد وقانون الغاز المثالي</h1>
+<div class="corr-item"><strong>حل تمرين 1:</strong> <span class='ltr'>C = n / V = 0.2 / 0.5 = 0.4 mol/L</span>.<br><small><strong>تذكير القاعدة:</strong> C = n / V (الحجم باللتر). | <strong>خطأ شائع:</strong> القسمة على 500 مباشرة فينتج 0.0004 بدل 0.4.</small></div>
+<div class="corr-item"><strong>حل تمرين 2:</strong> <span class='ltr'>F = 200 / 25 = 8</span>. إذن <span class='ltr'>C₂ = 0.8 / 8 = 0.1 mol/L</span>.<br><small><strong>تذكير القاعدة:</strong> أثناء التمديد تبقى كمية المادة محفوظة: n₁ = n₂. | <strong>خطأ شائع:</strong> الخلط بين حجم الماء المضاف والحجم الكلي النهائي V₂.</small></div>
+<div class="corr-item"><strong>حل تمرين 3:</strong> <span class='ltr'>P = (nRT)/V = (0.1 × 8.314 × 300) / (2.49 × 10⁻³) ≈ 1.0 × 10⁵ Pa</span> (حوالي <span class='ltr'>1 bar</span>).<br><small><strong>تذكير القاعدة:</strong> في PV = nRT: P بالباسكال و V بالمتر المكعب و T بالكلفن. | <strong>خطأ شائع:</strong> ترك الحجم باللتر أو الحرارة بالدرجة المئوية.</small></div>
+<div class="box"><strong>إجابات الاختبار السريع:</strong> س1: (C) تبقى ثابتة · س2: (B) 300 K</div>
+<div class="page-break"></div>
+<h1 class="part-title">تصحيح الفروض والاختبارات الشاملة (الفصل الثاني)</h1>
+<h2 class="lesson-title">تصحيح: تطبيق من مواضيع 1AS TCST T2 — تحضير وتمديد محلول</h2>
+<div class="corr-item">
+              <p>1) <span class="ltr">n = C × V = 0.2 × 0.25 = 0.05 mol</span>.<br>
+              <span class="ltr">m = n × M = 0.05 × 159.5 = 7.975 g</span>.</p>
+              <p>2) <span class="ltr">C' = C / 10 = 0.02 mol/L</span>، و <span class="ltr">V' = 10 × 10 = 100 mL</span>.</p>
+            </div>
+<h2 class="lesson-title">تصحيح: نموذج اختبار الفصل الثاني في الفيزياء (ميكانيك + كيمياء)</h2>
+<div class="corr-item">
+              <p><strong>الجزء 1:</strong> القوى المؤثرة (الثقل ورد الفعل) متعاكستان ومجموعهما معدوم، إذن حركته <strong>مستقيمة منتظمة</strong> حسب مبدأ العطالة.</p>
+              <p><strong>الجزء 2:</strong> <span class="ltr">n = 4.48 / 22.4 = 0.2 mol</span>، و <span class="ltr">m = 0.2 × 16 = 3.2 g</span>.</p>
+            </div>
+</body></html>

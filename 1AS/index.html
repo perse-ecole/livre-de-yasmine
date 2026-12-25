@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LE GRAND LIVRE DE RYAN — 1AS TCST — 1 ج م ع ت</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent2: #0f766e;
+    --border: #dce4f0;
+  }
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 13px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar a {
+    color: #e2e8f0;
+    text-decoration: none;
+    background: rgba(255,255,255,0.1);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .topbar a:hover { background: rgba(255,255,255,0.2); }
+  .wrap { max-width: 1120px; margin: 24px auto 60px auto; padding: 0 16px; }
+  .hero {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    border-radius: 18px;
+    padding: 26px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(15,23,42,0.14);
+  }
+  .hero h1 { margin: 0 0 8px 0; font-size: 1.7rem; }
+  .hero p { margin: 0 0 14px 0; color: #cbd5e1; max-width: 780px; }
+  .trim-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .trim-btn {
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .trim-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .method-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .m-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.88rem;
+  }
+  .m-step strong { display: block; color: var(--accent); margin-bottom: 3px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  .subj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .subj-card h2 { margin: 4px 0 6px 0; font-size: 1.18rem; }
+  .subj-card p { margin: 0 0 12px 0; color: var(--muted); font-size: 0.92rem; }
+  .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: var(--accent);
+  }
+  .tag-orig { background: #ecfdf5; color: #047857; }
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-sub { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+  .prog-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .bar-bg { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+  .bar-fill { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width .3s; }
+  .note-box {
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div><strong>LE GRAND LIVRE DE RYAN · 1AS TCST · 1 ج م ع ت</strong></div>
+  <nav style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="../sources_dzexams/1AS_lycee/TRACE_SOURCES_1AS.md" target="_blank">📋 جرد المصادر (106 PDF)</a>
+    <a href="../index.html">👧 العودة إلى فضاء ياسمين (1AP–5AP)</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>الكتاب الشامل لريان — السنة الأولى ثانوي علوم وتكنولوجيا (1 ج م ع ت)</h1>
+    <p>نظام دراسي ذكي مستقل: كل درس مبني على 5 خطوات واضحة (أفهم الدرس ← أتعلم الطريقة ← أتدرب ← أصحح أخطائي ← أختبر نفسي)، مع وضع رقمي تفاعلي ومطبوعات A4 اقتصادية.</p>
+    <div class="trim-tabs">
+      <button class="trim-btn" onclick="selectTrim('t1')">الفصل الأول (قريباً)</button>
+      <button class="trim-btn active" onclick="selectTrim('t2')">الفصل الثاني — الأولوية الحالية ✅</button>
+      <button class="trim-btn" onclick="selectTrim('t3')">الفصل الثالث (قريباً)</button>
+    </div>
+  </section>
+
+  <section class="prog-wrap">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <strong>📊 التقدّم العام لريان في الفصل الثاني (جميع المواد)</strong>
+      <span id="global-prog-label">0%</span>
+    </div>
+    <div class="bar-bg"><div id="global-prog-bar" class="bar-fill"></div></div>
+  </section>
+
+  <section class="method-bar">
+    <div class="m-step"><strong>1. أفهم الدرس</strong>الهدف، الشرح المبسط، القواعد والأمثلة</div>
+    <div class="m-step"><strong>2. أتعلم الطريقة</strong>مثال محلول خطوة بخطوة + أخطاء شائعة</div>
+    <div class="m-step"><strong>3. أتدرب</strong>سهل ← متوسط ← متقدّم + تلميح قبل الحل</div>
+    <div class="m-step"><strong>4. أصحح أخطائي</strong>حل مفصل منفصل + تذكير القاعدة</div>
+    <div class="m-step"><strong>5. أختبر نفسي</strong>اختبار تفاعلي + فروض واختبارات DZExams</div>
+  </section>
+
+  <div id="trim-notice" style="display:none;margin-bottom:16px;padding:14px;border-radius:12px;background:#fffbeb;border:1px solid #f59e0b;color:#92400e;"></div>
+
+  <section class="grid" id="subjects-grid"></section>
+
+  <section class="note-box">
+    <strong>التوثيق والفرز العلمي للأرشيف (106 ملف PDF):</strong>
+    تم فحص وفرز كل ملفات الأرشيف إلى مجلدات مستقلة في <code>sources_dzexams/1AS_lycee/</code>: استبعاد مواضيع الآداب (<code>_hors_filiere</code>: 26 ملفاً، منها مواضيع الفيزياء البصرية والضغط الجوي الخاصة بالآداب) ومواضيع الفصول الأخرى (<code>_hors_trimestre</code>: 11 ملفاً). تم دمج نموذج <strong>T2-C1 V3.2 (الدوال الناطقة)</strong> في مادة الرياضيات، وبناء دروس أصلية متوافقة مع المنهج الجزائري للفرنسية والإنجليزية (لعدم وجود ملفات لهما في الأرشيف).
+  </section>
+</main>
+
+<script>
+const SUBJECTS = [
+  {
+    slug: "maths",
+    title: "الرياضيات (Maths)",
+    badge: "3 محاور · 9 تمارين · DZExams + T2-C1 V3.2",
+    desc: "عموميات على الدوال والشفعية، الدوال الناطقة وجدول الإشارة، الأشعة والمعالم ومعادلة المستقيم.",
+    pdfCours: "maths/1AS_Maths_T2_Cours_Exercices.pdf",
+    pdfCorr: "maths/1AS_Maths_T2_Corriges_Evaluations.pdf",
+    totalItems: 12
+  },
+  {
+    slug: "physique",
+    title: "العلوم الفيزيائية (Physique)",
+    badge: "3 محاور · 9 تمارين · ميكانيك + كيمياء",
+    desc: "القوة والحركات ومبدأ العطالة، كمية المادة (المول)، التركيز المولي والتمديد والغاز المثالي.",
+    pdfCours: "physique/1AS_Physique_T2_Cours_Exercices.pdf",
+    pdfCorr: "physique/1AS_Physique_T2_Corriges_Evaluations.pdf",
+    totalItems: 12
+  },
+  {
+    slug: "sciences",
+    title: "علوم الطبيعة والحياة (SNV)",
+    badge: "3 محاور · 9 تمارين · منهجية علمية",
+    desc: "التنفس والتخمر وإنتاج الطاقة، التركيب الضوئي، والتحكم العصبي والهرموني في الوتيرة القلبية.",
+    pdfCours: "sciences/1AS_Sciences_SNV_T2_Cours_Exercices.pdf",
+    pdfCorr: "sciences/1AS_Sciences_SNV_T2_Corriges_Evaluations.pdf",
+    totalItems: 12
+  },
+  {
+    slug: "arabe",
+    title: "اللغة العربية وآدابها (Arabe)",
+    badge: "3 محاور · 9 تمارين · أدب وبلاغة وقواعد",
+    desc: "شعر صدر الإسلام، التشبيه والاستعارة والكناية، اسم الفاعل والمفعول والممنوع من الصرف.",
+    pdfCours: "arabe/1AS_Arabe_T2_Cours_Exercices.pdf",
+    pdfCorr: "arabe/1AS_Arabe_T2_Corriges_Evaluations.pdf",
+    totalItems: 12
+  },
+  {
+    slug: "islamia",
+    title: "العلوم الإسلامية (Islamia)",
+    badge: "محوران · 6 تمارين · DZExams موثّق",
+    desc: "دلائل قدرة الله (الأنعام 95–99)، أحكام النون الساكنة، حديث الكسب الحلال، الصلاة والصيام.",
+    pdfCours: "islamia/1AS_Islamia_T2_Cours_Exercices.pdf",
+    pdfCorr: "islamia/1AS_Islamia_T2_Corriges_Evaluations.pdf",
+    totalItems: 8
+  },
+  {
+    slug: "francais",
+    title: "اللغة الفرنسية (Français)",
+    badge: "تدريب أصيل موافق للمنهاج الجزائري",
+    orig: true,
+    desc: "Le texte explicatif, les procédés explicatifs, l'objectivité, la voix passive, cause & conséquence.",
+    pdfCours: "francais/1AS_Francais_T2_Cours_Exercices.pdf",
+    pdfCorr: "francais/1AS_Francais_T2_Corriges_Evaluations.pdf",
+    totalItems: 8
+  },
+  {
+    slug: "anglais",
+    title: "اللغة الإنجليزية (English)",
+    badge: "تدريب أصيل موافق للمنهاج الجزائري",
+    orig: true,
+    desc: "Our Findings Show (Reported Speech) & Back to Nature (Conditionals Type 0 & 1, Environment).",
+    pdfCours: "anglais/1AS_Anglais_T2_Cours_Exercices.pdf",
+    pdfCorr: "anglais/1AS_Anglais_T2_Corriges_Evaluations.pdf",
+    totalItems: 8
+  }
+];
+
+function renderSubjects() {
+  const grid = document.getElementById("subjects-grid");
+  const st = JSON.parse(localStorage.getItem("ryan_1as_t2_progress_v1") || "{}");
+  let gDone = 0, gTotal = 0;
+
+  grid.innerHTML = SUBJECTS.map(s => {
+    const subState = st[s.slug] || {};
+    const done = Object.entries(subState).filter(([k, v]) => v === "done" || v === true).length;
+    gDone += done;
+    gTotal += s.totalItems;
+    const pct = Math.round((done / s.totalItems) * 100);
+    return `
+      <article class="subj-card">
+        <div>
+          <span class="tag ${s.orig ? 'tag-orig' : ''}">${s.badge}</span>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          <small style="color:#0f766e;font-weight:700;">التقدّم: ${done}/${s.totalItems} (${pct}%)</small>
+        </div>
+        <div class="actions">
+          <a class="btn btn-main" href="${s.slug}/index.html">🚀 افتح الدرس التفاعلي (5 خطوات)</a>
+          <a class="btn btn-sub" href="${s.pdfCours}" target="_blank">📄 PDF الدرس والتمارين (A4)</a>
+          <a class="btn btn-sub" href="${s.pdfCorr}" target="_blank">✅ PDF التصحيح والاختبارات</a>
+        </div>
+      </article>`;
+  }).join("");
+
+  const gPct = gTotal ? Math.round((gDone / gTotal) * 100) : 0;
+  document.getElementById("global-prog-bar").style.width = gPct + "%";
+  document.getElementById("global-prog-label").textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+}
+
+function selectTrim(t) {
+  document.querySelectorAll(".trim-btn").forEach((b, i) => {
+    b.classList.toggle("active", (t === "t1" && i === 0) || (t === "t2" && i === 1) || (t === "t3" && i === 2));
+  });
+  const notice = document.getElementById("trim-notice");
+  if (t === "t2") {
+    notice.style.display = "none";
+  } else {
+    notice.style.display = "block";
+    notice.textContent = "هيكل البوابة جاهز لاستقبال الفصل الأول والفصل الثالث لاحقاً دون خلط المحتويات. الأولوية الحالية مُفعّلة للفصل الثاني.";
+  }
+}
+
+renderSubjects();
+</script>
+</body>
+</html>

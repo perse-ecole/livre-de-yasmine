@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العلوم الفيزيائية — 1 ج م ع ت (الفصل الثاني) — كتاب ريان 1AS</title>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #132033;
+    --muted: #52627a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --hard: #b91c1c;
+    --border: #dce4f0;
+}
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Consolas", "DejaVu Sans", monospace; background: #f1f5f9; padding: 0 5px; border-radius: 4px; }
+.rtl-inline { direction: rtl; unicode-bidi: isolate; display: inline-block; }
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #0f172a; color: #fff;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a:hover { background: rgba(255,255,255,0.18); }
+.topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
+.container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
+}
+.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero p { margin: 0 0 14px 0; color: #cbd5e1; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 9px 14px;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-light { background: #fff; color: #0f172a; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+.btn-ok { background: var(--ok); color: #fff; }
+.progress-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 20px;
+}
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
+.chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.step-badge {
+    display: inline-block; font-size: 0.82rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    margin-bottom: 8px;
+}
+.formula {
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0; overflow-x: auto;
+}
+.guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.exo-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
+}
+.lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
+.lvl-easy { background: var(--ok-soft); color: var(--ok); }
+.lvl-med { background: var(--warn-soft); color: var(--warn); }
+.lvl-hard { background: #fef2f2; color: var(--hard); }
+.exo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.reveal-box { display: none; margin-top: 10px; padding: 11px 13px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8; }
+.reveal-box.open { display: block; }
+.quiz-q { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 10px 0; }
+.quiz-opt { display: block; margin: 6px 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+.quiz-opt.wrong { background: #fef2f2; border-color: var(--hard); }
+table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; overflow-x: auto; display: block; }
+table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+table.data-table th { background: #f1f5f9; }
+@media (max-width: 640px) {
+    .hero h1 { font-size: 1.25rem; }
+    .card { padding: 14px; }
+}
+</style>
+</head>
+<body class="rtl">
+<header class="topbar">
+  <span class="brand">RYAN · 1AS TCST · 1 ج م ع ت</span>
+  <nav style="display:flex;flex-wrap:wrap;gap:6px;">
+    <a href="../index.html">🏠 بوابة ريان 1AS</a>
+    <a href="../../index.html">📚 البوابة الرئيسية</a>
+    <a href="1AS_Physique_T2_Cours_Exercices.pdf" target="_blank">📄 PDF الدرس والتمارين</a>
+    <a href="1AS_Physique_T2_Corriges_Evaluations.pdf" target="_blank">✅ PDF التصحيح</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>العلوم الفيزيائية — 1 ج م ع ت (الفصل الثاني)</h1>
+    <p>الميكانيك (القوة والحركة ومبدأ العطالة) + الكيمياء (المول، التركيز المولي، التمديد والغاز المثالي) — البرنامج الرسمي 1AS TCST T2 + مواضيع الفيزياء TCST T2 في أرشيف DZExams (منها UXlQVGRL)</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="1AS_Physique_T2_Cours_Exercices.pdf" target="_blank">⬇️ تحميل كتاب الدرس والتمارين (A4 N&B)</a>
+      <a class="btn btn-light" href="1AS_Physique_T2_Corriges_Evaluations.pdf" target="_blank">⬇️ تحميل دفتر التصحيح المنفصل</a>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
+      <span id="prog-text">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
+  </section>
+
+  <div class="chapter-tabs" id="chapter-tabs"></div>
+  <div id="chapter-view"></div>
+
+  <section class="card" id="evals-section">
+    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
+    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <div id="evals-view"></div>
+  </section>
+</main>
+
+<script>
+const SUBJECT_SLUG = "physique";
+const CHAPTERS = [{"title": "القوة والحركات المستقيمة والمنحنية (مبدأ العطالة)", "step1_html": "\n              <p><strong>الهدف:</strong> فهم العلاقة بين تغيّر شعاع السرعة <span class=\"ltr\">Δv⃗</span> ومجموع القوى الخارجية المطبّقة <span class=\"ltr\">F⃗</span>، وتطبيق مبدأ العطالة.</p>\n              <div class=\"formula\">Δv⃗(Mᵢ) = v⃗(Mᵢ₊₁) − v⃗(Mᵢ₋₁) &nbsp;|&nbsp; ΣF⃗ = 0⃗ ⇔ سكون أو حركة مستقيمة منتظمة</div>\n              <ul>\n                <li><strong>مبدأ العطالة:</strong> يحافظ كل جسم على سكونه أو حركته المستقيمة المنتظمة ما لم تتدخل قوة لتغيير حالته الحركية.</li>\n                <li><strong>خصائص القوة <span class=\"ltr\">F⃗</span>:</strong> لها نفس حامل واتجاه شعاع تغير السرعة <span class=\"ltr\">Δv⃗</span>.</li>\n                <li>في الحركة الدائرية المنتظمة: قيمة السرعة ثابتة لكن اتجاهها يتغير، إذن <span class=\"ltr\">Δv⃗ ≠ 0⃗</span> والقوة موجّهة نحو المركز (قوة جاذبة مركزية).</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> في تسجيل متعاقب لحركة مستقيمة بـ <span class=\"ltr\">τ = 0.1 s</span>، قسنا المسافات: <span class=\"ltr\">M₁M₃ = 4 cm</span> و <span class=\"ltr\">M₃M₅ = 8 cm</span> بسلم <span class=\"ltr\">1 cm ↔ 0.5 m</span>. احسب <span class=\"ltr\">v₂</span> و <span class=\"ltr\">v₄</span> واستنتج طبيعة الحركة.</p>\n              <p><strong>الخطوة 1:</strong> <span class=\"ltr\">v₂ = M₁M₃(حقيقي) / (2τ) = (4 × 0.5) / 0.2 = 10 m/s</span>.</p>\n              <p><strong>الخطوة 2:</strong> <span class=\"ltr\">v₄ = M₃M₅(حقيقي) / (2τ) = (8 × 0.5) / 0.2 = 20 m/s</span>.</p>\n              <p><strong>النتيجة:</strong> السرعة تتزايد بانتظام على مسار مستقيم ⇒ حركة مستقيمة متسارعة بانتظام، وتخضع لقوة ثابتة في جهة الحركة.</p>\n            ", "mistakes_html": "<strong>أخطاء شائعة:</strong> نسيان ضرب المسافة المقاسة في سلم الرسم، أو القسمة على <span class='ltr'>τ</span> بدل <span class='ltr'>2τ</span> عند حساب السرعة اللحظية <span class='ltr'>vᵢ</span>.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "تتحرك سيارة على طريق أفقي مستقيم بسرعة ثابتة <span class='ltr'>72 km/h</span>. هل محصلة القوى المؤثرة عليها معدومة؟ علّل.", "hint": "استعمل نص مبدأ العطالة.", "solution": "نعم، محصلة القوى معدومة (<span class='ltr'>ΣF⃗ = 0⃗</span>) لأنّ الحركة مستقيمة منتظمة (السرعة ثابتة قيمةً واتجاهاً).", "rule": "حركة مستقيمة منتظمة ⇔ ΣF⃗ = 0⃗.", "common_error": "الظن أنّ الجسم المتحرك يحتاج دائماً إلى قوة محركة صافية."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "أعطى تصوير متعاقب (<span class='ltr'>τ = 0.04 s</span>، السلم <span class='ltr'>1 cm → 0.2 m</span>): <span class='ltr'>M₀M₂ = 2.4 cm</span>. احسب <span class='ltr'>v₁</span> بوحدة <span class='ltr'>m/s</span>.", "hint": "حوّل <span class='ltr'>M₀M₂</span> إلى المتر بالسلم أولاً، ثم اقسم على <span class='ltr'>2τ = 0.08 s</span>.", "solution": "<span class='ltr'>d = 2.4 × 0.2 = 0.48 m</span>، إذن <span class='ltr'>v₁ = 0.48 / (2 × 0.04) = 6 m/s</span>.", "rule": "vᵢ = Mᵢ₋₁Mᵢ₊₁ / (2τ).", "common_error": "القسمة على τ=0.04 بدل 2τ=0.08."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "في حركة قذيفة أُطلقت أفقياً من ارتفاع معيّن (مع إهمال مقاومة الهواء)، قارن بين المركبة الأفقية <span class='ltr'>v_x</span> والمركبة الشاقولية <span class='ltr'>v_y</span> للسرعة.", "hint": "ما هي القوة الوحيدة المؤثرة على القذيفة؟ وما اتجاهها؟", "solution": "القوة الوحيدة هي الثقل <span class='ltr'>P⃗</span> الشاقولي نحو الأسفل. أفقياً لا توجد قوة إذن <span class='ltr'>v_x</span> ثابتة (حركة منتظمة)، وشاقولياً القوة هي <span class='ltr'>P⃗</span> إذن <span class='ltr'>v_y</span> تتزايد بانتظام.", "rule": "حركة القذيفة تجمع بين حركة أفقية منتظمة وحركة شاقولية متسارعة.", "common_error": "القول إنّ القوة الأفقية تدفع القذيفة بعد مغادرتها اليد."}], "quiz": [{"q": "إذا كانت <span class='ltr'>Δv⃗ = 0⃗</span> فإنّ طبيعة الحركة هي:", "options": ["دائرية منتظمة", "مستقيمة منتظمة أو سكون", "متباطئة", "منحنية"], "answer": 1}, {"q": "وحدة السرعة في الجملة الدولية هي:", "options": ["km/h", "m/s", "cm/s", "N"], "answer": 1}]}, {"title": "من المجهري إلى العياني: كمية المادة (المول) والكتلة المولية", "step1_html": "\n              <p><strong>الهدف:</strong> حساب الكتلة المولية الجزيئية <span class=\"ltr\">M</span> وكمية المادة <span class=\"ltr\">n</span> لمادة صلبة أو سائلة أو غازية.</p>\n              <div class=\"formula\">n = m / M &nbsp;|&nbsp; n = N / N_A &nbsp;|&nbsp; n = V_g / V_m</div>\n              <ul>\n                <li><strong><span class=\"ltr\">n</span>:</strong> كمية المادة بالمول (<span class=\"ltr\">mol</span>).</li>\n                <li><strong><span class=\"ltr\">N_A = 6.02 × 10²³ mol⁻¹</span>:</strong> عدد أفوغادرو.</li>\n                <li><strong>الحجم المولي في الشروط النظامية:</strong> <span class=\"ltr\">V_m = 22.4 L/mol</span>.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> احسب كمية المادة الموجودة في <span class=\"ltr\">m = 9 g</span> من الماء <span class=\"ltr\">H₂O</span>، علماً أنّ <span class=\"ltr\">M(H)=1 g/mol</span> و <span class=\"ltr\">M(O)=16 g/mol</span>.</p>\n              <p><strong>الخطوة 1 (الكتلة المولية):</strong> <span class=\"ltr\">M(H₂O) = 2×1 + 16 = 18 g/mol</span>.</p>\n              <p><strong>الخطوة 2 (كمية المادة):</strong> <span class=\"ltr\">n = m / M = 9 / 18 = 0.5 mol</span>.</p>\n            ", "mistakes_html": "<strong>تذكير بالوحدات:</strong> يجب أن تكون <span class='ltr'>m</span> بالغرام (<span class='ltr'>g</span>) و <span class='ltr'>M</span> بـ <span class='ltr'>g/mol</span>.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "احسب الكتلة المولية لثنائي أكسيد الكربون <span class='ltr'>CO₂</span> وكمية المادة في <span class='ltr'>22 g</span> منه. (<span class='ltr'>C=12, O=16</span>)", "hint": "<span class='ltr'>M(CO₂) = M(C) + 2M(O)</span>.", "solution": "<span class='ltr'>M(CO₂) = 12 + 2×16 = 44 g/mol</span>. إذن <span class='ltr'>n = 22 / 44 = 0.5 mol</span>.", "rule": "n = m / M.", "common_error": "نسيان ضرب M(O) في 2."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ما حجم غاز <span class='ltr'>O₂</span> اللازم للحصول على <span class='ltr'>0.25 mol</span> في الشروط النظامية (<span class='ltr'>V_m = 22.4 L/mol</span>)؟", "hint": "<span class='ltr'>V_g = n × V_m</span>.", "solution": "<span class='ltr'>V_g = 0.25 × 22.4 = 5.6 L</span>.", "rule": "V_g = n × V_m.", "common_error": "القسمة بدل الضرب."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "كم عدد جزيئات السكروز الموجودة في عيّنة كمية مادتها <span class='ltr'>n = 0.02 mol</span>؟", "hint": "<span class='ltr'>N = n × N_A</span> حيث <span class='ltr'>N_A = 6.02 × 10²³</span>.", "solution": "<span class='ltr'>N = 0.02 × 6.02 × 10²³ = 1.204 × 10²²</span> جزيء.", "rule": "N = n × N_A.", "common_error": "إهمال الأس 10²³ في النتيجة."}], "quiz": [{"q": "كمية المادة في <span class='ltr'>11.2 L</span> من غاز في الشروط النظامية تساوي:", "options": ["0.5 mol", "2 mol", "1 mol", "0.25 mol"], "answer": 0}, {"q": "وحدة الكتلة المولية هي:", "options": ["mol/g", "g/mol", "mol/L", "g/L"], "answer": 1}]}, {"title": "التركيز المولي، قانون التمديد وقانون الغاز المثالي", "step1_html": "\n              <p><strong>الهدف:</strong> تحضير محلول مائي انطلاقاً من مادة صلبة أو بتمديد محلول أمّ، وتطبيق قانون الغاز المثالي.</p>\n              <div class=\"formula\">C = n / V = m / (M · V) &nbsp;|&nbsp; C₁ · V₁ = C₂ · V₂ &nbsp;|&nbsp; P · V = n · R · T</div>\n              <ul>\n                <li><strong>معامل التمديد <span class=\"ltr\">F</span>:</strong> <span class=\"ltr\">F = C₁ / C₂ = V₂ / V₁ > 1</span>.</li>\n                <li>في قانون الغاز المثالي: <span class=\"ltr\">T(K) = θ(°C) + 273.15</span>، و <span class=\"ltr\">V</span> بـ <span class=\"ltr\">m³</span> و <span class=\"ltr\">P</span> بـ <span class=\"ltr\">Pa</span>.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> نريد تحضير <span class=\"ltr\">V₂ = 100 mL</span> من محلول تركيزه <span class=\"ltr\">C₂ = 0.1 mol/L</span> انطلاقاً من محلول أمّ <span class=\"ltr\">C₁ = 0.5 mol/L</span>. احسب الحجم <span class=\"ltr\">V₁</span> الواجب أخذه.</p>\n              <p><strong>الحل:</strong> حسب قانون التمديد <span class=\"ltr\">C₁V₁ = C₂V₂</span> (كمية المادة محفوظة):</p>\n              <p><span class=\"ltr\">V₁ = (C₂ × V₂) / C₁ = (0.1 × 100) / 0.5 = 20 mL</span>.</p>\n              <p><strong>البروتوكول:</strong> نأخذ <span class=\"ltr\">20 mL</span> بماصّة عيارية ونضعها في حوجلة عيارية <span class=\"ltr\">100 mL</span> ثم نكمل بالماء المقطر حتى خط العيار.</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> نسيان تحويل الحجم إلى اللتر (<span class='ltr'>L</span>) عند حساب <span class='ltr'>n = C × V</span>!", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "نُذيب <span class='ltr'>0.2 mol</span> من <span class='ltr'>NaCl</span> في الماء للحصول على <span class='ltr'>500 mL</span> من المحلول. احسب التركيز المولي <span class='ltr'>C</span>.", "hint": "حوّل <span class='ltr'>500 mL = 0.5 L</span> أولاً.", "solution": "<span class='ltr'>C = n / V = 0.2 / 0.5 = 0.4 mol/L</span>.", "rule": "C = n / V (الحجم باللتر).", "common_error": "القسمة على 500 مباشرة فينتج 0.0004 بدل 0.4."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "مدّدنا <span class='ltr'>25 mL</span> من محلول <span class='ltr'>C₁ = 0.8 mol/L</span> بإضافة الماء المقطر ليصبح الحجم الكلي <span class='ltr'>200 mL</span>. احسب <span class='ltr'>C₂</span> ومعامل التمديد <span class='ltr'>F</span>.", "hint": "<span class='ltr'>F = V₂ / V₁</span> و <span class='ltr'>C₂ = C₁ / F</span>.", "solution": "<span class='ltr'>F = 200 / 25 = 8</span>. إذن <span class='ltr'>C₂ = 0.8 / 8 = 0.1 mol/L</span>.", "rule": "أثناء التمديد تبقى كمية المادة محفوظة: n₁ = n₂.", "common_error": "الخلط بين حجم الماء المضاف والحجم الكلي النهائي V₂."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "نضع <span class='ltr'>0.1 mol</span> من غاز في وعاء حجمه <span class='ltr'>V = 2.49 L</span> عند درجة حرارة <span class='ltr'>27 °C</span>. احسب الضغط <span class='ltr'>P</span> (<span class='ltr'>R = 8.314 SI</span>).", "hint": "حوّل <span class='ltr'>V = 2.49 × 10⁻³ m³</span> و <span class='ltr'>T = 27 + 273 = 300 K</span>.", "solution": "<span class='ltr'>P = (nRT)/V = (0.1 × 8.314 × 300) / (2.49 × 10⁻³) ≈ 1.0 × 10⁵ Pa</span> (حوالي <span class='ltr'>1 bar</span>).", "rule": "في PV = nRT: P بالباسكال و V بالمتر المكعب و T بالكلفن.", "common_error": "ترك الحجم باللتر أو الحرارة بالدرجة المئوية."}], "quiz": [{"q": "عند تمديد محلول مائي فإنّ كمية المادة للمذاب:", "options": ["تزداد", "تنقص", "تبقى ثابتة", "تنعدم"], "answer": 2}, {"q": "درجة الحرارة <span class='ltr'>27 °C</span> تساوي بالكلفن:", "options": ["246 K", "300 K", "273 K", "327 K"], "answer": 1}]}];
+const EVALS = [{"badge": "موضوع DZExams موثّق — التركيز المولي (UXlQVGRL.pdf)", "title": "تطبيق من مواضيع 1AS TCST T2 — تحضير وتمديد محلول", "body_html": "\n              <p>نريد تحضير محلول مائي لكبريتات النحاس <span class=\"ltr\">CuSO₄</span> حجمه <span class=\"ltr\">V = 250 mL</span> وتركيزه المولي <span class=\"ltr\">C = 0.2 mol/L</span> انطلاقاً من البلورات الصلبة (<span class=\"ltr\">M = 159.5 g/mol</span>).</p>\n              <p>1) احسب كمية المادة <span class=\"ltr\">n</span> اللازمة ثم الكتلة <span class=\"ltr\">m</span> الواجب وزنها.<br>\n              2) نأخذ <span class=\"ltr\">10 mL</span> من هذا المحلول ونمدّدها 10 مرات. احسب التركيز الجديد <span class=\"ltr\">C'</span> والحجم النهائي <span class=\"ltr\">V'</span>.</p>\n            ", "solution_html": "\n              <p>1) <span class=\"ltr\">n = C × V = 0.2 × 0.25 = 0.05 mol</span>.<br>\n              <span class=\"ltr\">m = n × M = 0.05 × 159.5 = 7.975 g</span>.</p>\n              <p>2) <span class=\"ltr\">C' = C / 10 = 0.02 mol/L</span>، و <span class=\"ltr\">V' = 10 × 10 = 100 mL</span>.</p>\n            "}, {"badge": "فرض نموذجي شامل — تدريب الفصل الثاني", "title": "نموذج اختبار الفصل الثاني في الفيزياء (ميكانيك + كيمياء)", "body_html": "\n              <p><strong>الجزء 1 (الميكانيك):</strong> يتحرك جسم على مستوى أفقي أملس بعد دفعه. ما طبيعة حركته بعد زوال الدفع؟ علّل بمبدأ العطالة.</p>\n              <p><strong>الجزء 2 (الكيمياء):</strong> أحسب كمية المادة في <span class=\"ltr\">4.48 L</span> من غاز الميثان <span class=\"ltr\">CH₄</span> في الشروط النظامية، ثم استنتج كتلته (<span class=\"ltr\">M(CH₄) = 16 g/mol</span>).</p>\n            ", "solution_html": "\n              <p><strong>الجزء 1:</strong> القوى المؤثرة (الثقل ورد الفعل) متعاكستان ومجموعهما معدوم، إذن حركته <strong>مستقيمة منتظمة</strong> حسب مبدأ العطالة.</p>\n              <p><strong>الجزء 2:</strong> <span class=\"ltr\">n = 4.48 / 22.4 = 0.2 mol</span>، و <span class=\"ltr\">m = 0.2 × 16 = 3.2 g</span>.</p>\n            "}];
+const STORAGE_KEY = "ryan_1as_t2_progress_v1";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+  updateProgress();
+}
+function toggleItem(id, val) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][id] = val;
+  saveState(st);
+}
+function updateProgress() {
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let total = 0, done = 0;
+  CHAPTERS.forEach((c, ci) => {
+    c.exercises.forEach((_, ei) => {
+      total++;
+      if (st[`ex_${ci}_${ei}`] === "done") done++;
+    });
+    total++;
+    if (st[`quiz_${ci}`]) done++;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("prog-bar").style.width = pct + "%";
+  document.getElementById("prog-text").textContent = `${done} / ${total} (${pct}%)`;
+}
+
+function renderTabs(activeIdx) {
+  const wrap = document.getElementById("chapter-tabs");
+  wrap.innerHTML = "";
+  CHAPTERS.forEach((c, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = `${idx + 1}. ${c.title}`;
+    b.onclick = () => renderChapter(idx);
+    wrap.appendChild(b);
+  });
+}
+
+function renderChapter(idx) {
+  renderTabs(idx);
+  const c = CHAPTERS[idx];
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let exHtml = c.exercises.map((ex, ei) => {
+    const key = `ex_${idx}_${ei}`;
+    const status = st[key] || "";
+    const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    return `
+      <div class="exo-card">
+        <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
+        <div class="exo-actions">
+          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
+        </div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="sol_${idx}_${ei}" class="reveal-box">
+          <strong>الحل المفصّل:</strong> ${ex.solution}
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
+          <small><strong>القاعدة:</strong> ${ex.rule} | <strong>تجنّب:</strong> ${ex.common_error}</small>
+        </div>
+      </div>`;
+  }).join("");
+
+  let quizHtml = c.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qbox_${idx}_${qi}">
+      <strong>سؤال ${qi+1}:</strong> ${q.q}
+      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
+    </div>`).join("");
+
+  document.getElementById("chapter-view").innerHTML = `
+    <section class="card">
+      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <h2 style="margin-top:0;">${c.title}</h2>
+      ${c.step1_html}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <div class="guided">${c.step2_html}</div>
+      ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 3 و 4 — أتدرب وأصحح أخطائي</span>
+      ${exHtml}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      ${quizHtml}
+    </section>`;
+}
+
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+function markEx(key, val, chIdx) {
+  toggleItem(key, val);
+  renderChapter(chIdx);
+}
+function checkQuiz(chIdx, qi, chosen, answer) {
+  const box = document.getElementById(`qbox_${chIdx}_${qi}`);
+  const opts = box.querySelectorAll(".quiz-opt");
+  opts.forEach((o, i) => {
+    o.classList.remove("correct", "wrong");
+    if (i === answer) o.classList.add("correct");
+    else if (i === chosen) o.classList.add("wrong");
+  });
+  const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
+  fb.textContent = chosen === answer ? "✅ أحسنت! إجابة صحيحة." : "❌ راجع الخطوة 1 وحاول مجدداً.";
+  toggleItem(`quiz_${chIdx}`, true);
+}
+
+function renderEvals() {
+  const wrap = document.getElementById("evals-view");
+  wrap.innerHTML = EVALS.map((ev, i) => `
+    <div class="exo-card">
+      <span class="lvl lvl-med">${ev.badge}</span>
+      <h3 style="margin:6px 0;">${ev.title}</h3>
+      <div>${ev.body_html}</div>
+      <div class="exo-actions">
+        <button class="btn btn-primary" onclick="toggleReveal('ev_sol_${i}')">👁️ أظهر التصحيح النموذجي</button>
+      </div>
+      <div id="ev_sol_${i}" class="reveal-box">${ev.solution_html}</div>
+    </div>`).join("");
+}
+
+renderChapter(0);
+renderEvals();
+updateProgress();
+</script>
+</body></html>

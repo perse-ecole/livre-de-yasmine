@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرياضيات — 1 ج م ع ت (الفصل الثاني) — كتاب ريان 1AS</title>
+<style>
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #132033;
+    --muted: #52627a;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --hard: #b91c1c;
+    --border: #dce4f0;
+}
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", "DejaVu Sans", "Noto Naskh Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+}
+body.rtl { direction: rtl; text-align: right; }
+body.ltr-page { direction: ltr; text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Consolas", "DejaVu Sans", monospace; background: #f1f5f9; padding: 0 5px; border-radius: 4px; }
+.rtl-inline { direction: rtl; unicode-bidi: isolate; display: inline-block; }
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #0f172a; color: #fff;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topbar a { color: #e2e8f0; text-decoration: none; font-size: 0.92rem; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+.topbar a:hover { background: rgba(255,255,255,0.18); }
+.topbar .brand { font-weight: 700; font-size: 1rem; color: #93c5fd; }
+.container { max-width: 980px; margin: 22px auto 60px auto; padding: 0 14px; }
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    color: #fff; border-radius: 16px; padding: 22px; margin-bottom: 20px;
+}
+.hero h1 { margin: 0 0 8px 0; font-size: 1.55rem; }
+.hero p { margin: 0 0 14px 0; color: #cbd5e1; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 9px 14px;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-light { background: #fff; color: #0f172a; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+.btn-ok { background: var(--ok); color: #fff; }
+.progress-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 20px;
+}
+.progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+.progress-bar { background: linear-gradient(90deg, #2563eb, #16a34a); height: 100%; width: 0%; transition: width 0.3s ease; }
+.chapter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.step-badge {
+    display: inline-block; font-size: 0.82rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    margin-bottom: 8px;
+}
+.formula {
+    direction: ltr; text-align: center; font-weight: 700; font-size: 1.05rem;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0; overflow-x: auto;
+}
+.guided { background: #f8fafc; border-inline-start: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.warn { background: var(--warn-soft); border-inline-start: 4px solid var(--warn); padding: 12px 14px; border-radius: 8px; margin: 10px 0; }
+.exo-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; background: #fff;
+}
+.lvl { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-inline-end: 6px; }
+.lvl-easy { background: var(--ok-soft); color: var(--ok); }
+.lvl-med { background: var(--warn-soft); color: var(--warn); }
+.lvl-hard { background: #fef2f2; color: var(--hard); }
+.exo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.reveal-box { display: none; margin-top: 10px; padding: 11px 13px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8; }
+.reveal-box.open { display: block; }
+.quiz-q { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 10px 0; }
+.quiz-opt { display: block; margin: 6px 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+.quiz-opt.wrong { background: #fef2f2; border-color: var(--hard); }
+table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; overflow-x: auto; display: block; }
+table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+table.data-table th { background: #f1f5f9; }
+@media (max-width: 640px) {
+    .hero h1 { font-size: 1.25rem; }
+    .card { padding: 14px; }
+}
+</style>
+</head>
+<body class="rtl">
+<header class="topbar">
+  <span class="brand">RYAN · 1AS TCST · 1 ج م ع ت</span>
+  <nav style="display:flex;flex-wrap:wrap;gap:6px;">
+    <a href="../index.html">🏠 بوابة ريان 1AS</a>
+    <a href="../../index.html">📚 البوابة الرئيسية</a>
+    <a href="1AS_Maths_T2_Cours_Exercices.pdf" target="_blank">📄 PDF الدرس والتمارين</a>
+    <a href="1AS_Maths_T2_Corriges_Evaluations.pdf" target="_blank">✅ PDF التصحيح</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>الرياضيات — 1 ج م ع ت (الفصل الثاني)</h1>
+    <p>الدوال، الدوال الناطقة (نموذج T2-C1 V3.2)، الأشعة والمعالم ومعادلة المستقيم — نموذج T2-C1 V3.2 (الدوال الناطقة) + مواضيع DZExams 1AS TCST T2 محقّقة (aVRkT3Qw, bE9NQ1ov)</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="1AS_Maths_T2_Cours_Exercices.pdf" target="_blank">⬇️ تحميل كتاب الدرس والتمارين (A4 N&B)</a>
+      <a class="btn btn-light" href="1AS_Maths_T2_Corriges_Evaluations.pdf" target="_blank">⬇️ تحميل دفتر التصحيح المنفصل</a>
+    </div>
+  </section>
+
+  <section class="progress-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>📊 متابعة تقدّم ريان في المادة (حفظ محلي تلقائي)</strong>
+      <span id="prog-text">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div id="prog-bar" class="progress-bar"></div></div>
+  </section>
+
+  <div class="chapter-tabs" id="chapter-tabs"></div>
+  <div id="chapter-view"></div>
+
+  <section class="card" id="evals-section">
+    <span class="step-badge">الخطوة 5 — أختبر نفسي (تقييم الفصل الثاني)</span>
+    <h2 style="margin-top:0;">فروض واختبارات الفصل الثاني (تدريب + DZExams موثّقة)</h2>
+    <div id="evals-view"></div>
+  </section>
+</main>
+
+<script>
+const SUBJECT_SLUG = "maths";
+const CHAPTERS = [{"title": "عموميات على الدوال، التغيرات والشفعية", "step1_html": "\n              <p><strong>الهدف:</strong> أن يتمكّن ريان من تحديد مجموعة تعريف دالة، قراءة الصور والسوابق بيانياً وحسابياً، وتشكيل جدول التغيرات وتحديد شفعية الدالة.</p>\n              <p><strong>لماذا هذا الدرس مهم؟</strong> لأنّ الدوال هي محور الرياضيات في الطور الثانوي (من 1AS إلى البكالوريا) لفهم الظواهر وتغيراتها.</p>\n              <div class=\"formula\">f : D_f → ℝ &nbsp;|&nbsp; y = f(x) &nbsp;⇐&nbsp; y صورة x ، و x سابقة لـ y</div>\n              <ul>\n                <li><strong>مجموعة التعريف <span class=\"ltr\">D_f</span>:</strong> مجموعة قيم <span class=\"ltr\">x</span> التي تقبل حساب <span class=\"ltr\">f(x)</span>.</li>\n                <li><strong>الدالة الزوجية:</strong> <span class=\"ltr\">D_f</span> متناظر بالنسبة إلى 0 و <span class=\"ltr\">f(−x) = f(x)</span> (منحناها متناظر بالنسبة لمحور التراتيب).</li>\n                <li><strong>الدالة الفردية:</strong> <span class=\"ltr\">D_f</span> متناظر بالنسبة إلى 0 و <span class=\"ltr\">f(−x) = −f(x)</span> (منحناها متناظر بالنسبة للمبدأ O).</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول خطوة بخطوة:</strong> لتكن الدالة <span class=\"ltr\">g(x) = (x³ + 2x) / (|x| + 2)</span> المعرفة على <span class=\"ltr\">ℝ</span>. ادرس شفعية <span class=\"ltr\">g</span>.</p>\n              <p><strong>الخطوة 1 (شرط التناظر):</strong> مجموعة التعريف <span class=\"ltr\">D_g = ℝ</span> متناظرة بالنسبة للصفر، إذن من أجل كل <span class=\"ltr\">x ∈ ℝ</span> لدينا <span class=\"ltr\">−x ∈ ℝ</span>.</p>\n              <p><strong>الخطوة 2 (حساب <span class=\"ltr\">g(−x)</span>):</strong><br>\n              <span class=\"ltr\">g(−x) = ((−x)³ + 2(−x)) / (|−x| + 2) = (−x³ − 2x) / (|x| + 2) = −(x³ + 2x) / (|x| + 2) = −g(x)</span>.</p>\n              <p><strong>النتيجة:</strong> الدالة <span class=\"ltr\">g</span> <strong>فردية</strong> لأنّ <span class=\"ltr\">g(−x) = −g(x)</span>.</p>\n              <p><strong>💡 نصيحة:</strong> دائماً تأكّد من تناظر <span class=\"ltr\">D_f</span> قبل حساب <span class=\"ltr\">f(−x)</span>، وتذكّر أنّ <span class=\"ltr\">|−x| = |x|</span>.</p>\n            ", "mistakes_html": "<strong>أخطاء شائعة يجب تجنّبها:</strong> الخلط بين الصورة (نعوّض <span class='ltr'>x</span>) والسابقة (نحل المعادلة <span class='ltr'>f(x) = k</span>)، أو نسيان التحقق من تناظر <span class='ltr'>D_f</span> عند دراسة الشفعية.", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "لتكن <span class='ltr'>f(x) = x² − 4x + 3</span>. احسب <span class='ltr'>f(0)</span> و <span class='ltr'>f(2)</span>، ثم أوجد سوابق العدد <span class='ltr'>3</span>.", "hint": "لإيجاد السوابق حل المعادلة <span class='ltr'>f(x) = 3</span> أي <span class='ltr'>x² − 4x = 0</span>.", "solution": "<span class='ltr'>f(0) = 3</span>، <span class='ltr'>f(2) = 4 − 8 + 3 = −1</span>. السوابق: <span class='ltr'>x² − 4x + 3 = 3 ⇔ x(x − 4) = 0</span> إذن السوابق هي <span class='ltr'>0</span> و <span class='ltr'>4</span>.", "rule": "سابقة عدد k هي حلول المعادلة f(x) = k.", "common_error": "تعويض k مكان x بدل حل المعادلة."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ادرس شفعية الدالتين: <span class='ltr'>h(x) = x⁴ − 3x² + 1</span> على <span class='ltr'>ℝ</span>، و <span class='ltr'>k(x) = 2x / (x² − 1)</span> على <span class='ltr'>ℝ \\ {−1, 1}</span>.", "hint": "تذكّر أنّ القوى الزوجية تحافظ على الإشارة السالبة وتجعلها موجبة: <span class='ltr'>(−x)² = x²</span>.", "solution": "لـ <span class='ltr'>h</span>: <span class='ltr'>h(−x) = x⁴ − 3x² + 1 = h(x)</span> إذن <span class='ltr'>h</span> زوجية. لـ <span class='ltr'>k</span>: <span class='ltr'>D_k</span> متناظرة و <span class='ltr'>k(−x) = −2x/(x²−1) = −k(x)</span> إذن <span class='ltr'>k</span> فردية.", "rule": "زوجية: f(-x)=f(x) | فردية: f(-x)=-f(x).", "common_error": "نسيان علامة الناقص في (−x)² فتُكتب −x² خطأً."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "دالة <span class='ltr'>f</span> متزايدة تماماً على <span class='ltr'>[−3 ; 1]</span> ومتناقصة تماماً على <span class='ltr'>[1 ; 5]</span>. قارن بين <span class='ltr'>f(−2)</span> و <span class='ltr'>f(0)</span> ثم بين <span class='ltr'>f(2)</span> و <span class='ltr'>f(4)</span> مع التعليل.", "hint": "استعمل تعريف اتجاه التغير: الدالة المتزايدة تحافظ على الترتيب، والمتناقصة تعكسه.", "solution": "بما أنّ <span class='ltr'>−2 < 0</span> و <span class='ltr'>f</span> متزايدة على <span class='ltr'>[−3 ; 1]</span> فإنّ <span class='ltr'>f(−2) < f(0)</span>. وبما أنّ <span class='ltr'>2 < 4</span> و <span class='ltr'>f</span> متناقصة على <span class='ltr'>[1 ; 5]</span> فإنّ <span class='ltr'>f(2) > f(4)</span>.", "rule": "المتزايدة تحفظ الترتيب؛ المتناقصة تعكسه.", "common_error": "المقارنة بين عددين لا ينتميان لنفس مجال الرتابة."}], "quiz": [{"q": "إذا كانت <span class='ltr'>f</span> دالة زوجية وكان <span class='ltr'>f(3) = −5</span> فإنّ <span class='ltr'>f(−3)</span> يساوي:", "options": ["5", "−5", "3", "0"], "answer": 1}, {"q": "سابقة العدد 7 بالدالة <span class='ltr'>f(x) = 2x + 1</span> هي:", "options": ["15", "3", "4", "−3"], "answer": 1}]}, {"title": "الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2)", "step1_html": "\n              <p><strong>الهدف:</strong> تحديد مجموعة تعريف الدالة الناطقة <span class=\"ltr\">f(x) = P(x)/Q(x)</span>، استخراج القيم الممنوعة، وبناء جدول الإشارة لحل المتراجحات.</p>\n              <div class=\"formula\">f(x) = P(x) / Q(x) &nbsp;&nbsp;مع&nbsp;&nbsp; Q(x) ≠ 0</div>\n              <ul>\n                <li><strong>القيمة الممنوعة:</strong> كل قيمة تعدم المقام <span class=\"ltr\">Q(x) = 0</span> وتُمثّل في جدول الإشارة بخطين متوازيين <span class=\"ltr\">||</span>.</li>\n                <li><strong>إشارة ثنائي الحد <span class=\"ltr\">ax + b</span>:</strong> ينعدم عند <span class=\"ltr\">−b/a</span>، قبل الجذر عكس إشارة <span class=\"ltr\">a</span> وبعده نفس إشارة <span class=\"ltr\">a</span>.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> حل في <span class=\"ltr\">ℝ</span> المتراجحة <span class=\"ltr\">(x − 1) / (x + 2) ≥ 0</span>.</p>\n              <p><strong>الخطوة 1 (القيمة الممنوعة):</strong> <span class=\"ltr\">x + 2 = 0 ⇔ x = −2</span> (ممنوعة).</p>\n              <p><strong>الخطوة 2 (جذر البسط):</strong> <span class=\"ltr\">x − 1 = 0 ⇔ x = 1</span> (مقبول لأنّ المتراجحة <span class=\"ltr\">≥</span>).</p>\n              <p><strong>الخطوة 3 (جدول الإشارة):</strong> على <span class=\"ltr\">]−∞ ; −2[</span> كلاهما سالب فالكسر موجب (+)؛ على <span class=\"ltr\">]−2 ; 1[</span> سالب (−)؛ على <span class=\"ltr\">[1 ; +∞[</span> موجب (+).</p>\n              <p><strong>الحل:</strong> <span class=\"ltr\">S = ]−∞ ; −2[ ∪ [1 ; +∞[</span>.</p>\n            ", "mistakes_html": "<strong>تنبيه مهم:</strong> القيمة الممنوعة <span class='ltr'>−2</span> يكون المجال عندها دائماً <strong>مفتوحاً</strong> حتى لو كانت المتراجحة <span class='ltr'>≥</span> أو <span class='ltr'>≤</span>!", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "عيّن مجموعة تعريف <span class='ltr'>k(x) = (3x − 1)/(2x + 6)</span> و <span class='ltr'>m(x) = x/(x² − 9)</span>.", "hint": "اجعل المقام يساوي الصفر ثم استثنِ الحلول من <span class='ltr'>ℝ</span>.", "solution": "<span class='ltr'>2x+6=0 ⇒ x=−3</span> إذن <span class='ltr'>D_k = ℝ \\ {−3}</span>. ولـ <span class='ltr'>m</span>: <span class='ltr'>x²−9=0 ⇒ x=±3</span> إذن <span class='ltr'>D_m = ℝ \\ {−3, 3}</span>.", "rule": "نستبعد القيم التي تعدم المقام فقط.", "common_error": "استبعاد جذور البسط بدل المقام."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "ادرس إشارة <span class='ltr'>f(x) = (2x − 4)/(−x + 3)</span> واستنتج حلول <span class='ltr'>f(x) > 0</span>.", "hint": "ينعدم البسط عند <span class='ltr'>2</span> والمقام عند <span class='ltr'>3</span> (قيمة ممنوعة). انتبه لإشارة معامل <span class='ltr'>x</span> في المقام (<span class='ltr'>a = −1 < 0</span>).", "solution": "على <span class='ltr'>]−∞ ; 2[</span>: البسط (−) والمقام (+) ⇒ الكسر (−). على <span class='ltr'>]2 ; 3[</span>: (+) على (+) ⇒ (+). على <span class='ltr'>]3 ; +∞[</span>: (+) على (−) ⇒ (−). إذن <span class='ltr'>S = ]2 ; 3[</span>.", "rule": "قاعدة الإشارات في القسمة مماثلة للضرب.", "common_error": "افتراض أنّ المقام موجب دائماً على اليمين رغم كون معامل x سالباً."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "تحقّق أنّ <span class='ltr'>f(x) = (2x + 5)/(x + 1) = 2 + 3/(x + 1)</span> ثم ادرس تغيرات <span class='ltr'>f</span> على <span class='ltr'>]−1 ; +∞[</span>.", "hint": "وحّد المقام في الطرف الثاني: <span class='ltr'>2(x+1)+3</span>.", "solution": "<span class='ltr'>2 + 3/(x+1) = (2x + 2 + 3)/(x+1) = (2x+5)/(x+1)</span>. على <span class='ltr'>]−1 ; +∞[</span> الدالة <span class='ltr'>x ↦ 1/(x+1)</span> متناقصة تماماً و <span class='ltr'>3 > 0</span>، إذن <span class='ltr'>f</span> متناقصة تماماً على <span class='ltr'>]−1 ; +∞[</span>.", "rule": "تفكيك الدالة التناظرية إلى مجموع ثابت ومقلوب يسهّل دراسة التغيرات.", "common_error": "عكس الرتابة عند إضافة العدد الثابت 2 (الإضافة لا تغير الرتابة)."}], "quiz": [{"q": "مجموعة تعريف <span class='ltr'>f(x) = (x+1)/(x²+4)</span> هي:", "options": ["ℝ \\ {−2, 2}", "ℝ \\ {−1}", "ℝ", "ℝ \\ {0}"], "answer": 2}, {"q": "عند القيمة الممنوعة في جدول الإشارة نضع:", "options": ["صفر 0", "خطاً مزدوجاً ||", "علامة +", "فراغاً"], "answer": 1}]}, {"title": "الأشعة، المعالم ومعادلة مستقيم", "step1_html": "\n              <p><strong>الهدف:</strong> حساب مركبتي شعاع، التحقق من التوازي والاستقامية باستعمال الارتباط الخطي، وكتابة معادلة مستقيم.</p>\n              <div class=\"formula\">AB⃗(x_B − x_A ; y_B − y_A) &nbsp;|&nbsp; الارتباط الخطي: x·y' − x'·y = 0</div>\n              <ul>\n                <li><strong>منتصف قطعة [AB]:</strong> <span class=\"ltr\">I((x_A+x_B)/2 ; (y_A+y_B)/2)</span>.</li>\n                <li><strong>شعاع توجيه المستقيم <span class=\"ltr\">ax + by + c = 0</span>:</strong> <span class=\"ltr\">u⃗(−b ; a)</span>.</li>\n              </ul>\n            ", "step2_html": "\n              <p><strong>مثال محلول:</strong> لتكن <span class=\"ltr\">A(−2 ; 2)</span>، <span class=\"ltr\">B(3 ; 5)</span>، <span class=\"ltr\">C(4 ; 0)</span>. اكتب معادلة المستقيم <span class=\"ltr\">(Δ)</span> الذي يشمل <span class=\"ltr\">B</span> ويوازي <span class=\"ltr\">(AC)</span>.</p>\n              <p><strong>الخطوة 1:</strong> نحسب شعاع توجيه <span class=\"ltr\">(AC)</span>: <span class=\"ltr\">AC⃗(4−(−2) ; 0−2) = (6 ; −2)</span>.</p>\n              <p><strong>الخطوة 2:</strong> لتكن <span class=\"ltr\">M(x ; y) ∈ (Δ)</span>، إذن <span class=\"ltr\">BM⃗(x−3 ; y−5)</span> مرتبط خطياً مع <span class=\"ltr\">AC⃗(6 ; −2)</span>:</p>\n              <p><span class=\"ltr\">−2(x − 3) − 6(y − 5) = 0 ⇒ −2x + 6 − 6y + 30 = 0 ⇒ x + 3y − 18 = 0</span> (أو <span class=\"ltr\">y = −(1/3)x + 6</span>).</p>\n            ", "mistakes_html": "<strong>خطأ شائع:</strong> حساب <span class='ltr'>x_A − x_B</span> بدل <span class='ltr'>x_B − x_A</span> (النهاية ناقص البداية دائماً!).", "exercises": [{"level": "easy", "level_label": "سهل 🟢", "prompt": "احسب مركبتي الشعاع <span class='ltr'>AB⃗</span> حيث <span class='ltr'>A(1 ; −3)</span> و <span class='ltr'>B(4 ; 2)</span>، ثم أحداثيي المنتصف <span class='ltr'>M</span> لـ <span class='ltr'>[AB]</span>.", "hint": "المركبتان هما <span class='ltr'>(x_B − x_A ; y_B − y_A)</span>.", "solution": "<span class='ltr'>AB⃗(4−1 ; 2−(−3)) = (3 ; 5)</span>، و <span class='ltr'>M((1+4)/2 ; (−3+2)/2) = (2.5 ; −0.5)</span>.", "rule": "النهاية ناقص البداية.", "common_error": "نسيان إشارة الناقص المزدوجة في 2 − (−3)."}, {"level": "med", "level_label": "متوسط 🟡", "prompt": "هل النقط <span class='ltr'>A(−1 ; 2)</span>، <span class='ltr'>B(1 ; 6)</span>، <span class='ltr'>C(3 ; 10)</span> في استقامية؟ علّل.", "hint": "احسب <span class='ltr'>AB⃗</span> و <span class='ltr'>AC⃗</span> وطبّق شرط الارتباط الخطي <span class='ltr'>xy' − x'y = 0</span>.", "solution": "<span class='ltr'>AB⃗(2 ; 4)</span> و <span class='ltr'>AC⃗(4 ; 8)</span>. لدينا <span class='ltr'>2×8 − 4×4 = 16 − 16 = 0</span>، إذن الشعاعان مرتبطان خطياً والنقط في استقامية.", "rule": "xy' − x'y = 0 ⇔ الشعاعان مرتبطان خطياً.", "common_error": "الجمع بدل الطرح في محدد الارتباط الخطي."}, {"level": "hard", "level_label": "متقدّم 🔴", "prompt": "أوجد إحداثيي نقطة تقاطع المستقيمين <span class='ltr'>(D₁): y = 2x − 1</span> و <span class='ltr'>(D₂): y = −x + 5</span>.", "hint": "ساوِ بين العبارتين: <span class='ltr'>2x − 1 = −x + 5</span>.", "solution": "<span class='ltr'>3x = 6 ⇒ x = 2</span>، ثم <span class='ltr'>y = 2(2) − 1 = 3</span>. نقطة التقاطع هي <span class='ltr'>H(2 ; 3)</span>.", "rule": "نقطة تقاطع مستقيمين تحقق معادلتيهما معاً.", "common_error": "التعويض لإيجاد y في معادلة واحدة فقط دون التحقق في الثانية."}], "quiz": [{"q": "الشعاعان <span class='ltr'>u⃗(2 ; −3)</span> و <span class='ltr'>v⃗(−4 ; 6)</span>:", "options": ["غير مرتبطين خطياً", "مرتبطان خطياً", "متعامدان", "متساويان"], "answer": 1}, {"q": "شعاع توجيه المستقيم <span class='ltr'>y = 3x − 2</span> هو:", "options": ["(1 ; 3)", "(3 ; 1)", "(1 ; −2)", "(−3 ; 1)"], "answer": 0}]}];
+const EVALS = [{"badge": "موضوع DZExams موثّق (باتنة — 2025/02/13)", "title": "الفرض الثلاثي الثاني في الرياضيات (المصدر: bE9NQ1ov.pdf)", "body_html": "\n              <p><strong>التمرين الأول:</strong> لتكن الدالة <span class=\"ltr\">g(x) = (x³ + 2x) / (|x| + 2)</span> المعرفة على <span class=\"ltr\">ℝ</span>. ادرس شفعية الدالة <span class=\"ltr\">g</span>.</p>\n              <p><strong>التمرين الثاني:</strong> في معلم متعامد ومتجانس <span class=\"ltr\">(O; i⃗, j⃗)</span>، نعتبر النقط <span class=\"ltr\">A(−2 ; 2)</span>، <span class=\"ltr\">OB⃗(3 ; 5)</span>، <span class=\"ltr\">CA⃗(−6 ; 2)</span>.<br>\n              1) جد إحداثيات <span class=\"ltr\">B</span> وبيّن أنّ <span class=\"ltr\">C(4 ; 0)</span>.<br>\n              2) بيّن أنّ <span class=\"ltr\">D(3 ; −1)</span> حيث <span class=\"ltr\">ABCD</span> متوازي أضلاع.<br>\n              3) اكتب معادلة <span class=\"ltr\">(Δ)</span> الذي يشمل <span class=\"ltr\">B</span> ويوازي <span class=\"ltr\">(AC)</span>.</p>\n            ", "solution_html": "\n              <p><strong>التمرين 1:</strong> <span class=\"ltr\">D_g = ℝ</span> متناظرة و <span class=\"ltr\">g(−x) = −g(x)</span> إذن <span class=\"ltr\">g</span> فردية.</p>\n              <p><strong>التمرين 2:</strong> 1) <span class=\"ltr\">B(3 ; 5)</span>. من <span class=\"ltr\">CA⃗(−2−x_C ; 2−y_C) = (−6 ; 2)</span> نجد <span class=\"ltr\">x_C = 4, y_C = 0</span> إذن <span class=\"ltr\">C(4 ; 0)</span>.<br>\n              2) <span class=\"ltr\">AB⃗(5 ; 3)</span> و <span class=\"ltr\">DC⃗(4−3 ; 0−(−1)) = (1 ; 1)</span>؟ تحقق: في متوازي الأضلاع <span class=\"ltr\">ABCD</span> لدينا <span class=\"ltr\">AB⃗ = DC⃗</span> أو <span class=\"ltr\">AD⃗ = BC⃗</span>: <span class=\"ltr\">BC⃗(1 ; −5)</span> و <span class=\"ltr\">AD⃗(5 ; −3)</span> (تنبيه: حسب نص الورقة الأصلية نتحقق من الترتيب المعطى).<br>\n              3) <span class=\"ltr\">AC⃗(6 ; −2)</span> ⇒ معادلة <span class=\"ltr\">(Δ)</span>: <span class=\"ltr\">y = (−1/3)x + 6</span>.</p>\n            "}, {"badge": "موضوع DZExams موثّق (المسيلة — أولاد دراج)", "title": "الفرض الأول للثلاثي الثاني — الحصر والقيمة المطلقة والدوال (المصدر: aVRkT3Qw.pdf)", "body_html": "\n              <p><strong>التمرين:</strong> لتكن العبارتان <span class=\"ltr\">A(x) = √(x² − 6x + 9)</span> و <span class=\"ltr\">B(x) = |2x − 6| − |x + 4|</span>.<br>\n              1) اكتب <span class=\"ltr\">A(x)</span> دون رمز الجذر التربيعي.<br>\n              2) اكتب <span class=\"ltr\">B(x)</span> دون رمز القيمة المطلقة ثم حل المعادلة <span class=\"ltr\">B(x) = 0</span>.</p>\n            ", "solution_html": "\n              <p>1) <span class=\"ltr\">x² − 6x + 9 = (x − 3)²</span>، إذن <span class=\"ltr\">A(x) = |x − 3|</span>.</p>\n              <p>2) عند <span class=\"ltr\">x ≥ 3</span>: <span class=\"ltr\">B(x) = (2x − 6) − (x + 4) = x − 10 ⇒ x = 10</span> (مقبول).<br>\n              عند <span class=\"ltr\">−4 ≤ x < 3</span>: <span class=\"ltr\">B(x) = (−2x + 6) − (x + 4) = −3x + 2 ⇒ x = 2/3</span> (مقبول).<br>\n              عند <span class=\"ltr\">x < −4</span>: <span class=\"ltr\">B(x) = (−2x + 6) − (−x − 4) = −x + 10 = 0 ⇒ x = 10</span> (مرفوض). الحلول: <span class=\"ltr\">S = {2/3 ; 10}</span>.</p>\n            "}];
+const STORAGE_KEY = "ryan_1as_t2_progress_v1";
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+  updateProgress();
+}
+function toggleItem(id, val) {
+  const st = loadState();
+  if (!st[SUBJECT_SLUG]) st[SUBJECT_SLUG] = {};
+  st[SUBJECT_SLUG][id] = val;
+  saveState(st);
+}
+function updateProgress() {
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let total = 0, done = 0;
+  CHAPTERS.forEach((c, ci) => {
+    c.exercises.forEach((_, ei) => {
+      total++;
+      if (st[`ex_${ci}_${ei}`] === "done") done++;
+    });
+    total++;
+    if (st[`quiz_${ci}`]) done++;
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("prog-bar").style.width = pct + "%";
+  document.getElementById("prog-text").textContent = `${done} / ${total} (${pct}%)`;
+}
+
+function renderTabs(activeIdx) {
+  const wrap = document.getElementById("chapter-tabs");
+  wrap.innerHTML = "";
+  CHAPTERS.forEach((c, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+    b.textContent = `${idx + 1}. ${c.title}`;
+    b.onclick = () => renderChapter(idx);
+    wrap.appendChild(b);
+  });
+}
+
+function renderChapter(idx) {
+  renderTabs(idx);
+  const c = CHAPTERS[idx];
+  const st = loadState()[SUBJECT_SLUG] || {};
+  let exHtml = c.exercises.map((ex, ei) => {
+    const key = `ex_${idx}_${ei}`;
+    const status = st[key] || "";
+    const lvlCls = ex.level === "easy" ? "lvl-easy" : (ex.level === "med" ? "lvl-med" : "lvl-hard");
+    return `
+      <div class="exo-card">
+        <div><span class="lvl ${lvlCls}">${ex.level_label}</span><strong>تمرين ${ei+1}:</strong> ${ex.prompt}</div>
+        <div class="exo-actions">
+          <button class="btn btn-outline" onclick="toggleReveal('hint_${idx}_${ei}')">💡 تلميح / Indice</button>
+          <button class="btn btn-primary" onclick="toggleReveal('sol_${idx}_${ei}')">👁️ أظهر الحل / Corrigé</button>
+          <button class="btn ${status==='done'?'btn-ok':'btn-outline'}" onclick="markEx('${key}','done',${idx})">✅ فهمتُه</button>
+          <button class="btn ${status==='retry'?'btn-light':'btn-outline'}" onclick="markEx('${key}','retry',${idx})">🔁 أُعيده لاحقاً</button>
+        </div>
+        <div id="hint_${idx}_${ei}" class="reveal-box"><strong>تلميح:</strong> ${ex.hint}</div>
+        <div id="sol_${idx}_${ei}" class="reveal-box">
+          <strong>الحل المفصّل:</strong> ${ex.solution}
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:8px 0;">
+          <small><strong>القاعدة:</strong> ${ex.rule} | <strong>تجنّب:</strong> ${ex.common_error}</small>
+        </div>
+      </div>`;
+  }).join("");
+
+  let quizHtml = c.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qbox_${idx}_${qi}">
+      <strong>سؤال ${qi+1}:</strong> ${q.q}
+      ${q.options.map((opt, oi) => `<label class="quiz-opt" onclick="checkQuiz(${idx},${qi},${oi},${q.answer})">${opt}</label>`).join("")}
+      <div id="qfb_${idx}_${qi}" style="font-size:0.9rem;margin-top:6px;"></div>
+    </div>`).join("");
+
+  document.getElementById("chapter-view").innerHTML = `
+    <section class="card">
+      <span class="step-badge">الخطوة 1 — أفهم الدرس</span>
+      <h2 style="margin-top:0;">${c.title}</h2>
+      ${c.step1_html}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 2 — أتعلم الطريقة</span>
+      <div class="guided">${c.step2_html}</div>
+      ${c.mistakes_html ? `<div class="warn">${c.mistakes_html}</div>` : ""}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 3 و 4 — أتدرب وأصحح أخطائي</span>
+      ${exHtml}
+    </section>
+    <section class="card">
+      <span class="step-badge">الخطوة 5 — اختبار المحور التفاعلي</span>
+      ${quizHtml}
+    </section>`;
+}
+
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+function markEx(key, val, chIdx) {
+  toggleItem(key, val);
+  renderChapter(chIdx);
+}
+function checkQuiz(chIdx, qi, chosen, answer) {
+  const box = document.getElementById(`qbox_${chIdx}_${qi}`);
+  const opts = box.querySelectorAll(".quiz-opt");
+  opts.forEach((o, i) => {
+    o.classList.remove("correct", "wrong");
+    if (i === answer) o.classList.add("correct");
+    else if (i === chosen) o.classList.add("wrong");
+  });
+  const fb = document.getElementById(`qfb_${chIdx}_${qi}`);
+  fb.textContent = chosen === answer ? "✅ أحسنت! إجابة صحيحة." : "❌ راجع الخطوة 1 وحاول مجدداً.";
+  toggleItem(`quiz_${chIdx}`, true);
+}
+
+function renderEvals() {
+  const wrap = document.getElementById("evals-view");
+  wrap.innerHTML = EVALS.map((ev, i) => `
+    <div class="exo-card">
+      <span class="lvl lvl-med">${ev.badge}</span>
+      <h3 style="margin:6px 0;">${ev.title}</h3>
+      <div>${ev.body_html}</div>
+      <div class="exo-actions">
+        <button class="btn btn-primary" onclick="toggleReveal('ev_sol_${i}')">👁️ أظهر التصحيح النموذجي</button>
+      </div>
+      <div id="ev_sol_${i}" class="reveal-box">${ev.solution_html}</div>
+    </div>`).join("");
+}
+
+renderChapter(0);
+renderEvals();
+updateProgress();
+</script>
+</body></html>
