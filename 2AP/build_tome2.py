@@ -14,7 +14,7 @@ from stories_tome2_extra import STORIES_2AP_FR_EXTRA  # noqa: E402
 
 def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
     """2 pages de récit illustrées + 1 page pack d'exercices (compréhension, lexique FR/AR, langue 2AP)."""
-    paras = "".join(f'<p class="chapter-text" style="font-size:10.5pt; line-height:1.62; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
+    paras = "".join(f'<p class="chapter-text" style="font-size:12pt; line-height:1.68; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
     p1_body = f"""
     <div class="story-banner" style="padding:2.8mm; margin-bottom:3.5mm;">
       <div class="story-banner-img" style="width:45mm; height:60mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
@@ -27,7 +27,7 @@ def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
     """
     p1 = make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (2AP)", "Lecture (1/3)", p1_body, start_pg)
 
-    paras2 = "".join(f'<p class="chapter-text" style="font-size:10.5pt; line-height:1.62; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st.get("text_p2", "").split("\n\n") if p.strip())
+    paras2 = "".join(f'<p class="chapter-text" style="font-size:12pt; line-height:1.68; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st.get("text_p2", "").split("\n\n") if p.strip())
     img2 = st.get("img_p2", st["img"].replace(".jpg", "_p2.jpg"))
     p2_read_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite et fin</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
@@ -287,7 +287,7 @@ def build_creative_pages(start_pg: int) -> list[str]:
         <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(d_title)}</h2><span class="sheet-title-ar ar">إِمْلَاءٌ مُحَضَّرٌ</span></div>
         <div class="tip-box"><b>Texte à préparer :</b> « {html.escape(d_txt)} »</div>
         <div class="ex-card" style="margin-bottom:0;">
-          <div class="ex-head"><span class="ex-num">✎</span><span class="ex-consigne">Écris la dictée sans regarder le modèle :</span></div>
+          <div class="ex-head"><span class="ex-num">✎</span><span class="ex-consigne">Cache le modèle avant d'écrire la dictée :</span></div>
           {lines}
         </div>
         """
@@ -329,7 +329,7 @@ def main() -> None:
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <h2 class="cover-subtitle">Mes Grandes Aventures & Français</h2>
         <div class="cover-badges">
-          <span class="badge">13 Grands Récits Illustrés</span>
+          <span class="badge">13 Grands Récits &amp; 20 Contes</span>
           <span class="badge">Français : Mot de passe CE1</span>
           <span class="badge badge-accent">Lexique trilingue & Corrigés</span>
         </div>
@@ -428,9 +428,9 @@ def main() -> None:
       <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:4mm;">
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Petites fables et morales</span><span class="toc-pg">p. {pg_fables}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Français CE1 (24 fiches T1–T3)</span><span class="toc-pg">p. {pg_fr}</span></div>
+        <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Dessiner et écrire mes aventures</span><span class="toc-pg">p. {pg_crea}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>6 Bilans &amp; Compositions CE1 (T1–T3)</span><span class="toc-pg">p. {pg_dev}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Grammaire visuelle, 6 Dictées Seyès &amp; Quiz</span><span class="toc-pg">p. {pg_aj}</span></div>
-        <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Dessiner et écrire mes aventures</span><span class="toc-pg">p. {pg_crea}</span></div>
         <div class="toc-row" style="font-size:8.5pt; padding:1mm 1.5mm;"><span>Cahier des corrigés complet</span><span class="toc-pg">p. {pg_ans}</span></div>
       </div>
     </div>

@@ -161,54 +161,57 @@ def build_games_pages(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
         pages.append(make_page("JEUX DE MOTS · MOTS MÊLÉS", "Jeux", body, pg))
         answers.append((f"{title} (p.{pg})", ", ".join(words)))
 
-    # 3 Mots croisés simples
+    # 3 Mots à compléter (une case par lettre)
     crosswords = [
-        ("Mots croisés — Les Animaux", [
-            ("1. Horizontal (4 lettres) : Il miaule et aime le lait.", "CHAT"),
-            ("2. Horizontal (4 lettres) : Le roi des animaux.", "LION"),
-            ("3. Vertical (6 lettres) : Il vit dans le désert avec une bosse.", "CHAMEAU (7) / DROMADAIRE"),
-            ("4. Vertical (6 lettres) : Il chante dans les arbres.", "OISEAU"),
+        ("Mots à compléter — Les Animaux", [
+            ("1. (4 lettres) : Il miaule et aime le lait.", 4),
+            ("2. (4 lettres) : Le roi des animaux.", 4),
+            ("3. (7 lettres) : Il vit dans le désert avec une bosse.", 7),
+            ("4. (6 lettres) : Il chante dans les arbres.", 6),
         ], "1:CHAT | 2:LION | 3:CHAMEAU | 4:OISEAU"),
-        ("Mots croisés — À la Maison", [
-            ("1. Horizontal (5 lettres) : On y lit et on y dort.", "LIT / SALON"),
-            ("2. Horizontal (5 lettres) : On l'ouvre pour entrer.", "PORTE"),
-            ("3. Vertical (5 lettres) : On y pose les cahiers.", "TABLE"),
-            ("4. Vertical (5 lettres) : On s'assoit dessus.", "CHAISE (6)"),
-        ], "PORTE · TABLE · SALON · CHAISE"),
-        ("Mots croisés — En Anglais", [
-            ("1. Traduis « Soleil » (3 lettres).", "SUN"),
-            ("2. Traduis « Chat » (3 lettres).", "CAT"),
-            ("3. Traduis « Livre » (4 lettres).", "BOOK"),
-            ("4. Traduis « Eau » (5 lettres).", "WATER"),
+        ("Mots à compléter — À la Maison", [
+            ("1. (3 lettres) : On y dort.", 3),
+            ("2. (5 lettres) : On l'ouvre pour entrer.", 5),
+            ("3. (5 lettres) : On y pose les cahiers.", 5),
+            ("4. (6 lettres) : On s'assoit dessus.", 6),
+        ], "1:LIT | 2:PORTE | 3:TABLE | 4:CHAISE"),
+        ("Mots à compléter — En Anglais", [
+            ("1. Traduis « Soleil » (3 lettres).", 3),
+            ("2. Traduis « Chat » (3 lettres).", 3),
+            ("3. Traduis « Livre » (4 lettres).", 4),
+            ("4. Traduis « Eau » (5 lettres).", 5),
         ], "1:SUN | 2:CAT | 3:BOOK | 4:WATER"),
     ]
     for i, (title, clues, sol) in enumerate(crosswords):
         pg = start_pg + 3 + i
         clue_cards = "".join(
-            f'<div style="margin-bottom:3mm;"><b>{html.escape(c)}</b><div class="work-area" style="min-height:13mm; margin-top:1mm;"></div></div>'
-            for c, _ in clues
+            f'<div style="margin-bottom:4mm;"><b>{html.escape(c)}</b>'
+            f'<div style="display:flex;gap:2.5mm;margin-top:2mm;">'
+            + "".join('<span style="display:inline-block;width:9mm;height:9mm;border:1.5px solid #000;border-radius:1.5mm;background:#fff;"></span>' for _ in range(n_letters))
+            + "</div></div>"
+            for c, n_letters in clues
         )
         body = f"""
-        <div class="sheet-title-row"><h2 class="sheet-title">{title}</h2><span class="sheet-title-ar ar">تَقَاطُعُ الْكَلِمَاتِ</span></div>
-        <div class="tip-box">Trouve le mot exact correspondant à chaque définition et écris-le lettre par lettre.</div>
+        <div class="sheet-title-row"><h2 class="sheet-title">{title}</h2><span class="sheet-title-ar ar">أَكْمِلِ الْكَلِمَاتِ</span></div>
+        <div class="tip-box">Trouve le mot exact correspondant à chaque définition et écris une lettre dans chaque case.</div>
         <div class="ex-card" style="margin-bottom:0;">{clue_cards}</div>
         """
-        pages.append(make_page("JEUX DE MOTS · MOTS CROISÉS", "Jeux", body, pg))
+        pages.append(make_page("JEUX DE MOTS · MOTS À COMPLÉTER", "Jeux", body, pg))
         answers.append((f"{title} (p.{pg})", sol))
 
-    # 4 Sudokus 4x4 progressifs
+    # 4 Sudokus 4x4 progressifs (tous vérifiés avec règle 2x2)
     sudokus = [
         ("Sudoku 4×4 — Grille 1", [["1","","3",""],["","4","","2"],["2","","4",""],["","3","","1"]], "L1:1,2,3,4 | L2:3,4,1,2 | L3:2,1,4,3 | L4:4,3,2,1"),
-        ("Sudoku 4×4 — Grille 2", [["","2","","4"],["4","","1",""],["","1","","2"],["2","","3",""]], "L1:1,2,4,3 | L2:4,3,1,2 | L3:3,1,2,4 | L4:2,4,3,1"),
-        ("Sudoku 4×4 — Grille 3", [["3","","","2"],["","1","4",""],["4","","2",""],["","3","","4"]], "L1:3,4,1,2 | L2:2,1,4,3 | L3:4,2,3,1 | L4:1,3,2,4"),
-        ("Sudoku 4×4 — Grille 4", [["","4","","1"],["1","","3",""],["","2","","4"],["4","","2",""]], "L1:2,4,1,3/3,4,2,1 | L2:1,3,4,2..."),
+        ("Sudoku 4×4 — Grille 2", [["2","4","",""],["1","3","","4"],["","2","4",""],["","1","",""]], "L1:2,4,1,3 | L2:1,3,2,4 | L3:3,2,4,1 | L4:4,1,3,2"),
+        ("Sudoku 4×4 — Grille 3", [["","","2","1"],["","","3",""],["2","","4",""],["3","4","","2"]], "L1:4,3,2,1 | L2:1,2,3,4 | L3:2,1,4,3 | L4:3,4,1,2"),
+        ("Sudoku 4×4 — Grille 4", [["3","","",""],["4","","3","1"],["","3","4",""],["","4","1",""]], "L1:3,1,2,4 | L2:4,2,3,1 | L3:1,3,4,2 | L4:2,4,1,3"),
     ]
     for i, (title, grid, sol) in enumerate(sudokus):
         pg = start_pg + 6 + i
         trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in grid)
         body = f"""
         <div class="sheet-title-row"><h2 class="sheet-title">{title}</h2><span class="sheet-title-ar ar">سُودُوكُو لِلْأَذْكِيَاءِ</span></div>
-        <div class="tip-box">Chaque ligne et chaque colonne doit contenir les chiffres <b>1, 2, 3 et 4</b> une seule fois !</div>
+        <div class="tip-box">Chaque ligne, chaque colonne et <b>chaque petit carré 2×2</b> doit contenir les chiffres <b>1, 2, 3 et 4</b> une seule fois !</div>
         <div class="ex-card" style="padding:8mm; text-align:center;"><table class="sudoku-grid">{trs}</table></div>
         """
         pages.append(make_page("JEUX DE LOGIQUE · SUDOKU", "Logique", body, pg))

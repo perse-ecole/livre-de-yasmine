@@ -221,8 +221,8 @@ def build_2ap_francais_ajouts(start_pg: int) -> tuple[list[str], list[tuple[str,
     ]
     for trim, title, qs in quizzes:
         q_html = "".join(
-            f'<div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">{html.escape(q)}</span></div><div class="seyes-area" style="min-height:16mm;">Ma réponse :</div></div>'
-            for q, _ in qs
+            f'<div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">Q{idx}</span><span class="ex-consigne">{html.escape(q)}</span></div><div class="seyes-area" style="min-height:16mm;">Ma réponse :</div></div>'
+            for idx, (q, _) in enumerate(qs, 1)
         )
         body = f"""
         <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar">Quiz Ludique</span></div>
@@ -293,9 +293,9 @@ def build_2ap_arabe_anglais_ajouts(start_pg: int) -> tuple[list[str], list[tuple
     # 3. Quiz Points de Langue Arabe (RTL) & Anglais (2 pages)
     body_ar_quiz = """
     <div class="sheet-title-row" dir="rtl"><h2 class="sheet-title ar">مُسَابَقَةُ اللُّغَةِ الْعَرَبِيَّةِ (Quiz)</h2><span class="sheet-title-ar">2AP</span></div>
-    <div class="ex-card" dir="rtl" style="margin-bottom:3mm; text-align:right;"><div class="ex-head"><span class="ex-num">١. مَا هُوَ اِسْمُ الْإِشَارَةِ الصَّحِيحُ لِـ «مَدْرَسَةٌ»؟ (هَذَا / هَذِهِ)</span></div><div class="ar-line-area" style="min-height:18mm;"></div></div>
-    <div class="ex-card" dir="rtl" style="margin-bottom:3mm; text-align:right;"><div class="ex-head"><span class="ex-num">٢. أَيُّ كَلِمَةٍ تَبْدَأُ بِـ «ال» الشَّمْسِيَّةِ؟ (الْقَمَرُ / الشَّمْسُ / الْبَيْتُ)</span></div><div class="ar-line-area" style="min-height:18mm;"></div></div>
-    <div class="ex-card" dir="rtl" style="flex:1; text-align:right;"><div class="ex-head"><span class="ex-num">٣. أَكْمِلْ بِـ (ة) أَوْ (ت) : وَرْدَ__ · بِنْ__ · سَيَّارَ__</span></div><div class="ar-line-area" style="min-height:18mm;"></div></div>
+    <div class="ex-card" dir="rtl" style="margin-bottom:3mm; text-align:right;"><div class="ex-head"><span class="ex-num">١</span><span class="ex-consigne">مَا هُوَ اِسْمُ الْإِشَارَةِ الصَّحِيحُ لِـ «مَدْرَسَةٌ»؟ (هَذَا / هَذِهِ)</span></div><div class="ar-line-area" style="min-height:18mm;"></div></div>
+    <div class="ex-card" dir="rtl" style="margin-bottom:3mm; text-align:right;"><div class="ex-head"><span class="ex-num">٢</span><span class="ex-consigne">أَيُّ كَلِمَةٍ تَبْدَأُ بِـ «ال» الشَّمْسِيَّةِ؟ (الْقَمَرُ / الشَّمْسُ / الْبَيْتُ)</span></div><div class="ar-line-area" style="min-height:18mm;"></div></div>
+    <div class="ex-card" dir="rtl" style="flex:1; text-align:right;"><div class="ex-head"><span class="ex-num">٣</span><span class="ex-consigne">أَكْمِلْ بِـ (ة) أَوْ (ت) : وَرْدَ__ · بِنْ__ · سَيَّارَ__</span></div><div class="ar-line-area" style="min-height:18mm;"></div></div>
     """
     pages.append(f"""<section class="page tome3"><div class="page-header"><span class="page-kicker">QUIZ ARABE · 2AP</span><span class="page-trimestre-pill">T1–T3</span></div><div class="page-content" style="flex:1;display:flex;flex-direction:column;">{body_ar_quiz}</div><div class="page-footer"><span>La Collection de Yasmine · 2AP · Tome 3</span><span class="page-num">{pg}</span></div></section>""")
     answers.append((f"Quiz Arabe (ص {pg})", "١) هَذِهِ | ٢) الشَّمْسُ | ٣) وَرْدَة، بِنْت، سَيَّارَة"))
@@ -303,9 +303,9 @@ def build_2ap_arabe_anglais_ajouts(start_pg: int) -> tuple[list[str], list[tuple
 
     body_en_quiz = """
     <div class="sheet-title-row"><h2 class="sheet-title">English Language Quiz (Let's Go 2)</h2><span class="sheet-title-ar">T1–T3</span></div>
-    <div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">1. Choose (am / is / are): I ____ seven. She ____ my sister.</span></div><div class="seyes-area" style="min-height:18mm;"></div></div>
-    <div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">2. Odd one out (Barrer l'intrus): apple · banana · ruler · orange</span></div><div class="seyes-area" style="min-height:18mm;"></div></div>
-    <div class="ex-card" style="flex:1;"><div class="ex-head"><span class="ex-num">3. Plural: one cat → two ____ | one book → three ____</span></div><div class="seyes-area" style="min-height:18mm;"></div></div>
+    <div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Choose (am / is / are): I ____ seven. She ____ my sister.</span></div><div class="seyes-area" style="min-height:18mm;"></div></div>
+    <div class="ex-card" style="margin-bottom:3mm;"><div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Odd one out (Barrer l'intrus): apple · banana · ruler · orange</span></div><div class="seyes-area" style="min-height:18mm;"></div></div>
+    <div class="ex-card" style="flex:1;"><div class="ex-head"><span class="ex-num">3</span><span class="ex-consigne">Plural: one cat → two ____ | one book → three ____</span></div><div class="seyes-area" style="min-height:18mm;"></div></div>
     """
     pages.append(f"""<section class="page tome3"><div class="page-header"><span class="page-kicker">ENGLISH QUIZ · 2AP</span><span class="page-trimestre-pill">T1–T3</span></div><div class="page-content" style="flex:1;display:flex;flex-direction:column;">{body_en_quiz}</div><div class="page-footer"><span>La Collection de Yasmine · 2AP · Tome 3</span><span class="page-num">{pg}</span></div></section>""")
     answers.append((f"English Quiz (p.{pg})", "1) am, is | 2) ruler | 3) cats, books"))

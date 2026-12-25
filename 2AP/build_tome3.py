@@ -155,7 +155,7 @@ def build_arabic_exercises(start_pg: int) -> tuple[list[str], list[tuple[str, st
             ("أَكْمِلْ بِـ (ج / ح / خ) : __مَلٌ · __لِيبٌ · __بْزٌ", "جَمَلٌ · حَلِيبٌ · خُبْزٌ"),
         ]),
         ("Trimestre 1", "الْحَرَكَاتُ الْقَصِيرَةُ", "Voyelles courtes (َ ُ ِ)", [
-            ("اضْبُطْ أَوَاخِرَ الْكَلِمَاتِ : كَتَبَ · قَلَمٌ · بِنْتٍ", "كَتَبَ · قَلَمٌ · بِنْتٍ"),
+            ("اضْبُطْ أَوَاخِرَ الْكَلِمَاتِ : كَتَب · قَلَم · بِنْت", "كَتَبَ · قَلَمٌ · بِنْتٍ"),
             ("صَنِّفْ حَسَبَ الْحَرَكَةِ الْأُولَى : أَسَدٌ · عُمَرُ · إِبْرِيقٌ", "فَتْحَة: أَسَدٌ | ضَمَّة: عُمَرُ | كَسْرَة: إِبْرِيقٌ"),
         ]),
         ("Trimestre 1", "الْمَدُّ بِالْأَلِفِ وَالْوَاوِ وَالْيَاءِ", "Voyelles longues", [
@@ -164,7 +164,7 @@ def build_arabic_exercises(start_pg: int) -> tuple[list[str], list[tuple[str, st
         ]),
         ("Trimestre 1", "السُّكُونُ وَالْمَقَاطِعُ الصَّوْتِيَّةُ", "Le Soukoun et les syllabes", [
             ("قَطِّعْ إِلَى مَقَاطِعَ صَوْتِيَّةٍ : مَدْرَسَةٌ · بُسْتَانٌ", "مَدْ/رَ/سَ/ةٌ · بُسْ/تَا/نٌ"),
-            ("ضَعِ السُّكُونَ فِي مَكَانِهِ : يَـلْـعَـبُ · شَـمْـسٌ", "يَلْعَبُ (لْ) · شَمْسٌ (مْ)"),
+            ("ضَعِ السُّكُونَ فِي مَكَانِهِ : يَـلـعَـبُ · شَـمـسٌ", "يَلْعَبُ (لْ) · شَمْسٌ (مْ)"),
         ]),
         ("Trimestre 1", "اللَّامُ الْقَمَرِيَّةُ وَاللَّامُ الشَّمْسِيَّةُ", "Al-Qamariya & Al-Shamsiya", [
             ("صَنِّفِ الْكَلِمَاتِ : الْقَمَرُ · الشَّمْسُ · الْكِتَابُ · النَّجْمُ", "قَمَرِيَّة: الْقَمَرُ، الْكِتَابُ | شَمْسِيَّة: الشَّمْسُ، النَّجْمُ"),
@@ -176,7 +176,7 @@ def build_arabic_exercises(start_pg: int) -> tuple[list[str], list[tuple[str, st
         ]),
         ("Trimestre 2", "الشَّدَّةُ", "La Shadda (consonne doublée)", [
             ("فُكَّ التَّضْعِيفَ كَالْمِثَالِ (مُعَلِّمٌ = لْ + لِ) : سُلَّمٌ · رُمَّانٌ", "لْ+لَ · مْ+مَا"),
-            ("ضَعِ الشَّدَّةَ عَلَى الْحَرْفِ الْمُنَاسِبِ : تُفَّاحٌ · قِطَّةٌ", "فّ · طّ"),
+            ("ضَعِ الشَّدَّةَ عَلَى الْحَرْفِ الْمُنَاسِبِ : تُفَاحٌ · قِطَةٌ", "تُفَّاحٌ (فّ) · قِطَّةٌ (طّ)"),
         ]),
         ("Trimestre 2", "التَّاءُ الْمَرْبُوطَةُ وَالتَّاءُ الْمَفْتُوحَةُ", "Ta marbouta & maftouha", [
             ("أَكْمِلْ بِـ (ة / ت) : حَدِيقَ__ · بَنَا__ · زَهْرَ__ · بَيْ__", "حَدِيقَةٌ · بَنَاتٌ · زَهْرَةٌ · بَيْتٌ"),
@@ -406,7 +406,7 @@ def main() -> None:
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome3.jpg')}" alt="Yasmine apprenant l'arabe et l'anglais" />
         </div>
-        <p class="cover-desc">8 histoires arabes entièrement vocalisées, 16 fiches de langue arabe, 8 histoires en anglais, 16 fiches Let's Go 2, cahier d'écriture et corrigés.</p>
+        <p class="cover-desc">28 histoires arabes entièrement vocalisées (8 récits + 20 contes illustrés), 16 fiches de langue arabe, 8 histoires en anglais, 16 fiches Let's Go 2, cahier d'écriture et corrigés.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>
@@ -436,7 +436,7 @@ def main() -> None:
         <div class="section-objectives">
           <h4>Au programme de la partie Arabe :</h4>
           <ul>
-            <li>8 histoires 100 % vocalisées (تشكيل كامل) avec morale et lexique</li>
+            <li>28 histoires 100 % vocalisées (تشكيل كامل) avec morale et lexique</li>
             <li>16 fiches d'exercices progressifs (T1, T2, T3)</li>
             <li>Atelier d'écriture et dictées préparées</li>
           </ul>
@@ -540,7 +540,7 @@ def main() -> None:
     <p class="toc-intro">Toute ton année d'Arabe (100 % vocalisé) et d'Anglais (niveau Let's Go 2), du 1er au 3e trimestre.</p>
     <div class="toc-group">
       <div class="toc-group-title"><span>Partie 1 · Langue Arabe (اللُّغَةُ الْعَرَبِيَّةُ)</span><span>p. 3</span></div>
-      <div class="toc-row"><span>Bibliothèque arabe : 8 récits 100 % vocalisés + lexique</span><span class="toc-pg">p. {pg_ar_lib}</span></div>
+      <div class="toc-row"><span>Bibliothèque arabe : 28 récits 100 % vocalisés + lexique</span><span class="toc-pg">p. {pg_ar_lib}</span></div>
       <div class="toc-row"><span>Exercices de langue arabe (16 fiches T1–T3)</span><span class="toc-pg">p. {pg_ar_ex}</span></div>
     </div>
     <div class="toc-group">
