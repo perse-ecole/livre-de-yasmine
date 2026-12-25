@@ -294,7 +294,7 @@ STORIES_3AP_FR_EXTRA = [
             ("Quelle leçon retient-on de cette fable ?", "Qu'il faut maîtriser sa parole et éviter la vanité."),
         ],
         "lang_q": "Écris au pluriel : « un canard voyageur · un beau village · une tortue curieuse ».",
-        "lang_a": "des canards voyageurs · des beaux villages · des tortues curieuses",
+        "lang_a": "des canards voyageurs · de beaux villages · des tortues curieuses",
     },
     {
         "title": "Le Singe et la Tortue",

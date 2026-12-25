@@ -176,7 +176,7 @@ def build_dictees_fr(level: str, start_pg: int) -> tuple[list[str], list[tuple[s
     bank = {
         "1AP": [
             ("Trimestre 1", "Dictée FR 1 · Mots simples (T1)", "papa · maman · ami · moto · lune · tapis", "papa · maman · ami · moto · lune · tapis"),
-            ("Trimestre 2", "Dictée FR 2 · Petits groupes nominaux (T2)", "un chat · une pomme · le vélo · la tortue · il joue", "Un chat joue. La tortue mange une pomme."),
+            ("Trimestre 2", "Dictée FR 2 · Petits groupes nominaux (T2)", "un · chat · joue · la · tortue · mange · une · pomme", "Un chat joue. La tortue mange une pomme."),
             ("Trimestre 3", "Dictée FR 3 · Courtes phrases (T3)", "Yasmine · école · livre · matin · joyeuse", "Le matin, Yasmine va à l'école avec son livre."),
         ],
         "2AP": [
@@ -265,8 +265,8 @@ def build_dictees_ar_en(level: str, start_pg: int) -> tuple[list[str], list[tupl
         ],
         "3AP": [
             ("Trimestre 1", "English Dictation 1 · Let's Go 3 Vocabulary (T1)", "breakfast · library · science · bicycle · mountain · weather", "breakfast · library · science · bicycle · mountain · weather"),
-            ("Trimestre 2", "English Dictation 2 · Present Tense (T2)", "usually · homework · afternoon · kitchen · helps", "In the afternoon, Amine finishes his homework and helps in the kitchen."),
-            ("Trimestre 3", "English Dictation 3 · Mini Paragraph (T3)", "adventure · island · compass · ocean · discovery", "The young explorers take a compass and sail across the blue ocean."),
+            ("Trimestre 2", "English Dictation 2 · Present Tense (T2)", "afternoon · finishes · homework · helps · kitchen", "In the afternoon, Amine finishes his homework and helps in the kitchen."),
+            ("Trimestre 3", "English Dictation 3 · Mini Paragraph (T3)", "explorers · compass · sail · across · ocean", "The young explorers take a compass and sail across the blue ocean."),
         ],
         "4AP": [
             ("Trimestre 1", "English Dictation 1 · Let's Go 4 Lexicon (T1)", "museum · continent · desert · camel · telescope · planet", "museum · continent · desert · camel · telescope · planet"),

@@ -19,7 +19,7 @@ PLATES_23 = [
     ("7. Robinson Crusoé sur son île", "../assets/illustrations_2AP/coloriage/coloriage_07_robinson.jpg", "Robinson Crusoé"),
     ("8. Le navire de Sinbad le marin", "../assets/illustrations_2AP/coloriage/coloriage_08_sinbad.jpg", "Sinbad le marin"),
     ("9. Deux chatons en promenade sur le lac", "../assets/illustrations_2AP/coloriage/coloriage_09_chaton.jpg", "الْقِطَّةُ وَالسِّبَاحَةُ"),
-    ("10. Le palmier et les dattes de l'oasis", "../assets/illustrations_2AP/coloriage/coloriage_10_pommier.jpg", "شَجَرَةُ الْبُسْتَانِ"),
+    ("10. Le beau pommier du verger", "../assets/illustrations_2AP/coloriage/coloriage_10_pommier.jpg", "شَجَرَةُ التُّفَّاحِ"),
     ("11. La tortue franchit la ligne d'arrivée", "../assets/illustrations_2AP/coloriage/coloriage_11_tortue.jpg", "Le Lièvre et la Tortue"),
     ("12. Peter Pan au-dessus des toits étoilés", "../assets/illustrations_2AP/coloriage/coloriage_12_peter_pan.jpg", "Peter Pan"),
     ("13. Le petit chaton curieux dans le jardin", "../assets/illustrations_1AP/coloriage/col1ap_02_chaton.jpg", "Récit 1AP/2AP"),

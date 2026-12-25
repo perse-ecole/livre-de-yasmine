@@ -102,8 +102,8 @@ def main() -> None:
 
     pg_games = pg
     sudokus = [
-        ("Sudoku 4×4 — Défi 3AP (1)", [["2","","4",""],["","1","","3"],["3","","1",""],["","4","","2"]], "L1:2,3,4,1 | L2:4,1,2,3 | L3:3,2,1,4 | L4:1,4,3,2"),
-        ("Sudoku 4×4 — Défi 3AP (2)", [["","3","","1"],["1","","4",""],["","2","","3"],["4","","1",""]], "L1:2,3,4,1/4,3,2,1..."),
+        ("Sudoku 4×4 — Défi 3AP (1)", [["2","","4",""],["","1","","3"],["3","","1",""],["","4","","2"]], "2341 / 4123 / 3214 / 1432"),
+        ("Sudoku 4×4 — Défi 3AP (2 · Grille A)", [["","","2",""],["","","4","3"],["3","2","1",""],["1","","",""]], "4321 / 2143 / 3214 / 1432"),
     ]
     for title, grid, sol in sudokus:
         trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in grid)
@@ -117,8 +117,8 @@ def main() -> None:
 
     # Sudokus 6x6 progressifs 3AP
     sudokus_6 = [
-        ("Sudoku 6×6 — Initiation 3AP", [[1,0,3,4,0,6],[4,5,0,1,2,0],[0,1,2,0,6,4],[5,0,4,2,0,1],[3,4,0,6,1,0],[0,2,1,0,4,5]], "L1:1,2,3,4,5,6 | L2:4,5,6,1,2,3"),
-        ("Sudoku 6×6 — Champion 3AP", [[0,2,0,4,5,0],[4,0,6,0,2,3],[2,3,0,5,0,1],[0,6,5,2,3,0],[3,0,2,0,1,5],[6,5,0,3,0,2]], "L1:1,2,3,4,5,6 | L2:4,5,6,1,2,3"),
+        ("Sudoku 6×6 — Initiation 3AP (Grille C)", [[4,0,5,2,0,6],[0,3,0,4,0,0],[1,0,2,0,6,0],[3,0,4,0,0,2],[5,2,0,6,0,1],[0,0,0,5,0,3]], "415236 / 236415 / 152364 / 364152 / 523641 / 641523"),
+        ("Sudoku 6×6 — Champion 3AP (Grille D)", [[3,0,0,5,6,2],[5,0,0,0,0,0],[1,4,5,0,2,3],[0,0,3,1,0,5],[0,0,0,2,0,1],[0,3,0,4,0,6]], "314562 / 562314 / 145623 / 623145 / 456231 / 231456"),
     ]
     for title, grid, sol in sudokus_6:
         trs = "".join("<tr>" + "".join(f'<td style="color:#000;">{c if c>0 else "&nbsp;"}</td>' for c in row) + "</tr>" for row in grid)
@@ -133,13 +133,13 @@ def main() -> None:
 
     # Mots mêlés & Message codé 3AP
     mots_meles = [
-        ("Mots mêlés : Corps Humain & Santé", ["POUMONCOEUR", "ESTOMACNEZX", "DENTSSANTEY", "EAUFRUITSAB", "SPORTMUSCLE", "MAINSPROPRE"], "POUMON, COEUR, ESTOMAC, NEZ, DENTS, SANTE, EAU, FRUITS, SPORT, MUSCLE, MAINS", "6 mots en ligne"),
-        ("Mots mêlés : Nature & Algérie 3AP", ["SOLEILPLUIE", "ARBREFORETX", "OLIVIERDUNE", "FENNECMERAB", "MONTAGNEVAL", "FLEURGRANGE"], "SOLEIL, PLUIE, ARBRE, FORET, OLIVIER, DUNE, FENNEC, MER, MONTAGNE, FLEUR", "7 mots en ligne"),
+        ("Mots mêlés : Corps Humain & Santé", ["POUMONCOEUR", "ESTOMACNEZX", "DENTSSANTEY", "EAUFRUITSAB", "SPORTMUSCLE", "MAINSPROPRE"], "POUMON, COEUR, ESTOMAC, NEZ, DENTS, SANTE, EAU, FRUITS, SPORT, MUSCLE, MAINS", "11 mots (POUMON, COEUR, ESTOMAC, NEZ, DENTS, SANTE, EAU, FRUITS, SPORT, MUSCLE, MAINS)"),
+        ("Mots mêlés : Nature & Algérie 3AP", ["SOLEILPLUIE", "ARBREFORETX", "OLIVIERDUNE", "FENNECMERAB", "MONTAGNEVAL", "FLEURGRANGE"], "SOLEIL, PLUIE, ARBRE, FORET, OLIVIER, DUNE, FENNEC, MER, MONTAGNE, FLEUR", "10 mots (SOLEIL, PLUIE, ARBRE, FORET, OLIVIER, DUNE, FENNEC, MER, MONTAGNE, FLEUR)"),
     ]
     for title, rows, words_txt, ans in mots_meles:
         trs = "".join("<tr>" + "".join(f"<td>{ch}</td>" for ch in r) + "</tr>" for r in rows)
         body = f"""
-        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">كَلِمَاتٌ مُتَقَاطِعَةٌ</span></div>
+        <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar ar">كَلِمَاتٌ مَخْفِيَّةٌ</span></div>
         <div class="tip-box"><strong>Mots à retrouver :</strong> {html.escape(words_txt)}</div>
         <div class="ex-card" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;"><table class="word-grid">{trs}</table></div>
         """

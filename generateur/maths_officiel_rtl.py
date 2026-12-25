@@ -157,7 +157,7 @@ def _fiche_std(
       <div class="ex-head" dir="rtl"><span class="ex-num">1</span><span class="ex-consigne ar">{ex1_q}</span></div>
       {ex1_html}
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5mm; margin-bottom:2.2mm;">
+    <div style="display:flex; flex-direction:column; gap:2mm; margin-bottom:2mm;">
       <div class="ex-card" dir="rtl" style="margin-bottom:0;">
         <div class="ex-head" dir="rtl"><span class="ex-num">2</span><span class="ex-consigne ar">{ex2_q}</span></div>
         {ex2_html}
@@ -169,9 +169,9 @@ def _fiche_std(
     </div>
     <div class="ex-card" dir="rtl" style="flex:1; margin-bottom:0;">
       <div class="ex-head" dir="rtl"><span class="ex-num">4</span><span class="ex-consigne ar">الْوَضْعِيَّةُ الْإِدْمَاجِيَّةُ :</span></div>
-      <p class="ar" style="color:#000; font-size:10pt; line-height:1.75; margin:0 0 1mm 0;">{pb_ar}</p>
-      <p dir="ltr" style="color:#475569; font-size:8.2pt; margin:0 0 1.5mm 0; text-align:left;"><em>Appui FR : {html.escape(pb_fr)}</em></p>
-      <div class="math-grid-area" style="min-height:20mm;" dir="rtl">الْحَلُّ وَالْعَمَلِيَّاتُ :</div>
+      <p class="ar" style="color:#000; font-size:9.8pt; line-height:1.7; margin:0 0 1mm 0;">{pb_ar}</p>
+      <p dir="ltr" style="color:#475569; font-size:8pt; margin:0 0 1.2mm 0; text-align:left;"><em>Appui FR : {html.escape(pb_fr)}</em></p>
+      <div class="math-grid-area" style="min-height:14mm;" dir="rtl">الْحَلُّ وَالْعَمَلِيَّاتُ :</div>
     </div>
     """
 

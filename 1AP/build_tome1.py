@@ -42,7 +42,7 @@ def main() -> None:
         <div class="cover-badge">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
         <h1 class="cover-main-title">Le Grand Livre de Yasmine</h1>
         <p class="cover-subtitle">Mathématiques &amp; Graphisme · 1AP (6 ans)</p>
-        <div class="cover-pills"><span class="cover-pill">Programme Algérien 1AP</span><span class="cover-pill">Arabe RTL + Appui FR</span><span class="cover-pill">T1–T3 + Corrigés</span></div>
+        <div class="cover-pills" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:4mm;"><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Programme Algérien 1AP</span><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Arabe RTL + Appui FR</span><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">T1–T3 + Corrigés</span></div>
       </div>
       <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:10mm;">
         <div style="border:4px solid #1e6fb8; border-radius:18px; padding:12mm; text-align:center; background:linear-gradient(135deg,#eef7ff 0%,#ffffff 100%); width:100%;">
