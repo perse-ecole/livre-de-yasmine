@@ -179,7 +179,7 @@
 
   <section class="note-box">
     <strong>التوثيق والفرز العلمي للأرشيف (106 ملف PDF):</strong>
-    تم فحص وفرز كل ملفات الأرشيف إلى مجلدات مستقلة في <code>sources_dzexams/1AS_lycee/</code>: استبعاد مواضيع الآداب (<code>_hors_filiere</code>: 26 ملفاً، منها مواضيع الفيزياء البصرية والضغط الجوي الخاصة بالآداب) ومواضيع الفصول الأخرى (<code>_hors_trimestre</code>: 11 ملفاً). تم دمج نموذج <strong>T2-C1 V3.2 (الدوال الناطقة)</strong> في مادة الرياضيات، وبناء دروس أصلية متوافقة مع المنهج الجزائري للفرنسية والإنجليزية (لعدم وجود ملفات لهما في الأرشيف).
+    تم فحص وفرز كل ملفات الأرشيف بصرياً صفحةً بصفحة إلى مجلدات مستقلة في <code>sources_dzexams/1AS_lycee/</code>: استبعاد مواضيع الآداب والملفات ذات الترميز المعطوب (<code>_hors_filiere</code>: 40 ملفاً، منها فيزياء الآداب والتاريخ والجغرافيا للآداب) ومواضيع الفصول الأخرى (<code>_hors_trimestre</code>: 13 ملفاً). المواضيع الموثّقة للفصل الثاني 1 ج م ع ت: 14 رياضيات، 18 علوم الطبيعة والحياة، 11 علوم إسلامية، 7 لغة عربية، 3 فيزياء. تم دمج <strong>نموذج T2-C1 V3.2 كاملاً (30 تمريناً وحلاً)</strong> في الرياضيات، وبناء دروس أصلية موافقة للمنهاج الجزائري في الفرنسية والإنجليزية.
   </section>
 </main>
 
@@ -188,79 +188,84 @@ const SUBJECTS = [
   {
     slug: "maths",
     title: "الرياضيات (Maths)",
-    badge: "3 محاور · 9 تمارين · DZExams + T2-C1 V3.2",
-    desc: "عموميات على الدوال والشفعية، الدوال الناطقة وجدول الإشارة، الأشعة والمعالم ومعادلة المستقيم.",
+    badge: "4 محاور · 48 تمريناً (منها 30 من T2-C1 V3.2) · 3 اختبارات",
+    desc: "عموميات على الدوال والشفعية، الدوال الناطقة وجدول الإشارة (V3.2)، الحصر والقيمة المطلقة، الأشعة والمعالم.",
     pdfCours: "maths/1AS_Maths_T2_Cours_Exercices.pdf",
     pdfCorr: "maths/1AS_Maths_T2_Corriges_Evaluations.pdf",
-    totalItems: 12
+    totalItems: 64
   },
   {
     slug: "physique",
     title: "العلوم الفيزيائية (Physique)",
-    badge: "3 محاور · 9 تمارين · ميكانيك + كيمياء",
+    badge: "3 محاور · 18 تمريناً · DZExams + اختبار فصلي",
     desc: "القوة والحركات ومبدأ العطالة، كمية المادة (المول)، التركيز المولي والتمديد والغاز المثالي.",
     pdfCours: "physique/1AS_Physique_T2_Cours_Exercices.pdf",
     pdfCorr: "physique/1AS_Physique_T2_Corriges_Evaluations.pdf",
-    totalItems: 12
+    totalItems: 30
   },
   {
     slug: "sciences",
     title: "علوم الطبيعة والحياة (SNV)",
-    badge: "3 محاور · 9 تمارين · منهجية علمية",
+    badge: "3 محاور · 18 تمريناً · DZExams + اختبار فصلي",
     desc: "التنفس والتخمر وإنتاج الطاقة، التركيب الضوئي، والتحكم العصبي والهرموني في الوتيرة القلبية.",
     pdfCours: "sciences/1AS_Sciences_SNV_T2_Cours_Exercices.pdf",
     pdfCorr: "sciences/1AS_Sciences_SNV_T2_Corriges_Evaluations.pdf",
-    totalItems: 12
+    totalItems: 30
   },
   {
     slug: "arabe",
     title: "اللغة العربية وآدابها (Arabe)",
-    badge: "3 محاور · 9 تمارين · أدب وبلاغة وقواعد",
-    desc: "شعر صدر الإسلام، التشبيه والاستعارة والكناية، اسم الفاعل والمفعول والممنوع من الصرف.",
+    badge: "3 محاور · 18 تمريناً · أدب وبلاغة وقواعد",
+    desc: "شعر صدر الإسلام، التشبيه والاستعارة والكناية والطباق، اسم الفاعل والمفعول والممنوع من الصرف.",
     pdfCours: "arabe/1AS_Arabe_T2_Cours_Exercices.pdf",
     pdfCorr: "arabe/1AS_Arabe_T2_Corriges_Evaluations.pdf",
-    totalItems: 12
+    totalItems: 30
   },
   {
     slug: "islamia",
     title: "العلوم الإسلامية (Islamia)",
-    badge: "محوران · 6 تمارين · DZExams موثّق",
-    desc: "دلائل قدرة الله (الأنعام 95–99)، أحكام النون الساكنة، حديث الكسب الحلال، الصلاة والصيام.",
+    badge: "محوران · 12 تمريناً · DZExams موثّق",
+    desc: "دلائل قدرة الله (الأنعام 95–99)، أحكام التجويد، حديث الكسب الحلال، الصلاة والصيام، القرض والإعارة.",
     pdfCours: "islamia/1AS_Islamia_T2_Cours_Exercices.pdf",
     pdfCorr: "islamia/1AS_Islamia_T2_Corriges_Evaluations.pdf",
-    totalItems: 8
+    totalItems: 20
   },
   {
     slug: "francais",
     title: "اللغة الفرنسية (Français)",
-    badge: "تدريب أصيل موافق للمنهاج الجزائري",
+    badge: "تدريب أصيل موافق للمنهاج الجزائري · 12 تمريناً",
     orig: true,
     desc: "Le texte explicatif, les procédés explicatifs, l'objectivité, la voix passive, cause & conséquence.",
     pdfCours: "francais/1AS_Francais_T2_Cours_Exercices.pdf",
     pdfCorr: "francais/1AS_Francais_T2_Corriges_Evaluations.pdf",
-    totalItems: 8
+    totalItems: 20
   },
   {
     slug: "anglais",
     title: "اللغة الإنجليزية (English)",
-    badge: "تدريب أصيل موافق للمنهاج الجزائري",
+    badge: "تدريب أصيل موافق للمنهاج الجزائري · 12 تمريناً",
     orig: true,
     desc: "Our Findings Show (Reported Speech) & Back to Nature (Conditionals Type 0 & 1, Environment).",
     pdfCours: "anglais/1AS_Anglais_T2_Cours_Exercices.pdf",
     pdfCorr: "anglais/1AS_Anglais_T2_Corriges_Evaluations.pdf",
-    totalItems: 8
+    totalItems: 20
   }
 ];
 
 function renderSubjects() {
   const grid = document.getElementById("subjects-grid");
   const st = JSON.parse(localStorage.getItem("ryan_1as_t2_progress_v1") || "{}");
-  let gDone = 0, gTotal = 0;
+  let gDone = 0, gRetry = 0, gFailed = 0, gTotal = 0;
 
   grid.innerHTML = SUBJECTS.map(s => {
     const subState = st[s.slug] || {};
-    const done = Object.entries(subState).filter(([k, v]) => v === "done" || v === true).length;
+    const entries = Object.entries(subState);
+    const done = entries.filter(([k, v]) => (k.startsWith("ex_") && v === "done") || (k.startsWith("qq_") && v === "passed")).length;
+    const retry = entries.filter(([k, v]) => k.startsWith("ex_") && v === "retry").length;
+    const failed = entries.filter(([k, v]) => k.startsWith("qq_") && v === "failed").length;
     gDone += done;
+    gRetry += retry;
+    gFailed += failed;
     gTotal += s.totalItems;
     const pct = Math.round((done / s.totalItems) * 100);
     return `
@@ -269,7 +274,7 @@ function renderSubjects() {
           <span class="tag ${s.orig ? 'tag-orig' : ''}">${s.badge}</span>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
-          <small style="color:#0f766e;font-weight:700;">التقدّم: ${done}/${s.totalItems} (${pct}%)</small>
+          <small style="color:#0f766e;font-weight:700;">✅ ناجح: ${done}/${s.totalItems} (${pct}%) · 🔁 مراجعة: ${retry} · ❌ أخطاء: ${failed}</small>
         </div>
         <div class="actions">
           <a class="btn btn-main" href="${s.slug}/index.html">🚀 افتح الدرس التفاعلي (5 خطوات)</a>
@@ -281,7 +286,7 @@ function renderSubjects() {
 
   const gPct = gTotal ? Math.round((gDone / gTotal) * 100) : 0;
   document.getElementById("global-prog-bar").style.width = gPct + "%";
-  document.getElementById("global-prog-label").textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+  document.getElementById("global-prog-label").textContent = `✅ ${gDone}/${gTotal} (${gPct}%) · 🔁 للمراجعة: ${gRetry} · ❌ أخطاء اختبار: ${gFailed}`;
 }
 
 function selectTrim(t) {

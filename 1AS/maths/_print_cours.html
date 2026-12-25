@@ -152,8 +152,8 @@ table.data-table th { background: #ececec; font-weight: bold; }
 </style></head><body class="rtl">
 <div class="cover-page">
   <div class="cover-top">الكتاب الشامل لريان — السنة الأولى ثانوي جذع مشترك علوم وتكنولوجيا (1 ج م ع ت) · الفصل الثاني</div>
-  <div class="cover-title">الرياضيات — السنة الأولى ثانوي (1 ج م ع ت)<br><small style="font-size:13pt;">الفصل الثاني: عموميات على الدوال · الدوال الناطقة · الأشعة والمعالم</small></div>
-  <div class="cover-sub">الدرس الذكي (5 خطوات) + تمارين متدرّجة + مواضيع DZExams محقّقة</div>
+  <div class="cover-title">الرياضيات — السنة الأولى ثانوي (1 ج م ع ت)<br><small style="font-size:13pt;">الفصل الثاني: عموميات على الدوال · الدوال الناطقة (T2-C1 V3.2) · الحصر والقيمة المطلقة · الأشعة والمعالم</small></div>
+  <div class="cover-sub">الدرس الذكي (5 خطوات) + 48 تمريناً متدرّجاً + مواضيع DZExams + اختبار فصلي نموذجي</div>
   <div>
     <span class="badge">الخطوة 1: أفهم الدرس</span>
     <span class="badge">الخطوة 2: أتعلم الطريقة</span>
@@ -162,7 +162,7 @@ table.data-table th { background: #ececec; font-weight: bold; }
   </div>
   <div class="cover-summary">
     <strong>محتوى هذا الدفتر (الطبعة الاقتصادية أبيض/أسود):</strong><br>
-    • عموميات على الدوال، التغيرات والشفعية<br>• الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2)<br>• الأشعة، المعالم ومعادلة مستقيم<br>
+    • عموميات على الدوال، التغيرات والشفعية<br>• الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2 — 30 تمريناً كاملاً)<br>• الحصر، المجالات، المسافة والقيمة المطلقة<br>• الأشعة، المعالم ومعادلة مستقيم<br>
     • فروض واختبارات نموذجية + مواضيع حقيقية من DZExams مصنّفة ومحقّقة.
   </div>
   <div class="cover-info">
@@ -171,7 +171,7 @@ table.data-table th { background: #ececec; font-weight: bold; }
 </div>
 <h1 class="part-title">فهرس المحاور والوحدات — الفصل الثاني</h1>
 <div class="box">
-  <div class="toc-row"><span><strong>1. عموميات على الدوال، التغيرات والشفعية</strong></span><span>3 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2)</strong></span><span>3 تمارين + اختبار</span></div><div class="toc-row"><span><strong>3. الأشعة، المعالم ومعادلة مستقيم</strong></span><span>3 تمارين + اختبار</span></div>
+  <div class="toc-row"><span><strong>1. عموميات على الدوال، التغيرات والشفعية</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>2. الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2 — 30 تمريناً كاملاً)</strong></span><span>30 تمارين + اختبار</span></div><div class="toc-row"><span><strong>3. الحصر، المجالات، المسافة والقيمة المطلقة</strong></span><span>6 تمارين + اختبار</span></div><div class="toc-row"><span><strong>4. الأشعة، المعالم ومعادلة مستقيم</strong></span><span>6 تمارين + اختبار</span></div>
   <div class="toc-row"><span><strong>التقييم الشامل (فروض واختبارات الفصل الثاني)</strong></span><span>نموذجان + مواضيع DZExams</span></div>
 </div>
 
@@ -179,99 +179,169 @@ table.data-table th { background: #ececec; font-weight: bold; }
 <h2 class="lesson-title">المحور 1: عموميات على الدوال، التغيرات والشفعية</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> أن يتمكّن ريان من تحديد مجموعة تعريف دالة، قراءة الصور والسوابق بيانياً وحسابياً، وتشكيل جدول التغيرات وتحديد شفعية الدالة.</p>
-              <p><strong>لماذا هذا الدرس مهم؟</strong> لأنّ الدوال هي محور الرياضيات في الطور الثانوي (من 1AS إلى البكالوريا) لفهم الظواهر وتغيراتها.</p>
+              <p><strong>الهدف:</strong> تحديد مجموعة تعريف دالة، قراءة الصور والسوابق بيانياً وحسابياً، تشكيل جدول التغيرات وتحديد القيم الحدية وشفعية الدالة.</p>
+              <p><strong>لماذا هذا الدرس مهم؟</strong> لأنّ الدوال هي لغة التغيّر في الرياضيات والفيزياء وعلوم الطبيعة طوال المرحلة الثانوية.</p>
               <div class="formula">f : D_f → ℝ &nbsp;|&nbsp; y = f(x) &nbsp;⇐&nbsp; y صورة x ، و x سابقة لـ y</div>
               <ul>
                 <li><strong>مجموعة التعريف <span class="ltr">D_f</span>:</strong> مجموعة قيم <span class="ltr">x</span> التي تقبل حساب <span class="ltr">f(x)</span>.</li>
-                <li><strong>الدالة الزوجية:</strong> <span class="ltr">D_f</span> متناظر بالنسبة إلى 0 و <span class="ltr">f(−x) = f(x)</span> (منحناها متناظر بالنسبة لمحور التراتيب).</li>
-                <li><strong>الدالة الفردية:</strong> <span class="ltr">D_f</span> متناظر بالنسبة إلى 0 و <span class="ltr">f(−x) = −f(x)</span> (منحناها متناظر بالنسبة للمبدأ O).</li>
+                <li><strong>اتجاه التغير:</strong> متزايدة إذا كان <span class="ltr">x₁ < x₂ ⇒ f(x₁) ≤ f(x₂)</span>؛ متناقصة إذا انعكس الترتيب.</li>
+                <li><strong>الدالة الزوجية:</strong> <span class="ltr">D_f</span> متناظر بالنسبة إلى 0 و <span class="ltr">f(−x) = f(x)</span> (تناظر بالنسبة لمحور التراتيب).</li>
+                <li><strong>الدالة الفردية:</strong> <span class="ltr">D_f</span> متناظر بالنسبة إلى 0 و <span class="ltr">f(−x) = −f(x)</span> (تناظر بالنسبة للمبدأ O).</li>
               </ul>
             </div>
 <h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>مثال محلول خطوة بخطوة:</strong> لتكن الدالة <span class="ltr">g(x) = (x³ + 2x) / (|x| + 2)</span> المعرفة على <span class="ltr">ℝ</span>. ادرس شفعية <span class="ltr">g</span>.</p>
-              <p><strong>الخطوة 1 (شرط التناظر):</strong> مجموعة التعريف <span class="ltr">D_g = ℝ</span> متناظرة بالنسبة للصفر، إذن من أجل كل <span class="ltr">x ∈ ℝ</span> لدينا <span class="ltr">−x ∈ ℝ</span>.</p>
-              <p><strong>الخطوة 2 (حساب <span class="ltr">g(−x)</span>):</strong><br>
-              <span class="ltr">g(−x) = ((−x)³ + 2(−x)) / (|−x| + 2) = (−x³ − 2x) / (|x| + 2) = −(x³ + 2x) / (|x| + 2) = −g(x)</span>.</p>
-              <p><strong>النتيجة:</strong> الدالة <span class="ltr">g</span> <strong>فردية</strong> لأنّ <span class="ltr">g(−x) = −g(x)</span>.</p>
-              <p><strong>💡 نصيحة:</strong> دائماً تأكّد من تناظر <span class="ltr">D_f</span> قبل حساب <span class="ltr">f(−x)</span>، وتذكّر أنّ <span class="ltr">|−x| = |x|</span>.</p>
+              <p><strong>مثال محلول خطوة بخطوة:</strong> لتكن <span class="ltr">g(x) = (x³ + 2x) / (|x| + 2)</span> المعرفة على <span class="ltr">ℝ</span>. ادرس شفعية <span class="ltr">g</span>.</p>
+              <p><strong>الخطوة 1:</strong> <span class="ltr">D_g = ℝ</span> متناظرة بالنسبة إلى 0.<br>
+              <strong>الخطوة 2:</strong> <span class="ltr">g(−x) = ((−x)³ + 2(−x)) / (|−x| + 2) = −(x³ + 2x) / (|x| + 2) = −g(x)</span>.<br>
+              <strong>النتيجة:</strong> <span class="ltr">g</span> دالة <strong>فردية</strong>.</p>
+              <p><strong>💡 نصيحة:</strong> لإيجاد السوابق بيانياً للعدد <span class="ltr">k</span>، ارسم المستقيم الأفقي <span class="ltr">y = k</span> واقرأ فواصل نقط تقاطعه مع المنحنى <span class="ltr">(C_f)</span>.</p>
             </div>
-<div class="warn"><strong>أخطاء شائعة يجب تجنّبها:</strong> الخلط بين الصورة (نعوّض <span class='ltr'>x</span>) والسابقة (نحل المعادلة <span class='ltr'>f(x) = k</span>)، أو نسيان التحقق من تناظر <span class='ltr'>D_f</span> عند دراسة الشفعية.</div>
+<div class="warn"><strong>أخطاء شائعة:</strong> الخلط بين الصورة والسابقة، أو نسيان التحقق من تناظر <span class='ltr'>D_f</span> عند دراسة الشفعية.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
-<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> لتكن <span class='ltr'>f(x) = x² − 4x + 3</span>. احسب <span class='ltr'>f(0)</span> و <span class='ltr'>f(2)</span>، ثم أوجد سوابق العدد <span class='ltr'>3</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
-<div class="exo"><strong>تمرين 2 (متوسط 🟡):</strong> ادرس شفعية الدالتين: <span class='ltr'>h(x) = x⁴ − 3x² + 1</span> على <span class='ltr'>ℝ</span>، و <span class='ltr'>k(x) = 2x / (x² − 1)</span> على <span class='ltr'>ℝ \ {−1, 1}</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
-<div class="exo"><strong>تمرين 3 (متقدّم 🔴):</strong> دالة <span class='ltr'>f</span> متزايدة تماماً على <span class='ltr'>[−3 ; 1]</span> ومتناقصة تماماً على <span class='ltr'>[1 ; 5]</span>. قارن بين <span class='ltr'>f(−2)</span> و <span class='ltr'>f(0)</span> ثم بين <span class='ltr'>f(2)</span> و <span class='ltr'>f(4)</span> مع التعليل.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> لتكن <span class='ltr'>f(x) = x² − 4x + 3</span>. احسب <span class='ltr'>f(0)</span> و <span class='ltr'>f(2)</span>، ثم أوجد سوابق <span class='ltr'>3</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 2 (سهل 🟢):</strong> عيّن مجموعة تعريف <span class='ltr'>u(x) = √(2x − 6)</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 3 (متوسط 🟡):</strong> ادرس شفعية <span class='ltr'>h(x) = x⁴ − 3x² + 1</span> على <span class='ltr'>ℝ</span> و <span class='ltr'>k(x) = 2x / (x² − 1)</span> على <span class='ltr'>ℝ \ {−1, 1}</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 4 (متوسط 🟡):</strong> بين أنّ <span class='ltr'>f(x) = x² − 4x + 5 = (x − 2)² + 1</span>، ثم استنتج القيمة الحدية الصغرى لـ <span class='ltr'>f</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 5 (متقدّم 🔴):</strong> دالة <span class='ltr'>f</span> متزايدة تماماً على <span class='ltr'>[−3 ; 1]</span> ومتناقصة تماماً على <span class='ltr'>[1 ; 5]</span>. قارن بين <span class='ltr'>f(−2)</span> و <span class='ltr'>f(0)</span> ثم بين <span class='ltr'>f(2)</span> و <span class='ltr'>f(4)</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 6 (متقدّم 🔴):</strong> ادرس اتجاه تغير <span class='ltr'>f(x) = −2x² + 3</span> على <span class='ltr'>[0 ; +∞[</span> باستعمال التعريف (بفرض <span class='ltr'>0 ≤ a < b</span>).<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
 <h3 class="sec-title">الخطوة 5 — أختبر نفسي (اختبار سريع للمحور 1)</h3>
-<div class="box"><strong>س1:</strong> إذا كانت <span class='ltr'>f</span> دالة زوجية وكان <span class='ltr'>f(3) = −5</span> فإنّ <span class='ltr'>f(−3)</span> يساوي:<br><small>(A) 5 &nbsp;|&nbsp; (B) −5 &nbsp;|&nbsp; (C) 3 &nbsp;|&nbsp; (D) 0</small></div>
+<div class="box"><strong>س1:</strong> إذا كانت <span class='ltr'>f</span> دالة زوجية و <span class='ltr'>f(3) = −5</span> فإنّ <span class='ltr'>f(−3)</span> يساوي:<br><small>(A) 5 &nbsp;|&nbsp; (B) −5 &nbsp;|&nbsp; (C) 3 &nbsp;|&nbsp; (D) 0</small></div>
 <div class="box"><strong>س2:</strong> سابقة العدد 7 بالدالة <span class='ltr'>f(x) = 2x + 1</span> هي:<br><small>(A) 15 &nbsp;|&nbsp; (B) 3 &nbsp;|&nbsp; (C) 4 &nbsp;|&nbsp; (D) −3</small></div>
+<div class="box"><strong>س3:</strong> مجموعة تعريف <span class='ltr'>√(x − 5)</span> هي:<br><small>(A) ]5;+∞[ &nbsp;|&nbsp; (B) [5;+∞[ &nbsp;|&nbsp; (C) ℝ \ {5} &nbsp;|&nbsp; (D) [0;+∞[</small></div>
+<div class="box"><strong>س4:</strong> منحنى الدالة الفردية متناظر بالنسبة إلى:<br><small>(A) محور الفواصل &nbsp;|&nbsp; (B) محور التراتيب &nbsp;|&nbsp; (C) المبدأ O &nbsp;|&nbsp; (D) المستقيم y=x</small></div>
 <div class="page-break"></div>
-<h2 class="lesson-title">المحور 2: الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2)</h2>
+<h2 class="lesson-title">المحور 2: الدوال الناطقة وجدول الإشارة (نموذج T2-C1 V3.2 — 30 تمريناً كاملاً)</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> تحديد مجموعة تعريف الدالة الناطقة <span class="ltr">f(x) = P(x)/Q(x)</span>، استخراج القيم الممنوعة، وبناء جدول الإشارة لحل المتراجحات.</p>
+              <p><strong>الهدف:</strong> إتقان تعيين مجموعة تعريف الدالة الناطقة <span class="ltr">f(x) = P(x)/Q(x)</span>، القيم الممنوعة، جدول الإشارة، حل المعادلات والمتراجحات، والتفكيك التناظري.</p>
               <div class="formula">f(x) = P(x) / Q(x) &nbsp;&nbsp;مع&nbsp;&nbsp; Q(x) ≠ 0</div>
               <ul>
-                <li><strong>القيمة الممنوعة:</strong> كل قيمة تعدم المقام <span class="ltr">Q(x) = 0</span> وتُمثّل في جدول الإشارة بخطين متوازيين <span class="ltr">||</span>.</li>
-                <li><strong>إشارة ثنائي الحد <span class="ltr">ax + b</span>:</strong> ينعدم عند <span class="ltr">−b/a</span>، قبل الجذر عكس إشارة <span class="ltr">a</span> وبعده نفس إشارة <span class="ltr">a</span>.</li>
+                <li><strong>الشرط الأساسي:</strong> القسمة على الصفر مستحيلة، لذا نستبعد جذور المقام ونضع عندها خطين <span class="ltr">||</span>.</li>
+                <li><strong>حل معادلة <span class="ltr">P(x)/Q(x) = 0</span>:</strong> يكافئ <span class="ltr">P(x) = 0</span> مع <span class="ltr">Q(x) ≠ 0</span> (لا نقبل أبداً قيمة ممنوعة كحل!).</li>
               </ul>
             </div>
 <h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>مثال محلول:</strong> حل في <span class="ltr">ℝ</span> المتراجحة <span class="ltr">(x − 1) / (x + 2) ≥ 0</span>.</p>
-              <p><strong>الخطوة 1 (القيمة الممنوعة):</strong> <span class="ltr">x + 2 = 0 ⇔ x = −2</span> (ممنوعة).</p>
-              <p><strong>الخطوة 2 (جذر البسط):</strong> <span class="ltr">x − 1 = 0 ⇔ x = 1</span> (مقبول لأنّ المتراجحة <span class="ltr">≥</span>).</p>
-              <p><strong>الخطوة 3 (جدول الإشارة):</strong> على <span class="ltr">]−∞ ; −2[</span> كلاهما سالب فالكسر موجب (+)؛ على <span class="ltr">]−2 ; 1[</span> سالب (−)؛ على <span class="ltr">[1 ; +∞[</span> موجب (+).</p>
-              <p><strong>الحل:</strong> <span class="ltr">S = ]−∞ ; −2[ ∪ [1 ; +∞[</span>.</p>
+              <p><strong>مثال موجّه:</strong> حلّ في <span class="ltr">ℝ \ {−2}</span> المتراجحة <span class="ltr">(x − 1)/(x + 2) ≥ 0</span>.</p>
+              <p>1) المقام ينعدم عند <span class="ltr">−2</span> (قيمة ممنوعة <span class="ltr">||</span>).<br>
+              2) البسط ينعدم عند <span class="ltr">1</span>.<br>
+              3) الإشارات: على <span class="ltr">]−∞ ; −2[</span> موجب (+)؛ على <span class="ltr">]−2 ; 1[</span> سالب (−)؛ على <span class="ltr">[1 ; +∞[</span> موجب (+).<br>
+              4) <strong>الحل:</strong> <span class="ltr">S = ]−∞ ; −2[ ∪ [1 ; +∞[</span>.</p>
             </div>
-<div class="warn"><strong>تنبيه مهم:</strong> القيمة الممنوعة <span class='ltr'>−2</span> يكون المجال عندها دائماً <strong>مفتوحاً</strong> حتى لو كانت المتراجحة <span class='ltr'>≥</span> أو <span class='ltr'>≤</span>!</div>
+<div class="warn"><strong>تنبيه T2-C1 V3.2:</strong> لا تختزل <span class='ltr'>(x−2)</span> قبل تحديد <span class='ltr'>D_f</span>! والمجال عند القيمة الممنوعة مفتوح دائماً.</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
-<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> عيّن مجموعة تعريف <span class='ltr'>k(x) = (3x − 1)/(2x + 6)</span> و <span class='ltr'>m(x) = x/(x² − 9)</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
-<div class="exo"><strong>تمرين 2 (متوسط 🟡):</strong> ادرس إشارة <span class='ltr'>f(x) = (2x − 4)/(−x + 3)</span> واستنتج حلول <span class='ltr'>f(x) > 0</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
-<div class="exo"><strong>تمرين 3 (متقدّم 🔴):</strong> تحقّق أنّ <span class='ltr'>f(x) = (2x + 5)/(x + 1) = 2 + 3/(x + 1)</span> ثم ادرس تغيرات <span class='ltr'>f</span> على <span class='ltr'>]−1 ; +∞[</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> <strong>C1-F01:</strong> عيّن <span class="ltr">D<sub>f</sub></span> لـ <span class="ltr">f(x) = 1/(x − 5)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 2 (سهل 🟢):</strong> <strong>C1-F02:</strong> عيّن <span class="ltr">D<sub>f</sub></span> لـ <span class="ltr">f(x) = (x+1)/(x+4)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 3 (سهل 🟢):</strong> <strong>C1-F03:</strong> عيّن <span class="ltr">D<sub>f</sub></span> لـ <span class="ltr">f(x) = 2/(x² + 3)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 4 (سهل 🟢):</strong> <strong>C1-F04:</strong> احسب <span class="ltr">f(0)</span> و<span class="ltr">f(2)</span> لـ <span class="ltr">f(x) = (x+1)/(x−1)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 5 (سهل 🟢):</strong> <strong>C1-F05:</strong> هل <span class="ltr">3</span> ينتمي إلى مجموعة تعريف <span class="ltr">(x+2)/(x−3)</span>؟<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 6 (سهل 🟢):</strong> <strong>C1-F06:</strong> حلّ في <span class="ltr">R \ {1}</span> المعادلة <span class="ltr">(x − 4)/(x − 1) = 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 7 (سهل 🟢):</strong> <strong>C1-F07:</strong> حلّ في <span class="ltr">R \ {0}</span> المعادلة <span class="ltr">(2x + 6)/x = 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 8 (سهل 🟢):</strong> <strong>C1-F08:</strong> ادرس إشارة المقام <span class="ltr">x + 2</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 9 (سهل 🟢):</strong> <strong>C1-F09:</strong> ادرس إشارة البسط <span class="ltr">3 − x</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 10 (سهل 🟢):</strong> <strong>C1-F10:</strong> اكتب <span class="ltr">1 + 2/(x−1)</span> على شكل كسر واحد.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 11 (متوسط 🟡):</strong> <strong>C1-M01:</strong> عيّن <span class="ltr">D<sub>f</sub></span> لـ <span class="ltr">(x+1)/(x² − 4)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 12 (متوسط 🟡):</strong> <strong>C1-M02:</strong> اكتب <span class="ltr">(2x + 5)/(x + 1)</span> على الشكل <span class="ltr">α + β/(x + 1)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 13 (متوسط 🟡):</strong> <strong>C1-M03:</strong> حلّ في <span class="ltr">R \ {−2}</span> المتراجحة <span class="ltr">(x − 1)/(x + 2) ≥ 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 14 (متوسط 🟡):</strong> <strong>C1-M04:</strong> حلّ في <span class="ltr">R \ {3}</span> المتراجحة <span class="ltr">(2x + 4)/(x − 3) &lt; 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 15 (متوسط 🟡):</strong> <strong>C1-M05:</strong> اختزل <span class="ltr">(x² − 9)/(x − 3)</span> على <span class="ltr">R \ {3}</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 16 (متوسط 🟡):</strong> <strong>C1-M06:</strong> حلّ في <span class="ltr">R \ {1}</span> المعادلة <span class="ltr">(x² − 1)/(x − 1) = 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 17 (متوسط 🟡):</strong> <strong>C1-M07:</strong> أنشئ جدول إشارة <span class="ltr">(x + 3)/(2 − x)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 18 (متوسط 🟡):</strong> <strong>C1-M08:</strong> حدّد شعاع الانسحاب المرتبط بـ <span class="ltr">y = 2 + 3/(x − 1)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 19 (متوسط 🟡):</strong> <strong>C1-M09:</strong> قارن بين <span class="ltr">f(x) = (x+1)/(x−2)</span> و<span class="ltr">0</span> عند <span class="ltr">x = 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 20 (متوسط 🟡):</strong> <strong>C1-M10:</strong> بسّط <span class="ltr">1/(x − 1) − 1/(x + 1)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 21 (متقدّم 🔴):</strong> <strong>C1-A01:</strong> عيّن <span class="ltr">D<sub>f</sub></span> لـ <span class="ltr">(x − 1)/(x² − 5x + 6)</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 22 (متقدّم 🔴):</strong> <strong>C1-A02:</strong> بيّن أنّ <span class="ltr">(3x − 2)/(x − 1) = 3 + 1/(x − 1)</span> واستنتج تغيّراتها.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 23 (متقدّم 🔴):</strong> <strong>C1-A03:</strong> حلّ في <span class="ltr">R \ {−1 ; 2}</span> المتراجحة <span class="ltr">(x − 3)/((x+1)(x−2)) ≤ 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 24 (متقدّم 🔴):</strong> <strong>C1-A04:</strong> حلّ في <span class="ltr">R \ {2}</span> المعادلة <span class="ltr">(x² − 3x + 2)/(x − 2) = 0</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 25 (متقدّم 🔴):</strong> <strong>C1-A05:</strong> ادرس شفعية <span class="ltr">f(x) = x / (x² + 1)</span> على <span class="ltr">R</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 26 (متقدّم 🔴):</strong> <strong>C1-A06:</strong> ادرس شفعية <span class="ltr">g(x) = 1 / (x² − 4)</span> على <span class="ltr">R \ {−2 ; 2}</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 27 (متقدّم 🔴):</strong> <strong>C1-A07:</strong> قارن <span class="ltr">f(x) = (2x+1)/(x+1)</span> مع <span class="ltr">2</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 28 (متقدّم 🔴):</strong> <strong>C1-A08:</strong> حلّ في <span class="ltr">R \ {0}</span> المتراجحة <span class="ltr">1/x ≤ 2</span>.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 29 (متقدّم 🔴):</strong> <strong>C1-A09:</strong> عيّن قيم <span class="ltr">x</span> التي تجعل <span class="ltr">(x+2)/(x−4)</span> معرّفة وموجبة.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 30 (متقدّم 🔴):</strong> <strong>C1-A10:</strong> مسألة: نسبة <span class="ltr">(20 + x)/(40 + x)</span> في تمرين تركيبي — ادرس شروط وجودها.<div class="lines"><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
 <h3 class="sec-title">الخطوة 5 — أختبر نفسي (اختبار سريع للمحور 2)</h3>
 <div class="box"><strong>س1:</strong> مجموعة تعريف <span class='ltr'>f(x) = (x+1)/(x²+4)</span> هي:<br><small>(A) ℝ \ {−2, 2} &nbsp;|&nbsp; (B) ℝ \ {−1} &nbsp;|&nbsp; (C) ℝ &nbsp;|&nbsp; (D) ℝ \ {0}</small></div>
 <div class="box"><strong>س2:</strong> عند القيمة الممنوعة في جدول الإشارة نضع:<br><small>(A) صفر 0 &nbsp;|&nbsp; (B) خطاً مزدوجاً || &nbsp;|&nbsp; (C) علامة + &nbsp;|&nbsp; (D) فراغاً</small></div>
+<div class="box"><strong>س3:</strong> حلّ المعادلة <span class='ltr'>(x² − 1)/(x − 1) = 0</span> في <span class='ltr'>ℝ \ {1}</span> هو:<br><small>(A) {−1 ; 1} &nbsp;|&nbsp; (B) {1} &nbsp;|&nbsp; (C) {−1} &nbsp;|&nbsp; (D) ∅</small></div>
+<div class="box"><strong>س4:</strong> إذا كان المقام <span class='ltr'>2 − x</span> فإنّ إشارته على <span class='ltr'>]2 ; +∞[</span> هي:<br><small>(A) موجبة + &nbsp;|&nbsp; (B) سالبة − &nbsp;|&nbsp; (C) معدومة &nbsp;|&nbsp; (D) متغيرة</small></div>
 <div class="page-break"></div>
-<h2 class="lesson-title">المحور 3: الأشعة، المعالم ومعادلة مستقيم</h2>
+<h2 class="lesson-title">المحور 3: الحصر، المجالات، المسافة والقيمة المطلقة</h2>
 <h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
 <div class="box">
-              <p><strong>الهدف:</strong> حساب مركبتي شعاع، التحقق من التوازي والاستقامية باستعمال الارتباط الخطي، وكتابة معادلة مستقيم.</p>
-              <div class="formula">AB⃗(x_B − x_A ; y_B − y_A) &nbsp;|&nbsp; الارتباط الخطي: x·y' − x'·y = 0</div>
+              <p><strong>الهدف:</strong> الربط بين الحصر، المجال، المركز <span class="ltr">c</span>، نصف القطر <span class="ltr">r</span>، المسافة <span class="ltr">d(x ; c)</span> والقيمة المطلقة <span class="ltr">|x − c| ≤ r</span>.</p>
+              <div class="formula">x ∈ [c − r ; c + r] &nbsp;⇔&nbsp; |x − c| ≤ r &nbsp;⇔&nbsp; d(x ; c) ≤ r</div>
               <ul>
-                <li><strong>منتصف قطعة [AB]:</strong> <span class="ltr">I((x_A+x_B)/2 ; (y_A+y_B)/2)</span>.</li>
-                <li><strong>شعاع توجيه المستقيم <span class="ltr">ax + by + c = 0</span>:</strong> <span class="ltr">u⃗(−b ; a)</span>.</li>
+                <li><strong>حساب المركز ونصف القطر من المجال <span class="ltr">[a ; b]</span>:</strong> <span class="ltr">c = (a + b)/2</span> و <span class="ltr">r = (b − a)/2</span>.</li>
+                <li><strong>جذر التربيع:</strong> <span class="ltr">√(A²) = |A|</span> (وليس <span class="ltr">A</span> فقط!).</li>
               </ul>
             </div>
 <h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
 <div class="guided">
-              <p><strong>مثال محلول:</strong> لتكن <span class="ltr">A(−2 ; 2)</span>، <span class="ltr">B(3 ; 5)</span>، <span class="ltr">C(4 ; 0)</span>. اكتب معادلة المستقيم <span class="ltr">(Δ)</span> الذي يشمل <span class="ltr">B</span> ويوازي <span class="ltr">(AC)</span>.</p>
-              <p><strong>الخطوة 1:</strong> نحسب شعاع توجيه <span class="ltr">(AC)</span>: <span class="ltr">AC⃗(4−(−2) ; 0−2) = (6 ; −2)</span>.</p>
-              <p><strong>الخطوة 2:</strong> لتكن <span class="ltr">M(x ; y) ∈ (Δ)</span>، إذن <span class="ltr">BM⃗(x−3 ; y−5)</span> مرتبط خطياً مع <span class="ltr">AC⃗(6 ; −2)</span>:</p>
-              <p><span class="ltr">−2(x − 3) − 6(y − 5) = 0 ⇒ −2x + 6 − 6y + 30 = 0 ⇒ x + 3y − 18 = 0</span> (أو <span class="ltr">y = −(1/3)x + 6</span>).</p>
+              <p><strong>مثال محلول (من موضوع DZExams aVRkT3Qw):</strong> أعد كتابة الحصر <span class="ltr">−7 < x < −3</span> على شكل مجال وقيمة مطلقة ومسافة.</p>
+              <p>1) المجال: <span class="ltr">]−7 ; −3[</span>.<br>
+              2) المركز: <span class="ltr">c = (−7 + (−3))/2 = −5</span>. نصف القطر: <span class="ltr">r = (−3 − (−7))/2 = 2</span>.<br>
+              3) القيمة المطلقة: <span class="ltr">|x − (−5)| < 2 ⇔ |x + 5| < 2</span>.<br>
+              4) المسافة: <span class="ltr">d(x ; −5) < 2</span>.</p>
             </div>
-<div class="warn"><strong>خطأ شائع:</strong> حساب <span class='ltr'>x_A − x_B</span> بدل <span class='ltr'>x_B − x_A</span> (النهاية ناقص البداية دائماً!).</div>
+<div class="warn"><strong>تنبيه مهم:</strong> انتبه لإشارة الناقص في <span class='ltr'>|x − c|</span>: إذا كان <span class='ltr'>|2x − 10| ≤ 4</span> نقسم أولاً على 2 لنحصل على <span class='ltr'>|x − 5| ≤ 2</span>!</div>
 <h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
-<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> احسب مركبتي الشعاع <span class='ltr'>AB⃗</span> حيث <span class='ltr'>A(1 ; −3)</span> و <span class='ltr'>B(4 ; 2)</span>، ثم أحداثيي المنتصف <span class='ltr'>M</span> لـ <span class='ltr'>[AB]</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
-<div class="exo"><strong>تمرين 2 (متوسط 🟡):</strong> هل النقط <span class='ltr'>A(−1 ; 2)</span>، <span class='ltr'>B(1 ; 6)</span>، <span class='ltr'>C(3 ; 10)</span> في استقامية؟ علّل.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
-<div class="exo"><strong>تمرين 3 (متقدّم 🔴):</strong> أوجد إحداثيي نقطة تقاطع المستقيمين <span class='ltr'>(D₁): y = 2x − 1</span> و <span class='ltr'>(D₂): y = −x + 5</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> أوجد المركز <span class='ltr'>c</span> ونصف القطر <span class='ltr'>r</span> للمجال <span class='ltr'>[−1 ; 7]</span> ثم اكتبه بالقيمة المطلقة.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 2 (سهل 🟢):</strong> بسّط العبارة <span class='ltr'>A(x) = √(x² − 6x + 9)</span> دون رمز الجذر التربيعي.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 3 (متوسط 🟡):</strong> حلّ في <span class='ltr'>ℝ</span> المتراجحة <span class='ltr'>|2x − 10| ≤ 4</span> واكتب الحل على شكل مجال.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 4 (متوسط 🟡):</strong> إذا كان <span class='ltr'>d(x ; −9) < 5</span>، اكتب الحصر والمجال الموافقين.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 5 (متقدّم 🔴):</strong> حلّ في <span class='ltr'>ℝ</span> المعادلة <span class='ltr'>|x − 2| + |x + 1| = 5</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 6 (متقدّم 🔴):</strong> ليكن <span class='ltr'>I = [1 ; 5]</span> و <span class='ltr'>J = ]3 ; 8]</span>. عيّن <span class='ltr'>I ∩ J</span> و <span class='ltr'>I ∪ J</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
 <h3 class="sec-title">الخطوة 5 — أختبر نفسي (اختبار سريع للمحور 3)</h3>
-<div class="box"><strong>س1:</strong> الشعاعان <span class='ltr'>u⃗(2 ; −3)</span> و <span class='ltr'>v⃗(−4 ; 6)</span>:<br><small>(A) غير مرتبطين خطياً &nbsp;|&nbsp; (B) مرتبطان خطياً &nbsp;|&nbsp; (C) متعامدان &nbsp;|&nbsp; (D) متساويان</small></div>
+<div class="box"><strong>س1:</strong> المجال الموافق لـ <span class='ltr'>|x + 2| ≤ 3</span> هو:<br><small>(A) [−1 ; 5] &nbsp;|&nbsp; (B) [−5 ; 1] &nbsp;|&nbsp; (C) [−3 ; 3] &nbsp;|&nbsp; (D) [−2 ; 3]</small></div>
+<div class="box"><strong>س2:</strong> مركز المجال <span class='ltr'>[−4 ; 10]</span> هو:<br><small>(A) 7 &nbsp;|&nbsp; (B) 3 &nbsp;|&nbsp; (C) 6 &nbsp;|&nbsp; (D) −3</small></div>
+<div class="box"><strong>س3:</strong> <span class='ltr'>√((−5)²)</span> يساوي:<br><small>(A) −5 &nbsp;|&nbsp; (B) 5 &nbsp;|&nbsp; (C) 25 &nbsp;|&nbsp; (D) ±5</small></div>
+<div class="box"><strong>س4:</strong> إذا كان <span class='ltr'>I = [0;4]</span> و <span class='ltr'>J = [2;6]</span> فإنّ <span class='ltr'>I ∩ J</span> هو:<br><small>(A) [0;6] &nbsp;|&nbsp; (B) [2;4] &nbsp;|&nbsp; (C) [0;2] &nbsp;|&nbsp; (D) [4;6]</small></div>
+<div class="page-break"></div>
+<h2 class="lesson-title">المحور 4: الأشعة، المعالم ومعادلة مستقيم</h2>
+<h3 class="sec-title">الخطوة 1 — أفهم الدرس</h3>
+<div class="box">
+              <p><strong>الهدف:</strong> حساب مركبتي شعاع، التحقق من التوازي والاستقامية بالارتباط الخطي، وكتابة معادلة مستقيم.</p>
+              <div class="formula">AB⃗(x_B − x_A ; y_B − y_A) &nbsp;|&nbsp; الارتباط الخطي: x·y' − x'·y = 0</div>
+              <ul>
+                <li><strong>منتصف قطعة [AB]:</strong> <span class="ltr">I((x_A+x_B)/2 ; (y_A+y_B)/2)</span>.</li>
+                <li><strong>معادلة مستقيم:</strong> <span class="ltr">ax + by + c = 0</span> (شعاع التوجيه <span class="ltr">u⃗(−b ; a)</span>) أو <span class="ltr">y = mx + p</span> (شعاع التوجيه <span class="ltr">(1 ; m)</span>).</li>
+              </ul>
+            </div>
+<h3 class="sec-title">الخطوة 2 — أتعلم الطريقة (مثال محلول خطوة بخطوة)</h3>
+<div class="guided">
+              <p><strong>مثال محلول:</strong> <span class="ltr">A(−2 ; 2)</span>، <span class="ltr">B(3 ; 5)</span>، <span class="ltr">C(4 ; 0)</span>. اكتب معادلة <span class="ltr">(Δ)</span> الموازي لـ <span class="ltr">(AC)</span> ويشمل <span class="ltr">B</span>.</p>
+              <p>1) <span class="ltr">AC⃗(6 ; −2)</span>.<br>
+              2) <span class="ltr">M(x;y) ∈ (Δ) ⇔ BM⃗(x−3 ; y−5)</span> مرتبط خطياً مع <span class="ltr">AC⃗(6 ; −2)</span>:<br>
+              <span class="ltr">−2(x−3) − 6(y−5) = 0 ⇒ x + 3y − 18 = 0</span>.</p>
+            </div>
+<div class="warn"><strong>خطأ شائع:</strong> حساب <span class='ltr'>x_A − x_B</span> بدل <span class='ltr'>x_B − x_A</span> (النهاية ناقص البداية دائماً).</div>
+<h3 class="sec-title">الخطوة 3 — أتدرب (تمارين متدرّجة)</h3>
+<div class="exo"><strong>تمرين 1 (سهل 🟢):</strong> احسب مركبتي <span class='ltr'>AB⃗</span> حيث <span class='ltr'>A(1 ; −3)</span> و <span class='ltr'>B(4 ; 2)</span> ثم منتصف <span class='ltr'>[AB]</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 2 (سهل 🟢):</strong> عيّن إحداثيي <span class='ltr'>D</span> بحيث يكون <span class='ltr'>ABCD</span> متوازي أضلاع إذا كان <span class='ltr'>A(1;2)</span>، <span class='ltr'>B(4;3)</span>، <span class='ltr'>C(5;0)</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 3 (متوسط 🟡):</strong> هل النقط <span class='ltr'>A(−1 ; 2)</span>، <span class='ltr'>B(1 ; 6)</span>، <span class='ltr'>C(3 ; 10)</span> في استقامية؟<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 4 (متوسط 🟡):</strong> اكتب معادلة المستقيم <span class='ltr'>(AB)</span> المار من <span class='ltr'>A(2 ; 1)</span> و <span class='ltr'>B(4 ; 5)</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 5 (متقدّم 🔴):</strong> أوجد تقاطع <span class='ltr'>(D₁): y = 2x − 1</span> و <span class='ltr'>(D₂): y = −x + 5</span>.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<div class="exo"><strong>تمرين 6 (متقدّم 🔴):</strong> عيّن قيمة <span class='ltr'>m</span> حتى يكون الشعاعان <span class='ltr'>u⃗(m ; 3)</span> و <span class='ltr'>v⃗(4 ; m+1)</span> مرتبطين خطياً.<div class="lines"></div><div class="lines"></div><div class="lines"></div></div>
+<h3 class="sec-title">الخطوة 5 — أختبر نفسي (اختبار سريع للمحور 4)</h3>
+<div class="box"><strong>س1:</strong> الشعاعان <span class='ltr'>u⃗(2 ; −3)</span> و <span class='ltr'>v⃗(−4 ; 6)</span>:<br><small>(A) غير مرتبطين &nbsp;|&nbsp; (B) مرتبطان خطياً &nbsp;|&nbsp; (C) متعامدان &nbsp;|&nbsp; (D) متساويان</small></div>
 <div class="box"><strong>س2:</strong> شعاع توجيه المستقيم <span class='ltr'>y = 3x − 2</span> هو:<br><small>(A) (1 ; 3) &nbsp;|&nbsp; (B) (3 ; 1) &nbsp;|&nbsp; (C) (1 ; −2) &nbsp;|&nbsp; (D) (−3 ; 1)</small></div>
+<div class="box"><strong>س3:</strong> منتصف <span class='ltr'>[AB]</span> لـ <span class='ltr'>A(2;4)</span> و <span class='ltr'>B(6;−2)</span> هو:<br><small>(A) (4 ; 1) &nbsp;|&nbsp; (B) (2 ; 3) &nbsp;|&nbsp; (C) (8 ; 2) &nbsp;|&nbsp; (D) (4 ; 3)</small></div>
+<div class="box"><strong>س4:</strong> المستقيمان <span class='ltr'>y = 2x + 1</span> و <span class='ltr'>y = 2x − 5</span>:<br><small>(A) متقاطعان &nbsp;|&nbsp; (B) متوازيان &nbsp;|&nbsp; (C) متعامدان &nbsp;|&nbsp; (D) منطبقان</small></div>
 <div class="page-break"></div>
 <h1 class="part-title">الخطوة 5 — التقييم الشامل (فروض واختبارات الفصل الثاني)</h1>
-<h2 class="lesson-title">الفرض الثلاثي الثاني في الرياضيات (المصدر: bE9NQ1ov.pdf) <small>(موضوع DZExams موثّق (باتنة — 2025/02/13))</small></h2>
+<h2 class="lesson-title">الفرض الثلاثي الثاني في الرياضيات (bE9NQ1ov.pdf) <small>(موضوع DZExams موثّق (باتنة — 2025/02/13))</small></h2>
+<div class="box"><p><strong>التمرين 1:</strong> لتكن <span class='ltr'>g(x) = (x³ + 2x)/(|x| + 2)</span> على <span class='ltr'>ℝ</span>. ادرس شفعية <span class='ltr'>g</span>.<br><strong>التمرين 2:</strong> <span class='ltr'>A(−2;2)</span>، <span class='ltr'>OB⃗(3;5)</span>، <span class='ltr'>CA⃗(−6;2)</span>. جد <span class='ltr'>B</span> وبيّن أنّ <span class='ltr'>C(4;0)</span> واكتب معادلة <span class='ltr'>(Δ)</span> المار من <span class='ltr'>B</span> والموازي لـ <span class='ltr'>(AC)</span>.</p></div>
+<h2 class="lesson-title">الفرض الأول للثلاثي الثاني — الحصر والقيمة المطلقة (aVRkT3Qw.pdf) <small>(موضوع DZExams موثّق (المسيلة — أولاد دراج))</small></h2>
+<div class="box"><p>لتكن <span class='ltr'>A(x)=√(x²−6x+9)</span> و <span class='ltr'>B(x)=|2x−6|−|x+4|</span>. 1) اكتب <span class='ltr'>A(x)</span> دون جذر. 2) حلّ <span class='ltr'>B(x)=0</span>.</p></div>
+<h2 class="lesson-title">اختبار الفصل الثاني النموذجي في الرياضيات — 1 ج م ع ت <small>(اختبار فصلي نموذجي شامل (المدة: ساعتان — 20 نقطة))</small></h2>
 <div class="box">
-              <p><strong>التمرين الأول:</strong> لتكن الدالة <span class="ltr">g(x) = (x³ + 2x) / (|x| + 2)</span> المعرفة على <span class="ltr">ℝ</span>. ادرس شفعية الدالة <span class="ltr">g</span>.</p>
-              <p><strong>التمرين الثاني:</strong> في معلم متعامد ومتجانس <span class="ltr">(O; i⃗, j⃗)</span>، نعتبر النقط <span class="ltr">A(−2 ; 2)</span>، <span class="ltr">OB⃗(3 ; 5)</span>، <span class="ltr">CA⃗(−6 ; 2)</span>.<br>
-              1) جد إحداثيات <span class="ltr">B</span> وبيّن أنّ <span class="ltr">C(4 ; 0)</span>.<br>
-              2) بيّن أنّ <span class="ltr">D(3 ; −1)</span> حيث <span class="ltr">ABCD</span> متوازي أضلاع.<br>
-              3) اكتب معادلة <span class="ltr">(Δ)</span> الذي يشمل <span class="ltr">B</span> ويوازي <span class="ltr">(AC)</span>.</p>
-            </div>
-<h2 class="lesson-title">الفرض الأول للثلاثي الثاني — الحصر والقيمة المطلقة والدوال (المصدر: aVRkT3Qw.pdf) <small>(موضوع DZExams موثّق (المسيلة — أولاد دراج))</small></h2>
-<div class="box">
-              <p><strong>التمرين:</strong> لتكن العبارتان <span class="ltr">A(x) = √(x² − 6x + 9)</span> و <span class="ltr">B(x) = |2x − 6| − |x + 4|</span>.<br>
-              1) اكتب <span class="ltr">A(x)</span> دون رمز الجذر التربيعي.<br>
-              2) اكتب <span class="ltr">B(x)</span> دون رمز القيمة المطلقة ثم حل المعادلة <span class="ltr">B(x) = 0</span>.</p>
+              <p><strong>التمرين الأول (6 ن):</strong> حلّ في <span class="ltr">ℝ</span> المتراجحة <span class="ltr">(2x − 4)/(x + 3) ≤ 0</span> ثم استنتج حلول <span class="ltr">(2x − 4)/(x + 3) > 0</span>.</p>
+              <p><strong>التمرين الثاني (7 ن):</strong> لتكن <span class="ltr">f(x) = (3x − 1)/(x − 1)</span> المعرفة على <span class="ltr">ℝ \ {1}</span>.<br>
+              1) بيّن أنّ <span class="ltr">f(x) = 3 + 2/(x − 1)</span>.<br>
+              2) ادرس اتجاه تغير <span class="ltr">f</span> على <span class="ltr">]1 ; +∞[</span> وعلى <span class="ltr">]−∞ ; 1[</span>.</p>
+              <p><strong>التمرين الثالث (7 ن):</strong> <span class="ltr">A(1 ; 2)</span>، <span class="ltr">B(3 ; 6)</span>، <span class="ltr">C(−1 ; −2)</span>.<br>
+              1) بيّن أنّ <span class="ltr">A, B, C</span> في استقامية. 2) اكتب معادلة <span class="ltr">(AB)</span>.</p>
             </div>
 </body></html>

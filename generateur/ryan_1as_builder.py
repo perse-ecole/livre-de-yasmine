@@ -459,18 +459,26 @@ function toggleItem(id, val) {{
 }}
 function updateProgress() {{
   const st = loadState()[SUBJECT_SLUG] || {{}};
-  let total = 0, done = 0;
+  let total = 0, doneEx = 0, retryEx = 0, passedQ = 0, failedQ = 0;
   CHAPTERS.forEach((c, ci) => {{
     c.exercises.forEach((_, ei) => {{
       total++;
-      if (st[`ex_${{ci}}_${{ei}}`] === "done") done++;
+      const v = st[`ex_${{ci}}_${{ei}}`];
+      if (v === "done") doneEx++;
+      else if (v === "retry") retryEx++;
     }});
-    total++;
-    if (st[`quiz_${{ci}}`]) done++;
+    c.quiz.forEach((_, qi) => {{
+      total++;
+      const qv = st[`qq_${{ci}}_${{qi}}`];
+      if (qv === "passed") passedQ++;
+      else if (qv === "failed") failedQ++;
+    }});
   }});
-  const pct = total ? Math.round((done / total) * 100) : 0;
+  const doneTotal = doneEx + passedQ;
+  const pct = total ? Math.round((doneTotal / total) * 100) : 0;
   document.getElementById("prog-bar").style.width = pct + "%";
-  document.getElementById("prog-text").textContent = `${{done}} / ${{total}} (${{pct}}%)`;
+  document.getElementById("prog-text").textContent =
+    `✅ ناجح: ${{doneTotal}}/${{total}} (${{pct}}%) · 🔁 للمراجعة: ${{retryEx}} · ❌ أخطاء اختبار: ${{failedQ}}`;
 }}
 
 function renderTabs(activeIdx) {{
@@ -551,12 +559,15 @@ function checkQuiz(chIdx, qi, chosen, answer) {{
   const opts = box.querySelectorAll(".quiz-opt");
   opts.forEach((o, i) => {{
     o.classList.remove("correct", "wrong");
-    if (i === answer) o.classList.add("correct");
-    else if (i === chosen) o.classList.add("wrong");
+    if (i === answer && chosen === answer) o.classList.add("correct");
+    else if (i === chosen && chosen !== answer) o.classList.add("wrong");
   }});
   const fb = document.getElementById(`qfb_${{chIdx}}_${{qi}}`);
-  fb.textContent = chosen === answer ? "✅ أحسنت! إجابة صحيحة." : "❌ راجع الخطوة 1 وحاول مجدداً.";
-  toggleItem(`quiz_${{chIdx}}`, true);
+  const isOk = (chosen === answer);
+  fb.textContent = isOk
+    ? "✅ أحسنت! إجابة صحيحة — تم احتسابها في التقدّم."
+    : "❌ إجابة خاطئة — لم تُحتسب. راجع الخطوة 1 وحاول مجدداً.";
+  toggleItem(`qq_${{chIdx}}_${{qi}}`, isOk ? "passed" : "failed");
 }}
 
 function renderEvals() {{
