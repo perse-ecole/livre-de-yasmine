@@ -17,10 +17,10 @@ def main() -> None:
     cover = """
     <section class="page cover-page tome5">
       <div class="cover-top">
-        <div class="cover-badge">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
-        <h1 class="cover-main-title">Cahier Spécial Coloriage</h1>
+        <div class="cover-collection-ar ar">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
+        <h1 class="cover-title">Cahier Spécial Coloriage</h1>
         <p class="cover-subtitle">1ère Année Primaire (1AP · 6 ans) · Traits noirs nets prêts à imprimer</p>
-        <div class="cover-pills"><span class="cover-pill">12 Planches A4</span><span class="cover-pill">Noir &amp; Blanc Éco</span><span class="cover-pill">Animaux &amp; Nature</span></div>
+        <div class="cover-badges"><span class="badge">12 Planches A4</span><span class="badge">Noir &amp; Blanc Éco</span><span class="badge">Animaux &amp; Nature</span></div>
       </div>
       <div class="cover-art-wrap">
         <div class="cover-art-frame"><img src="../assets/illustrations_1AP/coloriage/col1ap_01_yasmine.jpg" alt="Coloriage Yasmine 1AP" /></div>

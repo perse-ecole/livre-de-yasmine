@@ -38,10 +38,10 @@ def main() -> None:
     cover = """
     <section class="page cover-page tome3">
       <div class="cover-top">
-        <div class="cover-badge">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
-        <h1 class="cover-main-title">Le Grand Livre de Yasmine</h1>
+        <div class="cover-collection-ar ar">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
+        <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
         <p class="cover-subtitle">Arabe 1AP (100 % vocalisé) &amp; Anglais (Let's Go 1)</p>
-        <div class="cover-pills"><span class="cover-pill">الْحُرُوفُ الْعَرَبِيَّةُ (٢٨)</span><span class="cover-pill">Anglais : Let's Go 1</span><span class="cover-pill">Lecture &amp; Exercices</span></div>
+        <div class="cover-badges"><span class="badge">الْحُرُوفُ الْعَرَبِيَّةُ (٢٨)</span><span class="badge">Anglais : Let's Go 1</span><span class="badge">Lecture &amp; Exercices</span></div>
       </div>
       <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:10mm;">
         <div style="border:4px solid #16a085; border-radius:18px; padding:12mm; text-align:center; background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 100%); width:100%;">
