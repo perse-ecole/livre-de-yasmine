@@ -43,12 +43,11 @@ def main() -> None:
         <p class="cover-subtitle">Arabe 1AP (100 % vocalisé) &amp; Anglais (Let's Go 1)</p>
         <div class="cover-badges"><span class="badge">الْحُرُوفُ الْعَرَبِيَّةُ (٢٨)</span><span class="badge">Anglais : Let's Go 1</span><span class="badge">Lecture &amp; Exercices</span></div>
       </div>
-      <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:10mm;">
-        <div style="border:4px solid #16a085; border-radius:18px; padding:12mm; text-align:center; background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 100%); width:100%;">
-          <div class="ar" dir="rtl" style="font-size:34pt; font-weight:900; color:#117864;">1AP · عَرَبِيٌّ &amp; English</div>
-          <div style="font-size:15pt; font-weight:800; color:#0e6251; margin-top:4mm;">Les 28 lettres, Harakat, Récits &amp; Let's Go 1</div>
-          <div style="font-size:11pt; color:#475569; margin-top:3mm;">Trimestres 1, 2 et 3 · Devoirs &amp; Corrigés</div>
+      <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:4mm 0;">
+        <div class="cover-art-frame" style="margin:0 auto;">
+          <img src="../assets/illustrations_1AP/cover_tome3.jpg" alt="Yasmine 1AP Tome 3" />
         </div>
+      </div>
       </div>
       <div class="cover-bottom">
         <p class="cover-desc">Lectures en arabe, découvertes en anglais et jolis exercices d'écriture pour grandir en deux langues.</p>

@@ -44,12 +44,11 @@ def main() -> None:
         <p class="cover-subtitle">Mathématiques &amp; Graphisme · 1AP (6 ans)</p>
         <div class="cover-badges" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:4mm;"><span class="badge" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Programme Algérien 1AP</span><span class="badge" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Arabe &amp; Français</span><span class="badge" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Lecture &amp; Exercices</span></div>
       </div>
-      <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:10mm;">
-        <div style="border:4px solid #1e6fb8; border-radius:18px; padding:12mm; text-align:center; background:linear-gradient(135deg,#eef7ff 0%,#ffffff 100%); width:100%;">
-          <div style="font-size:38pt; font-weight:900; color:#1e6fb8;">1AP · رِيَاضِيَّاتٌ</div>
-          <div style="font-size:15pt; font-weight:800; color:#0f3e6e; margin-top:4mm;">Graphisme 0–9 · Calcul · Géométrie · Problèmes</div>
-          <div style="font-size:11pt; color:#475569; margin-top:3mm;">Découverte, exercices progressifs et corrigés</div>
+      <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:4mm 0;">
+        <div class="cover-art-frame" style="margin:0 auto;">
+          <img src="../assets/illustrations_1AP/cover_tome1.jpg" alt="Yasmine 1AP Tome 1" />
         </div>
+      </div>
       </div>
       <div class="cover-bottom">
         <p class="cover-desc">Nombres, calcul, géométrie et défis du quotidien pour apprendre avec plaisir toute l'année.</p>

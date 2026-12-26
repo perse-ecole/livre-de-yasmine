@@ -43,12 +43,11 @@ def main() -> None:
         <p class="cover-subtitle">Français · Premiers Récits &amp; Syllabes (1AP)</p>
         <div class="cover-badges"><span class="badge">Français (1AP)</span><span class="badge">Lecture &amp; Écriture</span><span class="badge">Lecture &amp; Exercices</span></div>
       </div>
-      <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:10mm;">
-        <div style="border:4px solid #c05621; border-radius:18px; padding:12mm; text-align:center; background:linear-gradient(135deg,#fff5eb 0%,#ffffff 100%); width:100%;">
-          <div style="font-size:34pt; font-weight:900; color:#c05621;">1AP · Français CP</div>
-          <div style="font-size:15pt; font-weight:800; color:#7b341e; margin-top:4mm;">Voyelles · Consonnes · Syllabes · 10 Petits Récits</div>
-          <div style="font-size:11pt; color:#475569; margin-top:3mm;">Lecture progressive, ateliers et corrigés</div>
+      <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:4mm 0;">
+        <div class="cover-art-frame" style="margin:0 auto;">
+          <img src="../assets/illustrations_1AP/cover_tome2.jpg" alt="Yasmine 1AP Tome 2" />
         </div>
+      </div>
       </div>
       <div class="cover-bottom">
         <p class="cover-desc">De belles histoires à lire, du vocabulaire et des ateliers de français pour voyager avec les mots.</p>
