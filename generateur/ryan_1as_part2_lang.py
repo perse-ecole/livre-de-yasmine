@@ -353,12 +353,17 @@ ANGLAIS_SPEC = {
 }
 
 if __name__ == "__main__":
-    for spec in (ARABE_SPEC, ISLAMIA_SPEC, FRANCAIS_SPEC, ANGLAIS_SPEC):
+    from ryan_1as_perseverance import apply_perseverance_updates
+    specs = {s["slug"]: s for s in (ARABE_SPEC, ISLAMIA_SPEC, FRANCAIS_SPEC, ANGLAIS_SPEC)}
+    for spec in specs.values():
         if spec["slug"] in DEEP_GUIDES:
             for ch, g in zip(spec["chapters"], DEEP_GUIDES[spec["slug"]]):
                 ch["step1_html"] = g["step1_html"]
                 ch["step2_html"] = g["step2_html"]
         for ev in spec["evaluations"]:
-            ev["authentic"] = ("DZExams" in ev["badge"] or "VUpJ" in ev["badge"])
+            if ev.get("authentic") is None:
+                ev["authentic"] = ("DZExams" in ev["badge"] or "VUpJ" in ev["badge"])
+    apply_perseverance_updates(specs)
+    for spec in specs.values():
         res = build_subject(spec)
         print("BUILT:", res)

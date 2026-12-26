@@ -359,6 +359,16 @@ FRANCAIS_BANK: dict[str, list[tuple[str, str, str, str, list[tuple[str, str, str
             "Dans un panier ; une pelote | petite chatte ; amie gentille | joue, joues, jouons, jouent",
         ),
         (
+            "Trimestre 2", "Composition CE1 · École La Persévérance (Mme Drif)", "Petit Indien (Ann Rocard)",
+            "Petit Indien, avec son arc et son carquois, n'a peur de rien. Quand il traverse le grand bois, il sifflote sur le chemin. Plume vole, sa flèche s'envole, le loup des forêts vite disparaît.",
+            [
+                ("1. Compréhension : Quel est le titre, l'auteur et la forme du texte (poème / BD) ?", "2.5 pts", "Titre : ________ | Auteur : ________ | Forme : ________", "10mm"),
+                ("2. Lexique & Orthographe : Contraires de « petit, le jour, apparaît » + 2 mots avec le son [k]", "2.5 pts", "Contraires : ________ ; ________ ; ________ | Son [k] : ________ ; ________", "10mm"),
+                ("3. Grammaire, Conjugaison & Dictée : Souligne sujet/adjectif dans « il traverse le grand bois », mets « Il sifflote sur le chemin » à l'imparfait (nous) + Dictée (L'Averse)", "5 pts", "Imparfait (nous) : Nous ________________ | Infinitif : ________", "14mm"),
+            ],
+            "Petit Indien ; Ann Rocard ; un poème | grand ; la nuit ; disparaît ; arc, carquois | sujet: il ; adj: grand ; Nous sifflotions (siffloter) | Dictée : Un arbre tremble sous le vent...",
+        ),
+        (
             "Trimestre 3", "Bilan CE1 · Trimestre 3 (1)", "La fête de fin d'année",
             "En juin, les élèves préparent la fête de l'école. Yasmine récite un joli poème sur la nature. Ses parents applaudissent fièrement dans la cour décorée de guirlandes.",
             [
@@ -644,6 +654,16 @@ ARABE_BANK: dict[str, list[tuple[str, str, str, str, list[tuple[str, str, str]],
                 ("٣- التَّرْكِيبُ : أَكْمِلْ بِـ «فِي» أَوْ «عَلَى»", "٣ ن", "الْعُصْفُورُ ____ الشَّجَرَةِ · نَجْلِسُ ____ الْحَدِيقَةِ", "8mm"),
             ],
             "زَيْتًا صَافِيًا وَثِمَارًا لَذِيذَةً | شَجَرَة؛ بَيْت؛ جَدَّتِي؛ فَلَّاحَة | عَلَى؛ فِي",
+        ),
+        (
+            "Trimestre 2", "اِخْتِبَارُ مَدْرَسَةِ الْمُثَابَرَةِ · ف ٢ (الأُسْتَاذَةُ غَبَّاش)", "تَنْظِيفُ الْحَيِّ",
+            "اِتَّفَقَ عُمَرُ مَعَ أَصْدِقَائِهِ عَلَى اللِّقَاءِ بَعْدَ الْعَصْرِ لِلَّعِبِ فِي سَاحَةِ الْحَيِّ. وَفِي طَرِيقِهِمْ، شَاهَدُوا الْكَثِيرَ مِنَ النُّفَايَاتِ مُنْتَشِرَةً فِي كُلِّ مَكَانٍ، فَقَالَ عُمَرُ: مَا رَأْيُكُمْ أَنْ نَتَعَاوَنَ جَمِيعًا فِي تَنْظِيفِ حَيِّنَا؟ عَمِلَ الْأَطْفَالُ بِجِدٍّ وَنَشَاطٍ حَتَّى أَصْبَحَ الْحَيُّ نَظِيفًا وَجَمِيلًا.",
+            [
+                ("١- الْبِنَاءُ الْفِكْرِيُّ : مَا الْعُنْوَانُ الْمُنَاسِبُ وَكَيْفَ أَصْبَحَ الْحَيُّ؟ هَاتِ مُرَادِفَ «الْقُمَامَات» وَضِدَّ «الْقَلِيل»", "٣ ن", "الْجَوَابُ : ________________________________________", "10mm"),
+                ("٢- الْبِنَاءُ اللُّغَوِيُّ : اِسْتَخْرِجْ (فِعْل / اِسْم إِشَارَة / حَرْف جَرّ / اِسْم مَجْرُور) وَأَكْمِلْ : هُوَ نَظَّفَ ← هِيَ ____ / هُمْ ____", "٤ ن", "الِاسْتِخْرَاجُ وَالتَّحْوِيلُ :", "10mm"),
+                ("٣- الْوَضْعِيَّةُ وَالْإِمْلَاءُ : أَكْمِلْ (الشَّارِع، الشُّجَيْرَات، النُّفَايَات، لِتَنْظِيف) + إِمْلَاء «حَدِيقَةُ التَّجَارِبِ»", "٣ ن", "فِي يَوْمِ الْبِيئَةِ، اجْتَمَعَ السُّكَّانُ ____ الْحَيِّ، فَرِيقٌ يَكْنُسُ ____، وَفَرِيقٌ يَجْمَعُ ____، وَأَطْفَالٌ يَغْرِسُونَ ____.", "12mm"),
+            ],
+            "تنظيف الحي؛ صار نظيفًا وجميلًا؛ النفايات؛ الكثير | فعل: قال، اسم إشارة: هذه، حرف جر: في، اسم مجرور: طريق؛ نظّفت / نظّفوا | لتنظيف، الشارع، النفايات، الشجيرات",
         ),
         (
             "Trimestre 3", "فَرْضُ اللُّغَةِ الْعَرَبِيَّةِ (٣)", "فَصْلُ الرَّبِيعِ",
