@@ -1028,11 +1028,22 @@ html, body {
     overflow: visible;
     margin-bottom: 12px;
   }
-  .cover-art-frame,
+  .cover-art-frame {
+    width: min(100%, 340px);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: none;
+  }
+  .cover-art-frame img {
+    object-fit: contain;
+  }
   .section-img-box {
     width: 100%;
     height: auto;
-    max-height: 280px;
+    max-height: 360px;
+  }
+  .section-img-box img {
+    object-fit: contain;
   }
   .owner-box {
     width: 100%;
