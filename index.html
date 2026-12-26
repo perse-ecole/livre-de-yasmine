@@ -310,11 +310,11 @@
     <div>
       <div class="nav-section-title">Niveau scolaire</div>
       <div class="level-tabs">
-        <button class="level-btn" onclick="selectLevel('1AP', this)">1AP</button>
-        <button class="level-btn active" onclick="selectLevel('2AP', this)">2AP</button>
-        <button class="level-btn" onclick="selectLevel('3AP', this)">3AP</button>
-        <button class="level-btn" onclick="selectLevel('4AP', this)">4AP</button>
-        <button class="level-btn" onclick="selectLevel('5AP', this)">5AP</button>
+        <button class="level-btn" data-lvl="1AP" onclick="selectLevel('1AP', this)">1AP <span style="font-size:0.68rem;background:#f59e0b;color:#111;padding:1px 5px;border-radius:999px;margin-left:2px;">5 Tomes</span></button>
+        <button class="level-btn active" data-lvl="2AP" onclick="selectLevel('2AP', this)">2AP</button>
+        <button class="level-btn" data-lvl="3AP" onclick="selectLevel('3AP', this)">3AP</button>
+        <button class="level-btn" data-lvl="4AP" onclick="selectLevel('4AP', this)">4AP</button>
+        <button class="level-btn" data-lvl="5AP" onclick="selectLevel('5AP', this)">5AP</button>
       </div>
       <a href="1AS/index.html" style="display:block;margin-top:10px;padding:9px 10px;border-radius:8px;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;text-decoration:none;font-weight:800;font-size:0.84rem;text-align:center;border:1px solid rgba(255,255,255,0.28);">
         🎓 RYAN — 1AS — 1 ج م ع ت
@@ -335,7 +335,7 @@
     <div class="topbar">
       <div>
         <h1 id="main-title">2AP · Tome 1 : Mathématiques et Écriture (T1–T3)</h1>
-        <div style="font-size:0.86rem; color:var(--muted);" id="main-desc">43 pages A4 : Révision 0–69 (2 fiches), 30 fiches Maths 100 % Arabe RTL + Appui FR (10/trimestre dont tables 2, 3, 4, 5, 10 au T3), 6 sujets modèles &amp; corrigés.</div>
+        <div style="font-size:0.86rem; color:var(--muted);" id="main-desc">44 pages A4 : Révision 0–69 (2 fiches), 30 fiches Maths 100 % Arabe RTL + Appui FR (10/trimestre dont tables 2, 3, 4, 5, 10 au T3), 6 sujets modèles &amp; corrigés.</div>
       </div>
       <div class="actions" id="main-actions">
         <a class="btn btn-primary" href="2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf?v=15" target="_blank">📄 PDF A4</a>
@@ -344,6 +344,14 @@
         <a class="btn btn-outline" href="2AP/imprimeur/Tome1_2AP_Corriges_Parents.pdf?v=15" target="_blank">🔑 Corrigés (Parents)</a>
         <a class="btn btn-outline" href="2AP/Cahier_Coloriage_2AP.pdf?v=15" target="_blank">🎨 Cahier Coloriage (2AP)</a>
       </div>
+    </div>
+
+    <div id="level-counters-bar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <button class="jump-btn" onclick="selectLevelByName('1AP')" style="border-color:#f59e0b; background:#fffbeb;"><strong>1AP</strong> · 16 récits (10 FR + 6 AR) · 5 Tomes</button>
+      <button class="jump-btn" onclick="selectLevelByName('2AP')"><strong>2AP</strong> · 53+ récits (33 FR + 20 AR + 8 EN)</button>
+      <button class="jump-btn" onclick="selectLevelByName('3AP')"><strong>3AP</strong> · 46+ récits (26 FR + 20 AR + 6 EN)</button>
+      <button class="jump-btn" onclick="selectLevelByName('4AP')"><strong>4AP</strong> · 45+ récits (25 FR + 20 AR)</button>
+      <button class="jump-btn" onclick="selectLevelByName('5AP')"><strong>5AP</strong> · 44+ récits (24 FR + 20 AR)</button>
     </div>
 
     <div class="view-tabs">
@@ -392,100 +400,21 @@
 
     <!-- Galerie -->
     <section class="panel" id="panel-gallery">
-      <div class="gallery-grid">
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome1/cover_tome1.jpg" alt="Couverture Tome 1" />
-          <div class="art-card-body"><strong>Couverture Tome 1 (2AP)</strong><br/>Yasmine (7 ans) à son bureau avec cubes, règle et cahier.</div>
+      <div class="specs-box" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; color:var(--primary);">🎨 Galerie organisée par niveau et par histoire</h2>
+            <div style="font-size:0.88rem; color:var(--muted);" id="gal-summary">Toutes les illustrations des récits (1AP → 5AP) avec accès direct à la lecture.</div>
+          </div>
         </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome1/t1_ouverture.jpg" alt="Ouverture Trimestre 1" />
-          <div class="art-card-body"><strong>Ouverture Trimestre 1</strong><br/>Nombres de 0 à 69, dizaines/unités, calcul mental et opérations posées.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome1/t2_ouverture.jpg" alt="Ouverture Trimestre 2" />
-          <div class="art-card-body"><strong>Ouverture Trimestre 2</strong><br/>Tours de dizaines, unités et tracé géométrique à la règle.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome1/t3_ouverture.jpg" alt="Ouverture Trimestre 3" />
-          <div class="art-card-body"><strong>Ouverture Trimestre 3 (Tome 1)</strong><br/>Horloge, groupes égaux (multiplication) et problèmes.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/cover_tome2.jpg" alt="Couverture Tome 2" />
-          <div class="art-card-body"><strong>Couverture Tome 2 (2AP)</strong><br/>Yasmine découvrant les grandes aventures.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_robinson.jpg" alt="Robinson Crusoé" />
-          <div class="art-card-body"><strong>Robinson Crusoé</strong><br/>L'abri sous les palmiers et la plage déserte.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_terre.jpg" alt="Voyage au centre de la Terre" />
-          <div class="art-card-body"><strong>Voyage au centre de la Terre</strong><br/>Les cristaux lumineux et la mer souterraine.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_dracula.jpg" alt="Le Château du Mystère" />
-          <div class="art-card-body"><strong>Le Château du Mystère</strong><br/>Version douce et adaptée aux enfants.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_cendrillon.jpg" alt="Cendrillon" />
-          <div class="art-card-body"><strong>Cendrillon</strong><br/>Le carrosse doré et la pantoufle de verre.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_tresor.jpg" alt="L'Île au trésor" />
-          <div class="art-card-body"><strong>L'Île au trésor</strong><br/>Carte au trésor et boussole sur l'île.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_80jours.jpg" alt="Le Tour du monde en 80 jours" />
-          <div class="art-card-body"><strong>Le Tour du monde en 80 jours</strong><br/>En montgolfière au-dessus des collines.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_pinocchio.jpg" alt="Pinocchio" />
-          <div class="art-card-body"><strong>Pinocchio</strong><br/>Dans l'atelier du menuisier Geppetto.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_poucet.jpg" alt="Le Petit Poucet" />
-          <div class="art-card-body"><strong>Le Petit Poucet</strong><br/>La piste de cailloux blancs dans la forêt.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_belle.jpg" alt="La Belle et la Bête" />
-          <div class="art-card-body"><strong>La Belle et la Bête</strong><br/>Illustration dédiée au conte.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_jungle.jpg" alt="Le Livre de la jungle" />
-          <div class="art-card-body"><strong>Le Livre de la jungle</strong><br/>Mowgli, Baloo et Bagheera dans la jungle.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_aladin.jpg" alt="Aladin et la lampe merveilleuse" />
-          <div class="art-card-body"><strong>Aladin</strong><br/>La lampe merveilleuse et le tapis volant.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_sinbad.jpg" alt="Sinbad le marin" />
-          <div class="art-card-body"><strong>Sinbad le marin</strong><br/>Le navigateur face aux merveilles de la mer.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome2/story_gulliver.jpg" alt="Les Voyages de Gulliver" />
-          <div class="art-card-body"><strong>Les Voyages de Gulliver</strong><br/>Gulliver chez les Lilliputiens.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome3/cover_tome3.jpg" alt="Couverture Tome 3" />
-          <div class="art-card-body"><strong>Couverture Tome 3 (2AP)</strong><br/>Yasmine entre lettres arabes et anglaises.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome3/ar_ouverture.jpg" alt="Ouverture Bibliothèque Arabe" />
-          <div class="art-card-body"><strong>Bibliothèque Arabe (Tome 3)</strong><br/>Yasmine à son bureau avec le tableau d'arabe.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome3/en_ouverture.jpg" alt="Ouverture English Library" />
-          <div class="art-card-body"><strong>My English Library (Tome 3)</strong><br/>Yasmine et son ami apprenant l'anglais et l'arabe.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome4/cover_tome4.jpg" alt="Couverture Tome 4" />
-          <div class="art-card-body"><strong>Couverture Tome 4 (2AP)</strong><br/>Mosquée et oasis au coucher du soleil.</div>
-        </div>
-        <div class="art-card">
-          <img src="assets/illustrations_2AP/tome5/cover_tome5.jpg" alt="Couverture Tome 5" />
-          <div class="art-card-body"><strong>Couverture Tome 5 (2AP)</strong><br/>Yasmine explorant la nature et les jeux.</div>
+        <div class="jump-btns" id="gal-level-filters" style="margin-bottom:8px;"></div>
+        <div class="jump-btns" id="gal-tome-filters">
+          <button class="jump-btn" data-tome="all" onclick="setGalleryTome('all', this)" style="background:var(--primary);color:#fff;">Tous les tomes</button>
+          <button class="jump-btn" data-tome="2" onclick="setGalleryTome(2, this)">Tome 2 · Français</button>
+          <button class="jump-btn" data-tome="3" onclick="setGalleryTome(3, this)">Tome 3 · Arabe &amp; Anglais</button>
         </div>
       </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
     </section>
 
     <!-- Cahier des charges -->
@@ -570,7 +499,7 @@
         jumps: [["Couverture", 1], ["Sommaire", 2], ["Éveil 1AP", 3], ["Lexiques", 11], ["Jeux & Sudokus", 15], ["Évaluations", 21], ["Diplôme 1AP", 24], ["Corrigés", 25]]
       },
       "2AP-1": {
-        desc: "43 pages A4 : Révision 0–69 (2 fiches), 30 fiches Maths 100 % Arabe RTL + Appui FR (10/trimestre dont tables 2, 3, 4, 5, 10 au T3), 6 sujets modèles & corrigés.",
+        desc: "44 pages A4 : Révision 0–69 (2 fiches), 30 fiches Maths 100 % Arabe RTL + Appui FR (10/trimestre dont tables 2, 3, 4, 5, 10 au T3), 6 sujets modèles & corrigés.",
         html: "2AP/tome1_2ap.html?v=15",
         pdf: "2AP/Tome1_2AP_Mathematiques_et_ecriture.pdf?v=15",
         pdfImprimeur: "2AP/imprimeur/Tome1_2AP_Interieur_Imprimeur.pdf?v=15",
@@ -581,7 +510,7 @@
         ]
       },
       "2AP-2": {
-        desc: "174 pages A4 : 33 grands récits illustrés (13 aventures + 20 contes & fables avec exercices), 24 fiches Français CE1 & corrigés.",
+        desc: "175 pages A4 : 33 grands récits illustrés (13 aventures + 20 contes & fables avec exercices), 24 fiches Français CE1 & corrigés.",
         html: "2AP/tome2_2ap.html?v=15",
         pdf: "2AP/Tome2_2AP_Mes_grandes_aventures.pdf?v=15",
         pdfImprimeur: "2AP/imprimeur/Tome2_2AP_Interieur_Imprimeur.pdf?v=15",
@@ -592,7 +521,7 @@
         ]
       },
       "2AP-3": {
-        desc: "159 pages A4 : 28 récits arabes 100 % vocalisés illustrés + exercices, 16 fiches Arabe (T1–T3), 8 histoires English, 16 fiches Let's Go 2 & corrigés.",
+        desc: "160 pages A4 : 28 récits arabes 100 % vocalisés illustrés + exercices, 16 fiches Arabe (T1–T3), 8 histoires English, 16 fiches Let's Go 2 & corrigés.",
         html: "2AP/tome3_2ap.html?v=15",
         pdf: "2AP/Tome3_2AP_Arabe_et_Anglais.pdf?v=15",
         pdfImprimeur: "2AP/imprimeur/Tome3_2AP_Interieur_Imprimeur.pdf?v=15",
@@ -603,7 +532,7 @@
         ]
       },
       "2AP-4": {
-        desc: "63 pages A4 (100 % arabe vocalisé) : 14 sourates + 7 fiches Coran, 12 récits longs, 10 leçons pratiques, 3 évaluations & corrigés.",
+        desc: "64 pages A4 (100 % arabe vocalisé) : 14 sourates + 7 fiches Coran, 12 récits longs, 10 leçons pratiques, 3 évaluations & corrigés.",
         html: "2AP/tome4_2ap.html",
         pdf: "2AP/Tome4_2AP_Mon_Islam_et_son_histoire.pdf",
         pdfImprimeur: "2AP/imprimeur/Tome4_2AP_Interieur_Imprimeur.pdf",
@@ -757,7 +686,7 @@
     };
 
     function getTomeCover(lvl, id) {
-      if (lvl === "2AP") return TOME_COVERS[id];
+      if (lvl === "2AP" || lvl === "1AP") return TOME_COVERS[id];
       return `assets/illustrations_${lvl}/cover_tome${id}.jpg?v=15`;
     }
 
@@ -785,7 +714,93 @@
       currentLevel = lvl;
       document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+  
+    const GALLERY_DATA = {"1AP": [{"tome": 2, "page": 15, "title": "1AP · Planche & Lecture 1", "img": "assets/illustrations_1AP/coloriage/col1ap_01_yasmine.jpg", "kind": "story"}, {"tome": 2, "page": 15, "title": "1AP · Planche & Lecture 2", "img": "assets/illustrations_1AP/coloriage/col1ap_02_chaton.jpg", "kind": "story"}, {"tome": 3, "page": 17, "title": "1AP · Planche & Lecture 3", "img": "assets/illustrations_1AP/coloriage/col1ap_03_tortue.jpg", "kind": "story"}, {"tome": 3, "page": 17, "title": "1AP · Planche & Lecture 4", "img": "assets/illustrations_1AP/coloriage/col1ap_04_chien.jpg", "kind": "story"}], "2AP": [{"tome": 2, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_2AP/tome2/cover_tome2.jpg", "kind": "cover"}, {"tome": 2, "page": 3, "title": "Robinson Crusoé", "img": "assets/illustrations_2AP/tome2/story_robinson.jpg", "kind": "story"}, {"tome": 2, "page": 5, "title": "Robinson Crusoé", "img": "assets/illustrations_2AP/tome2/story_robinson_p3.jpg", "kind": "story"}, {"tome": 2, "page": 7, "title": "Voyage au centre de la Terre", "img": "assets/illustrations_2AP/tome2/story_terre.jpg", "kind": "story"}, {"tome": 2, "page": 9, "title": "Voyage au centre de la Terre", "img": "assets/illustrations_2AP/tome2/story_terre_p3.jpg", "kind": "story"}, {"tome": 2, "page": 11, "title": "Le Château du Mystère (Dracula)", "img": "assets/illustrations_2AP/tome2/story_dracula.jpg", "kind": "story"}, {"tome": 2, "page": 13, "title": "Le Château du Mystère (Dracula)", "img": "assets/illustrations_2AP/tome2/story_dracula_2.jpg", "kind": "story"}, {"tome": 2, "page": 15, "title": "La Belle et la Bête", "img": "assets/illustrations_2AP/tome2/story_belle.jpg", "kind": "story"}, {"tome": 2, "page": 16, "title": "La Belle et la Bête — Suite du récit", "img": "assets/illustrations_2AP/tome2/story_belle_3.jpg", "kind": "story"}, {"tome": 2, "page": 17, "title": "La Belle et la Bête", "img": "assets/illustrations_2AP/tome2/story_belle_2.jpg", "kind": "story"}, {"tome": 2, "page": 19, "title": "Cendrillon", "img": "assets/illustrations_2AP/tome2/story_cendrillon.jpg", "kind": "story"}, {"tome": 2, "page": 21, "title": "Cendrillon", "img": "assets/illustrations_2AP/tome2/story_cendrillon_p3.jpg", "kind": "story"}, {"tome": 2, "page": 23, "title": "L&#x27;Île au trésor", "img": "assets/illustrations_2AP/tome2/story_tresor.jpg", "kind": "story"}, {"tome": 2, "page": 25, "title": "L&#x27;Île au trésor", "img": "assets/illustrations_2AP/tome2/story_tresor_p3.jpg", "kind": "story"}, {"tome": 2, "page": 27, "title": "Le Tour du monde en 80 jours", "img": "assets/illustrations_2AP/tome2/story_80jours.jpg", "kind": "story"}, {"tome": 2, "page": 29, "title": "Le Tour du monde en 80 jours", "img": "assets/illustrations_2AP/tome2/story_80jours_p3.jpg", "kind": "story"}, {"tome": 2, "page": 31, "title": "Pinocchio", "img": "assets/illustrations_2AP/tome2/story_pinocchio.jpg", "kind": "story"}, {"tome": 2, "page": 33, "title": "Pinocchio", "img": "assets/illustrations_2AP/tome2/story_pinocchio_p3.jpg", "kind": "story"}, {"tome": 2, "page": 35, "title": "Le Livre de la jungle", "img": "assets/illustrations_2AP/tome2/story_jungle.jpg", "kind": "story"}, {"tome": 2, "page": 37, "title": "Le Livre de la jungle", "img": "assets/illustrations_2AP/tome2/story_jungle_p3.jpg", "kind": "story"}, {"tome": 2, "page": 39, "title": "Aladin et la lampe merveilleuse", "img": "assets/illustrations_2AP/tome2/story_aladin.jpg", "kind": "story"}, {"tome": 2, "page": 41, "title": "Aladin et la lampe merveilleuse", "img": "assets/illustrations_2AP/tome2/story_aladin_2.jpg", "kind": "story"}, {"tome": 2, "page": 43, "title": "Sinbad le marin", "img": "assets/illustrations_2AP/tome2/story_sinbad.jpg", "kind": "story"}, {"tome": 2, "page": 45, "title": "Sinbad le marin", "img": "assets/illustrations_2AP/tome2/story_sinbad_p3.jpg", "kind": "story"}, {"tome": 2, "page": 47, "title": "Les Voyages de Gulliver", "img": "assets/illustrations_2AP/tome2/story_gulliver.jpg", "kind": "story"}, {"tome": 2, "page": 49, "title": "Les Voyages de Gulliver", "img": "assets/illustrations_2AP/tome2/story_gulliver_p3.jpg", "kind": "story"}, {"tome": 2, "page": 51, "title": "Le Petit Poucet", "img": "assets/illustrations_2AP/tome2/story_poucet.jpg", "kind": "story"}, {"tome": 2, "page": 53, "title": "Le Petit Poucet", "img": "assets/illustrations_2AP/tome2/story_poucet_p3.jpg", "kind": "story"}, {"tome": 2, "page": 55, "title": "Le Vilain Petit Canard", "img": "assets/illustrations_2AP/lectures/fr_2ap_01_canard.jpg", "kind": "story"}, {"tome": 2, "page": 58, "title": "Boucle d&#x27;Or et les Trois Ours", "img": "assets/illustrations_2AP/lectures/fr_2ap_02_boucle_dor.jpg", "kind": "story"}, {"tome": 2, "page": 61, "title": "Le Petit Chaperon Rouge (version douce)", "img": "assets/illustrations_2AP/lectures/fr_2ap_03_chaperon.jpg", "kind": "story"}, {"tome": 2, "page": 64, "title": "Jack et le Haricot magique", "img": "assets/illustrations_2AP/lectures/fr_2ap_04_haricot.jpg", "kind": "story"}, {"tome": 2, "page": 67, "title": "Blanche-Neige et les Sept Nains", "img": "assets/illustrations_2AP/lectures/fr_2ap_05_blanche_neige.jpg", "kind": "story"}, {"tome": 2, "page": 70, "title": "La Belle au bois dormant", "img": "assets/illustrations_2AP/lectures/fr_2ap_06_belle_bois.jpg", "kind": "story"}, {"tome": 2, "page": 73, "title": "Raiponce", "img": "assets/illustrations_2AP/lectures/fr_2ap_07_raiponce.jpg", "kind": "story"}, {"tome": 2, "page": 76, "title": "La Petite Sirène (version douce)", "img": "assets/illustrations_2AP/lectures/fr_2ap_08_sirene.jpg", "kind": "story"}, {"tome": 2, "page": 79, "title": "La Princesse au petit pois", "img": "assets/illustrations_2AP/lectures/fr_2ap_09_petit_pois.jpg", "kind": "story"}, {"tome": 2, "page": 82, "title": "Poucelina", "img": "assets/illustrations_2AP/lectures/fr_2ap_10_poucelina.jpg", "kind": "story"}, {"tome": 2, "page": 85, "title": "Pierre et le Loup", "img": "assets/illustrations_2AP/lectures/fr_2ap_11_pierre_loup.jpg", "kind": "story"}, {"tome": 2, "page": 88, "title": "La Petite Poule Rousse", "img": "assets/illustrations_2AP/lectures/fr_2ap_12_poule_rousse.jpg", "kind": "story"}, {"tome": 2, "page": 91, "title": "Le Lièvre et la Tortue", "img": "assets/illustrations_2AP/lectures/fr_2ap_13_lievre_tortue.jpg", "kind": "story"}, {"tome": 2, "page": 94, "title": "La Cigale et la Fourmi", "img": "assets/illustrations_2AP/lectures/fr_2ap_14_cigale_fourmi.jpg", "kind": "story"}, {"tome": 2, "page": 97, "title": "Le Corbeau et le Renard", "img": "assets/illustrations_2AP/lectures/fr_2ap_15_corbeau_renard.jpg", "kind": "story"}, {"tome": 2, "page": 100, "title": "Bambi le petit faon", "img": "assets/illustrations_2AP/lectures/fr_2ap_16_bambi.jpg", "kind": "story"}, {"tome": 2, "page": 103, "title": "Peter Pan au Pays Imaginaire", "img": "assets/illustrations_2AP/lectures/fr_2ap_17_peter_pan.jpg", "kind": "story"}, {"tome": 2, "page": 106, "title": "Djeha et son âne", "img": "assets/illustrations_2AP/lectures/fr_2ap_18_djeha_ane.jpg", "kind": "story"}, {"tome": 2, "page": 109, "title": "Le Bonhomme de pain d&#x27;épices", "img": "assets/illustrations_2AP/lectures/fr_2ap_19_pain_epices.jpg", "kind": "story"}, {"tome": 2, "page": 112, "title": "Les Lutins et le Cordonnier", "img": "assets/illustrations_2AP/lectures/fr_2ap_20_lutins_cordonnier.jpg", "kind": "story"}, {"tome": 3, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_2AP/tome3/cover_tome3.jpg", "kind": "cover"}, {"tome": 3, "page": 3, "title": "Lire et comprendre avec plaisir", "img": "assets/illustrations_2AP/tome3/ar_ouverture.jpg", "kind": "cover"}, {"tome": 3, "page": 20, "title": "الْأَرْنَبُ وَالْجَزَرَةُ الْكَبِيرَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_01_lapin_carotte.jpg", "kind": "story"}, {"tome": 3, "page": 23, "title": "الْعُصْفُورُ الَّذِي فَقَدَ عُشَّهُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_02_oiseau_nid.jpg", "kind": "story"}, {"tome": 3, "page": 26, "title": "حِذَاءُ يَاسْمِينَ الْجَدِيدُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_03_chaussures.jpg", "kind": "story"}, {"tome": 3, "page": 29, "title": "السُّلَحْفَاةُ وَالْفَرَاشَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_04_tortue_papillon.jpg", "kind": "story"}, {"tome": 3, "page": 32, "title": "الْكَلْبُ الْوَفِيُّ", "img": "assets/illustrations_2AP/lectures/ar_2ap_05_chien_fidele.jpg", "kind": "story"}, {"tome": 3, "page": 35, "title": "شَجَرَةُ التُّفَّاحِ السَّخِيَّةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_06_pommier.jpg", "kind": "story"}, {"tome": 3, "page": 38, "title": "الْبَالُونُ الطَّائِرُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_07_ballon.jpg", "kind": "story"}, {"tome": 3, "page": 41, "title": "صَدِيقِي الْقَلَمُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_08_crayon.jpg", "kind": "story"}, {"tome": 3, "page": 44, "title": "يَوْمُ السُّوقِ فِي الْحَيِّ", "img": "assets/illustrations_2AP/lectures/ar_2ap_09_marche.jpg", "kind": "story"}, {"tome": 3, "page": 47, "title": "الْغَيْمَةُ الْخَجُولَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_10_nuage.jpg", "kind": "story"}, {"tome": 3, "page": 50, "title": "النَّحْلَةُ الصَّغِيرَةُ وَالزَّهْرَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_11_abeille_fleur.jpg", "kind": "story"}, {"tome": 3, "page": 53, "title": "مِصْبَاحُ جَدَّتِي", "img": "assets/illustrations_2AP/lectures/ar_2ap_12_lampe.jpg", "kind": "story"}, {"tome": 3, "page": 56, "title": "الْقِطَّةُ تَتَعَلَّمُ السِّبَاحَةَ", "img": "assets/illustrations_2AP/lectures/ar_2ap_13_chat_nager.jpg", "kind": "story"}, {"tome": 3, "page": 59, "title": "سِرُّ الصُّنْدُوقِ الْخَشَبِيِّ", "img": "assets/illustrations_2AP/lectures/ar_2ap_14_coffret.jpg", "kind": "story"}, {"tome": 3, "page": 62, "title": "الْحَدِيقَةُ خَلْفَ الْمَنْزِلِ", "img": "assets/illustrations_2AP/lectures/ar_2ap_15_jardin.jpg", "kind": "story"}, {"tome": 3, "page": 65, "title": "رِحْلَةُ النَّمْلِ تَحْتَ الْمَطَرِ", "img": "assets/illustrations_2AP/lectures/ar_2ap_16_fourmis_pluie.jpg", "kind": "story"}, {"tome": 3, "page": 68, "title": "الْهَدِيَّةُ الْمُفَاجِئَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_17_cadeau.jpg", "kind": "story"}, {"tome": 3, "page": 71, "title": "الْبُومَةُ الْحَكِيمَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_18_hibou.jpg", "kind": "story"}, {"tome": 3, "page": 74, "title": "أَوَّلُ يَوْمٍ فِي الرَّبِيعِ", "img": "assets/illustrations_2AP/lectures/ar_2ap_19_printemps.jpg", "kind": "story"}, {"tome": 3, "page": 77, "title": "كَلِمَةُ «شُكْرًا» الْجَمِيلَةُ", "img": "assets/illustrations_2AP/lectures/ar_2ap_20_merci.jpg", "kind": "story"}, {"tome": 3, "page": 96, "title": "My English Library & Workshop", "img": "assets/illustrations_2AP/tome3/en_ouverture.jpg", "kind": "cover"}], "3AP": [{"tome": 2, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_3AP/cover_tome2.jpg", "kind": "cover"}, {"tome": 2, "page": 3, "title": "Vingt mille lieues sous les mers", "img": "assets/illustrations_3AP/tome2/story_nautilus.jpg", "kind": "story"}, {"tome": 2, "page": 6, "title": "Heidi dans les montagnes", "img": "assets/illustrations_3AP/tome2/story_heidi.jpg", "kind": "story"}, {"tome": 2, "page": 9, "title": "Le Magicien d&#x27;Oz", "img": "assets/illustrations_3AP/tome2/story_oz.jpg", "kind": "story"}, {"tome": 2, "page": 12, "title": "Le Chat Botté", "img": "assets/illustrations_3AP/tome2/story_chat_botte.jpg", "kind": "story"}, {"tome": 2, "page": 15, "title": "Alice au pays des merveilles", "img": "assets/illustrations_3AP/tome2/story_alice.jpg", "kind": "story"}, {"tome": 2, "page": 18, "title": "Les Musiciens de Brême", "img": "assets/illustrations_3AP/tome2/story_breme.jpg", "kind": "story"}, {"tome": 2, "page": 21, "title": "Tarzan, l&#x27;enfant de la jungle", "img": "assets/illustrations_3AP/tome2/story_tarzan.jpg", "kind": "story"}, {"tome": 2, "page": 24, "title": "Hercule et les exploits du courage", "img": "assets/illustrations_3AP/tome2/story_hercule.jpg", "kind": "story"}, {"tome": 2, "page": 27, "title": "Ali Baba et les Quarante Voleurs (version douce)", "img": "assets/illustrations_3AP/lectures/fr_3ap_01_alibaba.jpg", "kind": "story"}, {"tome": 2, "page": 30, "title": "La Reine des Neiges", "img": "assets/illustrations_3AP/lectures/fr_3ap_02_reine_neiges.jpg", "kind": "story"}, {"tome": 2, "page": 33, "title": "Le Joueur de flûte de Hamelin", "img": "assets/illustrations_3AP/lectures/fr_3ap_03_flute_hamelin.jpg", "kind": "story"}, {"tome": 2, "page": 36, "title": "Le Rossignol et l&#x27;Empereur", "img": "assets/illustrations_3AP/lectures/fr_3ap_04_rossignol.jpg", "kind": "story"}, {"tome": 2, "page": 39, "title": "Les Habits neufs de l&#x27;Empereur", "img": "assets/illustrations_3AP/lectures/fr_3ap_05_habits_empereur.jpg", "kind": "story"}, {"tome": 2, "page": 42, "title": "Hansel et Gretel (version douce)", "img": "assets/illustrations_3AP/lectures/fr_3ap_06_hansel_gretel.jpg", "kind": "story"}, {"tome": 2, "page": 45, "title": "Le Vaillant Petit Tailleur", "img": "assets/illustrations_3AP/lectures/fr_3ap_07_petit_tailleur.jpg", "kind": "story"}, {"tome": 2, "page": 48, "title": "Le Petit Soldat de plomb", "img": "assets/illustrations_3AP/lectures/fr_3ap_08_soldat_plomb.jpg", "kind": "story"}, {"tome": 2, "page": 51, "title": "Le Géant Égoïste", "img": "assets/illustrations_3AP/lectures/fr_3ap_09_geant_egoiste.jpg", "kind": "story"}, {"tome": 2, "page": 54, "title": "Le Vent dans les saules", "img": "assets/illustrations_3AP/lectures/fr_3ap_10_vent_saules.jpg", "kind": "story"}, {"tome": 2, "page": 57, "title": "Le Jardin secret", "img": "assets/illustrations_3AP/lectures/fr_3ap_11_jardin_secret.jpg", "kind": "story"}, {"tome": 2, "page": 60, "title": "Princesse Sara", "img": "assets/illustrations_3AP/lectures/fr_3ap_12_princesse_sara.jpg", "kind": "story"}, {"tome": 2, "page": 63, "title": "Pollyanna et le jeu du bonheur", "img": "assets/illustrations_3AP/lectures/fr_3ap_13_pollyanna.jpg", "kind": "story"}, {"tome": 2, "page": 66, "title": "La Tortue et les Deux Canards", "img": "assets/illustrations_3AP/lectures/fr_3ap_14_tortue_canards.jpg", "kind": "story"}, {"tome": 2, "page": 69, "title": "Le Singe et la Tortue", "img": "assets/illustrations_3AP/lectures/fr_3ap_15_singe_tortue.jpg", "kind": "story"}, {"tome": 2, "page": 72, "title": "Les Deux Pigeons", "img": "assets/illustrations_3AP/lectures/fr_3ap_16_deux_pigeons.jpg", "kind": "story"}, {"tome": 2, "page": 75, "title": "Djeha et le pot qui accouche", "img": "assets/illustrations_3AP/lectures/fr_3ap_17_djeha_pot.jpg", "kind": "story"}, {"tome": 2, "page": 78, "title": "Loundja, la princesse aux cheveux d&#x27;or", "img": "assets/illustrations_3AP/lectures/fr_3ap_18_loundja.jpg", "kind": "story"}, {"tome": 2, "page": 81, "title": "Le Cheval volant d&#x27;ébène", "img": "assets/illustrations_3AP/lectures/fr_3ap_19_cheval_ebene.jpg", "kind": "story"}, {"tome": 2, "page": 84, "title": "Le Petit Lord Fauntleroy", "img": "assets/illustrations_3AP/lectures/fr_3ap_20_petit_lord.jpg", "kind": "story"}, {"tome": 3, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_3AP/cover_tome3.jpg", "kind": "cover"}, {"tome": 3, "page": 9, "title": "الْأَمَانَةُ فِي الطَّرِيقِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_01_amana.jpg", "kind": "story"}, {"tome": 3, "page": 12, "title": "سَاعَةُ الْجَدِّ الْمُعَطَّلَةُ", "img": "assets/illustrations_3AP/lectures/ar_3ap_02_horloge.jpg", "kind": "story"}, {"tome": 3, "page": 15, "title": "قَرْيَةُ الصَّيَّادِينَ", "img": "assets/illustrations_3AP/lectures/ar_3ap_03_pecheurs.jpg", "kind": "story"}, {"tome": 3, "page": 18, "title": "مَكْتَبَةُ الْمَدْرَسَةِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_04_bibliotheque.jpg", "kind": "story"}, {"tome": 3, "page": 21, "title": "الْبِئْرُ الْقَدِيمَةُ", "img": "assets/illustrations_3AP/lectures/ar_3ap_05_puits.jpg", "kind": "story"}, {"tome": 3, "page": 24, "title": "فَارِسُ الْوَاحَةِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_06_oasis.jpg", "kind": "story"}, {"tome": 3, "page": 27, "title": "حِكَايَةُ الْخُبْزِ السَّاخِنِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_07_pain.jpg", "kind": "story"}, {"tome": 3, "page": 30, "title": "الْمُخْتَرِعُ الصَّغِيرُ", "img": "assets/illustrations_3AP/lectures/ar_3ap_08_inventeur.jpg", "kind": "story"}, {"tome": 3, "page": 33, "title": "تَعَاوُنُ الْجِيرَانِ فِي الْعَاصِفَةِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_09_orage.jpg", "kind": "story"}, {"tome": 3, "page": 36, "title": "دَفْتَرُ الرِّحْلَاتِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_10_carnet.jpg", "kind": "story"}, {"tome": 3, "page": 39, "title": "طَائِرُ اللَّقْلَقِ الْمُسَافِرُ", "img": "assets/illustrations_3AP/lectures/ar_3ap_11_cigogne.jpg", "kind": "story"}, {"tome": 3, "page": 42, "title": "سُوقُ الْفَخَّارِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_12_poterie.jpg", "kind": "story"}, {"tome": 3, "page": 45, "title": "الْبَذْرَةُ الَّتِي انْتَظَرَتِ الرَّبِيعَ", "img": "assets/illustrations_3AP/lectures/ar_3ap_13_graine.jpg", "kind": "story"}, {"tome": 3, "page": 48, "title": "رِسَالَةٌ إِلَى أَخِي", "img": "assets/illustrations_3AP/lectures/ar_3ap_14_lettre.jpg", "kind": "story"}, {"tome": 3, "page": 51, "title": "حَكِيمُ الْقَرْيَةِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_15_sage.jpg", "kind": "story"}, {"tome": 3, "page": 54, "title": "مَزْرَعَةُ الزَّيْتُونِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_16_olivier.jpg", "kind": "story"}, {"tome": 3, "page": 57, "title": "الْقِطَارُ الْأَزْرَقُ", "img": "assets/illustrations_3AP/lectures/ar_3ap_17_train.jpg", "kind": "story"}, {"tome": 3, "page": 60, "title": "كَنْزُ الْكَلِمَاتِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_18_mots.jpg", "kind": "story"}, {"tome": 3, "page": 63, "title": "زِيَارَةُ الْمَتْحَفِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_19_musee.jpg", "kind": "story"}, {"tome": 3, "page": 66, "title": "لَيْلَةُ الْقَمَرِ الْكَامِلِ", "img": "assets/illustrations_3AP/lectures/ar_3ap_20_pleine_lune.jpg", "kind": "story"}], "4AP": [{"tome": 2, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_4AP/cover_tome2.jpg", "kind": "cover"}, {"tome": 2, "page": 3, "title": "Cosette (Les Misérables)", "img": "assets/illustrations_4AP/tome2/story_cosette.jpg", "kind": "story"}, {"tome": 2, "page": 4, "title": "Le Comte de Monte-Cristo", "img": "assets/illustrations_4AP/tome2/story_montecristo.jpg", "kind": "story"}, {"tome": 2, "page": 5, "title": "L&#x27;Odyssée d&#x27;Ulysse", "img": "assets/illustrations_4AP/tome2/story_ulysse.jpg", "kind": "story"}, {"tome": 2, "page": 6, "title": "David Copperfield", "img": "assets/illustrations_4AP/tome2/story_copperfield.jpg", "kind": "story"}, {"tome": 2, "page": 7, "title": "Don Quichotte de la Manche", "img": "assets/illustrations_4AP/tome2/story_donquichotte.jpg", "kind": "story"}, {"tome": 2, "page": 8, "title": "Les Trois Mousquetaires", "img": "assets/illustrations_4AP/tome2/story_mousquetaires.jpg", "kind": "story"}, {"tome": 2, "page": 9, "title": "Andromède et la constellation étoilée", "img": "assets/illustrations_4AP/tome2/story_andromede.jpg", "kind": "story"}, {"tome": 2, "page": 10, "title": "Achille et le cheval de Troie", "img": "assets/illustrations_4AP/tome2/story_achille.jpg", "kind": "story"}, {"tome": 2, "page": 11, "title": "Harry Potter et la carte effacée", "img": "assets/illustrations_4AP/tome2/story_harry.jpg", "kind": "story"}, {"tome": 2, "page": 12, "title": "Les Aventures de Tom Sawyer", "img": "assets/illustrations_4AP/lectures/fr_4ap_01_tom_sawyer.jpg", "kind": "story"}, {"tome": 2, "page": 15, "title": "Sans Famille", "img": "assets/illustrations_4AP/lectures/fr_4ap_02_sans_famille.jpg", "kind": "story"}, {"tome": 2, "page": 18, "title": "Anne… la maison aux pignons verts", "img": "assets/illustrations_4AP/lectures/fr_4ap_03_anne_pignons.jpg", "kind": "story"}, {"tome": 2, "page": 21, "title": "Croc-Blanc", "img": "assets/illustrations_4AP/lectures/fr_4ap_04_croc_blanc.jpg", "kind": "story"}, {"tome": 2, "page": 24, "title": "L&#x27;Appel de la forêt", "img": "assets/illustrations_4AP/lectures/fr_4ap_05_appel_foret.jpg", "kind": "story"}, {"tome": 2, "page": 27, "title": "Robin des Bois", "img": "assets/illustrations_4AP/lectures/fr_4ap_06_robin_bois.jpg", "kind": "story"}, {"tome": 2, "page": 30, "title": "Le Roi Arthur et les Chevaliers de la Table Ronde", "img": "assets/illustrations_4AP/lectures/fr_4ap_07_roi_arthur.jpg", "kind": "story"}, {"tome": 2, "page": 33, "title": "Les Quatre Filles du Docteur March", "img": "assets/illustrations_4AP/lectures/fr_4ap_08_docteur_march.jpg", "kind": "story"}, {"tome": 2, "page": 36, "title": "Black Beauty", "img": "assets/illustrations_4AP/lectures/fr_4ap_09_black_beauty.jpg", "kind": "story"}, {"tome": 2, "page": 39, "title": "Lassie, chien fidèle", "img": "assets/illustrations_4AP/lectures/fr_4ap_10_lassie.jpg", "kind": "story"}, {"tome": 2, "page": 42, "title": "Les Enfants du capitaine Grant", "img": "assets/illustrations_4AP/lectures/fr_4ap_11_capitaine_grant.jpg", "kind": "story"}, {"tome": 2, "page": 45, "title": "Cinq Semaines en ballon", "img": "assets/illustrations_4AP/lectures/fr_4ap_12_cinq_semaines.jpg", "kind": "story"}, {"tome": 2, "page": 48, "title": "Le Prince et le Pauvre", "img": "assets/illustrations_4AP/lectures/fr_4ap_13_prince_pauvre.jpg", "kind": "story"}, {"tome": 2, "page": 51, "title": "Le Fantôme de Canterville", "img": "assets/illustrations_4AP/lectures/fr_4ap_14_canterville.jpg", "kind": "story"}, {"tome": 2, "page": 54, "title": "Les Voyages d&#x27;Ibn Battuta", "img": "assets/illustrations_4AP/lectures/fr_4ap_15_ibn_battuta.jpg", "kind": "story"}, {"tome": 2, "page": 57, "title": "Le Pêcheur et le Génie", "img": "assets/illustrations_4AP/lectures/fr_4ap_16_pecheur_genie.jpg", "kind": "story"}, {"tome": 2, "page": 60, "title": "Les Contes de l&#x27;Alhambra", "img": "assets/illustrations_4AP/lectures/fr_4ap_17_alhambra.jpg", "kind": "story"}, {"tome": 2, "page": 63, "title": "Le Chacal et le Tambour", "img": "assets/illustrations_4AP/lectures/fr_4ap_18_chacal_tambour.jpg", "kind": "story"}, {"tome": 2, "page": 66, "title": "La Reine Tin Hinan et le Hoggar", "img": "assets/illustrations_4AP/lectures/fr_4ap_19_tin_hinan.jpg", "kind": "story"}, {"tome": 2, "page": 69, "title": "Le Petit Chose", "img": "assets/illustrations_4AP/lectures/fr_4ap_20_petit_chose.jpg", "kind": "story"}, {"tome": 3, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_4AP/cover_tome3.jpg", "kind": "cover"}, {"tome": 3, "page": 3, "title": "رِحْلَةٌ إِلَى قَصَبَةِ الْجَزَائِرِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_01_casbah.jpg", "kind": "story"}, {"tome": 3, "page": 6, "title": "سَفِينَةُ الْوَرَقِ وَالْبَحَّارُ", "img": "assets/illustrations_4AP/lectures/ar_4ap_02_bateau_papier.jpg", "kind": "story"}, {"tome": 3, "page": 9, "title": "مُذَكِّرَاتُ قَلَمِ رَصَاصٍ", "img": "assets/illustrations_4AP/lectures/ar_4ap_03_crayon.jpg", "kind": "story"}, {"tome": 3, "page": 12, "title": "سِرُّ الْوَادِي الْأَخْضَرِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_04_vallee.jpg", "kind": "story"}, {"tome": 3, "page": 15, "title": "الْعَالِمُ الشَّابُّ وَالنُّجُومُ", "img": "assets/illustrations_4AP/lectures/ar_4ap_05_etoiles.jpg", "kind": "story"}, {"tome": 3, "page": 18, "title": "تَاجِرُ الْكُتُبِ الْقَدِيمَةِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_06_libraire.jpg", "kind": "story"}, {"tome": 3, "page": 21, "title": "مِفْتَاحُ الْبُسْتَانِ الْمُغْلَقِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_07_cle_jardin.jpg", "kind": "story"}, {"tome": 3, "page": 24, "title": "قِصَّةُ الْخَرِيطَةِ الْمَفْقُودَةِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_08_carte.jpg", "kind": "story"}, {"tome": 3, "page": 27, "title": "حَارِسُ الْغَابَةِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_09_garde_foret.jpg", "kind": "story"}, {"tome": 3, "page": 30, "title": "الْجِسْرُ الْحَجَرِيُّ", "img": "assets/illustrations_4AP/lectures/ar_4ap_10_pont_pierre.jpg", "kind": "story"}, {"tome": 3, "page": 33, "title": "مَسْرَحُ الْحَيِّ", "img": "assets/illustrations_4AP/lectures/ar_4ap_11_theatre.jpg", "kind": "story"}, {"tome": 3, "page": 36, "title": "عَائِلَةٌ فِي أَعَالِي الْجِبَالِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_12_montagnes.jpg", "kind": "story"}, {"tome": 3, "page": 39, "title": "الْبُوصَلَةُ الذَّهَبِيَّةُ", "img": "assets/illustrations_4AP/lectures/ar_4ap_13_boussole.jpg", "kind": "story"}, {"tome": 3, "page": 42, "title": "يَوْمِيَّاتُ قِطَّةِ الْمَكْتَبَةِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_14_chat_biblio.jpg", "kind": "story"}, {"tome": 3, "page": 45, "title": "سِبَاقُ الْقَوَارِبِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_15_regate.jpg", "kind": "story"}, {"tome": 3, "page": 48, "title": "مَدِينَةُ الْقِبَابِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_16_coupoles.jpg", "kind": "story"}, {"tome": 3, "page": 51, "title": "الْحُلُمُ الْكَبِيرُ لِسَلِيمٍ", "img": "assets/illustrations_4AP/lectures/ar_4ap_17_reve_salim.jpg", "kind": "story"}, {"tome": 3, "page": 54, "title": "نَافِذَةٌ عَلَى الصَّحْرَاءِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_18_fenetre_sahara.jpg", "kind": "story"}, {"tome": 3, "page": 57, "title": "أَصْدِقَاءُ الْكَوَاكِبِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_19_planetes.jpg", "kind": "story"}, {"tome": 3, "page": 60, "title": "وَعْدُ الْأَبِ", "img": "assets/illustrations_4AP/lectures/ar_4ap_20_promesse.jpg", "kind": "story"}], "5AP": [{"tome": 2, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_5AP/cover_tome2.jpg", "kind": "cover"}, {"tome": 2, "page": 3, "title": "Les Voyages de Marco Polo", "img": "assets/illustrations_5AP/tome2/story_marcopolo.jpg", "kind": "story"}, {"tome": 2, "page": 4, "title": "L&#x27;Île mystérieuse", "img": "assets/illustrations_5AP/tome2/story_ile_mysterieuse.jpg", "kind": "story"}, {"tome": 2, "page": 5, "title": "Oliver Twist", "img": "assets/illustrations_5AP/tome2/story_oliver.jpg", "kind": "story"}, {"tome": 2, "page": 6, "title": "Le Petit Prince (Extraits adaptés)", "img": "assets/illustrations_5AP/tome2/story_petit_prince.jpg", "kind": "story"}, {"tome": 2, "page": 7, "title": "Les Trois Mousquetaires", "img": "assets/illustrations_5AP/lectures/fr_01.jpg", "kind": "story"}, {"tome": 2, "page": 10, "title": "Michel Strogoff", "img": "assets/illustrations_5AP/lectures/fr_02.jpg", "kind": "story"}, {"tome": 2, "page": 13, "title": "De la Terre à la Lune", "img": "assets/illustrations_5AP/lectures/fr_03.jpg", "kind": "story"}, {"tome": 2, "page": 16, "title": "Deux Ans de vacances", "img": "assets/illustrations_5AP/lectures/fr_04.jpg", "kind": "story"}, {"tome": 2, "page": 19, "title": "L&#x27;Île de Corail", "img": "assets/illustrations_5AP/lectures/fr_05.jpg", "kind": "story"}, {"tome": 2, "page": 22, "title": "Sherlock Holmes : La Ligue des rouquins", "img": "assets/illustrations_5AP/lectures/fr_06.jpg", "kind": "story"}, {"tome": 2, "page": 25, "title": "Le Chien des Baskerville", "img": "assets/illustrations_5AP/lectures/fr_07.jpg", "kind": "story"}, {"tome": 2, "page": 28, "title": "Le Monde perdu", "img": "assets/illustrations_5AP/lectures/fr_08.jpg", "kind": "story"}, {"tome": 2, "page": 31, "title": "La Gloire de mon père", "img": "assets/illustrations_5AP/lectures/fr_09.jpg", "kind": "story"}, {"tome": 2, "page": 34, "title": "Le Vieil Homme et la Mer", "img": "assets/illustrations_5AP/lectures/fr_10.jpg", "kind": "story"}, {"tome": 2, "page": 37, "title": "Moby Dick", "img": "assets/illustrations_5AP/lectures/fr_11.jpg", "kind": "story"}, {"tome": 2, "page": 40, "title": "Ivanhoé", "img": "assets/illustrations_5AP/lectures/fr_12.jpg", "kind": "story"}, {"tome": 2, "page": 43, "title": "La Chèvre de Monsieur Seguin", "img": "assets/illustrations_5AP/lectures/fr_13.jpg", "kind": "story"}, {"tome": 2, "page": 46, "title": "Le Secret de Maître Cornille", "img": "assets/illustrations_5AP/lectures/fr_14.jpg", "kind": "story"}, {"tome": 2, "page": 49, "title": "L&#x27;Homme qui plantait des arbres", "img": "assets/illustrations_5AP/lectures/fr_15.jpg", "kind": "story"}, {"tome": 2, "page": 52, "title": "La Machine à explorer le temps", "img": "assets/illustrations_5AP/lectures/fr_16.jpg", "kind": "story"}, {"tome": 2, "page": 55, "title": "Les Voyages d&#x27;Ibn Khaldoun", "img": "assets/illustrations_5AP/lectures/fr_17.jpg", "kind": "story"}, {"tome": 2, "page": 58, "title": "L&#x27;Émir Abdelkader et son fidèle destrier", "img": "assets/illustrations_5AP/lectures/fr_18.jpg", "kind": "story"}, {"tome": 2, "page": 61, "title": "Hayy ibn Yaqzan", "img": "assets/illustrations_5AP/lectures/fr_19.jpg", "kind": "story"}, {"tome": 2, "page": 64, "title": "Le Tour de la Méditerranée en voilier", "img": "assets/illustrations_5AP/lectures/fr_20.jpg", "kind": "story"}, {"tome": 3, "page": 1, "title": "Le Grand Livre de Yasmine", "img": "assets/illustrations_5AP/cover_tome3.jpg", "kind": "cover"}, {"tome": 3, "page": 3, "title": "رِسَالَةٌ مِنْ زَمَنٍ بَعِيدٍ", "img": "assets/illustrations_5AP/lectures/ar_01.jpg", "kind": "story"}, {"tome": 3, "page": 6, "title": "فِي ظِلَالِ الْأَنْدَلُسِ", "img": "assets/illustrations_5AP/lectures/ar_02.jpg", "kind": "story"}, {"tome": 3, "page": 9, "title": "مُغَامَرَةُ الْمُرَاسِلِ الصَّغِيرِ", "img": "assets/illustrations_5AP/lectures/ar_03.jpg", "kind": "story"}, {"tome": 3, "page": 12, "title": "مَخْطُوطَةُ الْبَحَّارِ", "img": "assets/illustrations_5AP/lectures/ar_04.jpg", "kind": "story"}, {"tome": 3, "page": 15, "title": "الْمَدِينَةُ الَّتِي تَقْرَأُ", "img": "assets/illustrations_5AP/lectures/ar_05.jpg", "kind": "story"}, {"tome": 3, "page": 18, "title": "حِوَارُ الْفُصُولِ الْأَرْبَعَةِ", "img": "assets/illustrations_5AP/lectures/ar_06.jpg", "kind": "story"}, {"tome": 3, "page": 21, "title": "صَانِعُ الْخَرَائِطِ", "img": "assets/illustrations_5AP/lectures/ar_07.jpg", "kind": "story"}, {"tome": 3, "page": 24, "title": "لُغْزُ السَّاعَةِ الرَّمْلِيَّةِ", "img": "assets/illustrations_5AP/lectures/ar_08.jpg", "kind": "story"}, {"tome": 3, "page": 27, "title": "تَجْرِبَةُ الْمُخْتَبَرِ الْأُولَى", "img": "assets/illustrations_5AP/lectures/ar_09.jpg", "kind": "story"}, {"tome": 3, "page": 30, "title": "صَدَى الْجَبَلِ", "img": "assets/illustrations_5AP/lectures/ar_10.jpg", "kind": "story"}, {"tome": 3, "page": 33, "title": "مِيثَاقُ الشَّرَفِ بَيْنَ الرِّفَاقِ", "img": "assets/illustrations_5AP/lectures/ar_11.jpg", "kind": "story"}, {"tome": 3, "page": 36, "title": "عَوْدَةُ الْمُسَافِرِ", "img": "assets/illustrations_5AP/lectures/ar_12.jpg", "kind": "story"}, {"tome": 3, "page": 39, "title": "الْكَلِمَةُ الَّتِي غَيَّرَتِ الرَّأْيَ", "img": "assets/illustrations_5AP/lectures/ar_13.jpg", "kind": "story"}, {"tome": 3, "page": 42, "title": "مَعْرِضُ الِاكْتِشَافَاتِ", "img": "assets/illustrations_5AP/lectures/ar_14.jpg", "kind": "story"}, {"tome": 3, "page": 45, "title": "حِكَايَةُ قَطْرَةِ نَدًى", "img": "assets/illustrations_5AP/lectures/ar_15.jpg", "kind": "story"}, {"tome": 3, "page": 48, "title": "دِفَاعًا عَنِ الْوَاحَةِ", "img": "assets/illustrations_5AP/lectures/ar_16.jpg", "kind": "story"}, {"tome": 3, "page": 51, "title": "أَوَّلُ مَقَالٍ لِيَاسْمِينَ", "img": "assets/illustrations_5AP/lectures/ar_17.jpg", "kind": "story"}, {"tome": 3, "page": 54, "title": "بَيْنَ الْأَمْسِ وَالْغَدِ", "img": "assets/illustrations_5AP/lectures/ar_18.jpg", "kind": "story"}, {"tome": 3, "page": 57, "title": "رِحْلَةُ الْعِلْمِ لَا تَنْتَهِي", "img": "assets/illustrations_5AP/lectures/ar_19.jpg", "kind": "story"}, {"tome": 3, "page": 60, "title": "خَاتِمَةُ الْكِتَابِ الْأَوَّلِ", "img": "assets/illustrations_5AP/lectures/ar_20.jpg", "kind": "story"}]};
+    let galLevel = "ALL";
+    let galTome = "all";
+
+    function selectLevelByName(lvl) {
+      const btn = document.querySelector(`.level-btn[data-lvl="${lvl}"]`);
+      if (btn) selectLevel(lvl, btn);
+    }
+
+    function openStoryFromGallery(lvl, tomeId, pageNum) {
+      const btn = document.querySelector(`.level-btn[data-lvl="${lvl}"]`);
+      currentLevel = lvl;
+      currentTome = tomeId;
+      document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
       renderTomes();
+      updateHeader();
+      const readerTab = document.querySelector('.view-tab[onclick*="reader"]');
+      if (readerTab) switchView('reader', readerTab);
+      const frame = document.getElementById("book-frame");
+      frame.onload = () => {
+        setTimeout(() => jumpToPage(pageNum), 150);
+        frame.onload = null;
+      };
+      setTimeout(() => jumpToPage(pageNum), 450);
+    }
+
+    function setGalleryLevel(lvl, btn) {
+      galLevel = lvl;
+      renderGallery();
+    }
+
+    function setGalleryTome(t, btn) {
+      galTome = t;
+      document.querySelectorAll("#gal-tome-filters .jump-btn").forEach(b => {
+        const active = String(b.dataset.tome) === String(t);
+        b.style.background = active ? "var(--primary)" : "#fff";
+        b.style.color = active ? "#fff" : "var(--primary)";
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const filtersEl = document.getElementById("gal-level-filters");
+      const gridEl = document.getElementById("gallery-grid");
+      const sumEl = document.getElementById("gal-summary");
+      if (!filtersEl || !gridEl) return;
+
+      const lvls = ["1AP", "2AP", "3AP", "4AP", "5AP"];
+      const totalAll = lvls.reduce((acc, l) => acc + (GALLERY_DATA[l] || []).length, 0);
+      filtersEl.innerHTML = [
+        `<button class="jump-btn" onclick="setGalleryLevel('ALL', this)" style="${galLevel==='ALL'?'background:var(--primary);color:#fff;':''}">Tous (${totalAll})</button>`,
+        ...lvls.map(l => {
+          const n = (GALLERY_DATA[l] || []).length;
+          const active = galLevel === l;
+          return `<button class="jump-btn" onclick="setGalleryLevel('${l}', this)" style="${active?'background:var(--primary);color:#fff;':''}">${l} (${n})</button>`;
+        })
+      ].join("");
+
+      const selectedLvls = galLevel === "ALL" ? lvls : [galLevel];
+      let cards = [];
+      for (const l of selectedLvls) {
+        for (const item of (GALLERY_DATA[l] || [])) {
+          if (galTome !== "all" && item.tome !== Number(galTome)) continue;
+          cards.push(`
+            <div class="art-card">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              <div class="art-card-body">
+                <div style="font-size:0.75rem; font-weight:800; color:var(--primary); margin-bottom:4px;">${l} · Tome ${item.tome} · p. ${item.page}</div>
+                <strong>${item.title}</strong>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                  <button class="jump-btn" onclick="openStoryFromGallery('${l}', ${item.tome}, ${item.page})" style="font-size:0.75rem; padding:4px 8px;">📖 Lire l'histoire</button>
+                  <a class="jump-btn" href="${item.img}" target="_blank" style="font-size:0.75rem; padding:4px 8px; text-decoration:none;">🖼️ Voir l'illustration</a>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+      }
+      if (sumEl) sumEl.textContent = `${cards.length} illustrations affichées — cliquez sur « Lire l'histoire » pour ouvrir directement la page du récit.`;
+      gridEl.innerHTML = cards.join("") || '<p style="color:var(--muted);">Aucune illustration pour ce filtre.</p>';
+    }
+
+    renderGallery();
+
+    renderTomes();
       updateHeader();
     }
 
