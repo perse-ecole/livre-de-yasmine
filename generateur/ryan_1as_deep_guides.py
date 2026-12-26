@@ -35,11 +35,11 @@ DEEP_GUIDES = {
               </ul>
             """,
             "step2_html": """
-              <p><strong>المثال 1 (حساب السرعة من التصوير المتعاقب):</strong> سجّلنا مواضع كرية كل <span class="ltr">τ = 0.05 s</span> بسلم <span class="ltr">1 cm ↔ 0.1 m</span>. وجدنا <span class="ltr">M₁M₃ = 3.0 cm</span> و <span class="ltr">M₃M₅ = 5.0 cm</span>.</p>
+              <p><strong>المثال 1 (حساب السرعة من التصوير المتعاقب):</strong> سجّلنا مواضع كرية كل <span class="ltr">τ = 0.05 s</span> بسلم <span class="ltr">1 cm ↔ 0.1 m</span>. وجدنا <span class="ltr">M₁M₃ = 3.0 cm</span> و <span class="ltr">M₃M₅ = 5.0 cm</span> و <span class="ltr">M₅M₇ = 7.0 cm</span>.</p>
               <p>• <strong>لماذا نضرب في السلم أولاً؟</strong> لأنّ <span class="ltr">3.0 cm</span> هي مسافة على الورقة وليست المسافة الحقيقية! <span class="ltr">d₁ = 3.0 × 0.1 = 0.30 m</span>.<br>
               • <strong>لماذا نقسم على <span class="ltr">2τ</span>؟</strong> لأنّ بين <span class="ltr">M₁</span> و <span class="ltr">M₃</span> فترتين زمنيتين (<span class="ltr">2 × 0.05 = 0.10 s</span>):<br>
-              <span class="ltr">v₂ = 0.30 / 0.10 = 3.0 m/s</span>، وبالمثل <span class="ltr">v₄ = (5.0 × 0.1) / 0.10 = 5.0 m/s</span>.<br>
-              • <strong>الاستنتاج:</strong> <span class="ltr">v₄ > v₂</span> على مسار مستقيم ⇒ حركة مستقيمة متسارعة، تخضع لقوة ثابتة في جهة الحركة (<span class="ltr">Δv₃ = 5 − 3 = 2 m/s</span>).</p>
+              <span class="ltr">v₂ = 0.30 / 0.10 = 3.0 m/s</span>، وبالمثل <span class="ltr">v₄ = (5.0 × 0.1) / 0.10 = 5.0 m/s</span> و <span class="ltr">v₆ = 7.0 m/s</span>.<br>
+              • <strong>الاستنتاج:</strong> <span class="ltr">v₄ > v₂</span> على مسار مستقيم ⇒ حركة مستقيمة متسارعة، تخضع لقوة ثابتة في جهة الحركة (<span class="ltr">Δv₃ = 5 − 3 = 2 m/s</span> و <span class="ltr">Δv₅ = 7 − 5 = 2 m/s</span>).</p>
               <p><strong>المثال 2 (تحليل حركة القذيفة — نموذج DZExams YkxZ):</strong> قذفت دراجة/كرة أفقياً من حافة ارتفاع بسرعة <span class="ltr">v₀ = 12 m/s</span>. في غياب الاحتكاك: <span class="ltr">v_x(t) = 12 m/s</span> تبقى ثابتة حتى الوصول للأرض، بينما <span class="ltr">v_y</span> تبدأ من 0 وتزداد نحو الأسفل بفعل الثقل <span class="ltr">P⃗</span>.</p>
             """
         },
@@ -211,7 +211,7 @@ DEEP_GUIDES = {
               <table class="data-table">
                 <tr><th>الحرف الموالي</th><th>الحكم</th><th>السبب وكيفية النطق</th><th>مثال قرآني (DZExams)</th></tr>
                 <tr><td>ء هـ ع ح غ خ</td><td><strong>إظهار حلقي</strong></td><td>نُظهر النون بوضوح من غير غنة زائدة</td><td><span class="rtl-inline">مِنْ حَكِيمٍ</span></td></tr>
-                <tr><td>ي ر م ل و ن</td><td><strong>إدغام</strong></td><td>ندخل النون في الحرف الموالي (بغنة مع ينمو، وبلا غنة مع ل ر)</td><td><span class="rtl-inline">مِنْ نِعْمَةٍ / لَهُمْ مَغْفِرَةٌ</span></td></tr>
+                <tr><td>ي ر م ل و ن</td><td><strong>إدغام</strong></td><td>ندخل النون في الحرف الموالي (بغنة مع ينمو، وبلا غنة مع ل ر)</td><td><span class="rtl-inline">مِنْ نِعْمَةٍ / مِنْ وَلِيٍّ</span></td></tr>
                 <tr><td>ب</td><td><strong>إقلاب</strong></td><td>نقلب النون ميماً مخفاة مع الغنة</td><td><span class="rtl-inline">مِنْ بَعْدِ</span></td></tr>
                 <tr><td>باقي الحروف (15)</td><td><strong>إخفاء حقيقي</strong></td><td>ننطق النون بحالة وسطى بين الإظهار والإدغام مع غنة</td><td><span class="rtl-inline">عَنْ سَيِّئَاتِهِمْ / كُنْتُمْ</span></td></tr>
               </table>

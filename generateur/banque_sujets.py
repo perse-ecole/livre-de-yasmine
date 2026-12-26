@@ -556,7 +556,7 @@ FRANCAIS_BANK: dict[str, list[tuple[str, str, str, str, list[tuple[str, str, str
         ),
         (
             "Trimestre 3", "Sujet Blanc Entrée CEM · T3 (2)", "En route vers le CEM !",
-            "Après quatre années d'efforts à l'école primaire, Yasmine se prépare à entrer au collège (CEM). Elle sait désormais analyser un texte, résoudre des problèmes complexes et travailler avec méthode et persévérance.",
+            "Après cinq années d'efforts à l'école primaire, Yasmine se prépare à entrer au collège (CEM). Elle sait désormais analyser un texte, résoudre des problèmes complexes et travailler avec méthode et persévérance.",
             [
                 ("1. Compréhension : Quelles compétences Yasmine a-t-elle acquises ?", "2 pts", "Réponse : ________________________________________", "10mm"),
                 ("2. Grammaire : Analyse : « Yasmine analyse un texte difficile avec méthode. »", "2 pts", "Sujet : ________ | Verbe : ________ | COD : ________ | CC de manière : ________", "10mm"),
