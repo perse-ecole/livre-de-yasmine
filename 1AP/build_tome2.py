@@ -99,10 +99,19 @@ def main() -> None:
         ("Trimestre 3", "9. Le voyage en train", "Samedi, toute la famille monte dans le grand train bleu pour visiter grand-mère. Par la fenêtre, Yasmine voit des collines vertes, des moutons blancs et des oliviers.", "Que voit Yasmine par la fenêtre du train ?", "Des collines vertes, des moutons et des oliviers."),
         ("Trimestre 3", "10. Le goûter de fin d'année", "C'est le dernier jour d'école ! Les élèves de 1AP ont préparé des jus d'orange et des gâteaux au miel. La maîtresse félicite chacun pour ses progrès en lecture.", "Qu'ont préparé les élèves pour la fête ?", "Des jus d'orange et des gâteaux au miel."),
     ]
-    for trim, title, txt, q, a in recits:
+    fr_imgs = [
+        "fr_1ap_01_mimi.jpg", "fr_1ap_02_pomme.jpg", "fr_1ap_03_soleil.jpg", "fr_1ap_04_tortue.jpg",
+        "fr_1ap_05_cerf_volant.jpg", "fr_1ap_06_canetons.jpg", "fr_1ap_07_boulanger.jpg",
+        "fr_1ap_08_graine.jpg", "fr_1ap_09_train.jpg", "fr_1ap_10_gouter.jpg",
+    ]
+    for idx_r, (trim, title, txt, q, a) in enumerate(recits):
+        img_fn = fr_imgs[idx_r]
         body = f"""
         <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2><span class="sheet-title-ar">Lecture 1AP</span></div>
-        <div class="tip-box" style="font-size:11.5pt; line-height:1.9; color:#000; padding:5mm;">{html.escape(txt)}</div>
+        <div style="display:flex; gap:5mm; align-items:center; margin-bottom:2mm;">
+          <div style="width:48mm; height:64mm; flex-shrink:0; border-radius:10px; overflow:hidden; border:1.5px solid #e2cbb5; background:#fff;"><img src="../assets/illustrations_1AP/lectures/{img_fn}" alt="{html.escape(title)}" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+          <div class="tip-box" style="flex:1; font-size:11.5pt; line-height:1.9; color:#000; padding:5mm; margin:0;">{html.escape(txt)}</div>
+        </div>
         <div class="ex-card" style="flex:1; margin-top:4mm;">
           <div class="ex-head"><span class="ex-num">Compréhension &amp; Copie</span><span class="ex-pts">4 pts</span></div>
           <p style="color:#000;"><strong>1. {html.escape(q)}</strong></p>

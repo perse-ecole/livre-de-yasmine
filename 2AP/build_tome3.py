@@ -67,6 +67,8 @@ def build_extra_ar_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
 
 
 def img_uri(filename: str) -> str:
+    if filename.startswith("lectures/"):
+        return f"../assets/illustrations_2AP/{filename}"
     return f"../assets/illustrations_2AP/tome3/{filename}"
 
 

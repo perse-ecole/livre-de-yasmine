@@ -97,10 +97,18 @@ def main() -> None:
         ("Trimestre 3", "٥. فِي الْمَزْرَعَةِ", "شَاهَدَتْ يَاسْمِينُ فِي مَزْرَعَةِ جَدِّهَا الْخَرُوفَ الْأَبْيَضَ وَالدَّجَاجَ وَالْعَصَافِيرَ.", "أَيْنَ شَاهَدَتْ يَاسْمِينُ الْخَرُوفَ؟", "فِي مَزْرَعَةِ جَدِّهَا"),
         ("Trimestre 3", "٦. عُطْلَةُ الصَّيْفِ", "نَجَحَتْ يَاسْمِينُ فِي السَّنَةِ الْأُولَى ابْتِدَائِيّ! فَرِحَتِ الْعَائِلَةُ كَثِيرًا وَقَالَتْ: إِلَى السَّنَةِ الثَّانِيَةِ!", "لِمَاذَا فَرِحَتِ الْعَائِلَةُ؟", "لِأَنَّ يَاسْمِينَ نَجَحَتْ"),
     ]
-    for trim, title, txt, q, a in ar_stories:
+    ar_imgs = [
+        "ar_1ap_01_ecole.jpg", "ar_1ap_02_famille.jpg", "ar_1ap_03_quartier.jpg",
+        "ar_1ap_04_sante.jpg", "ar_1ap_05_ferme.jpg", "ar_1ap_06_ete.jpg",
+    ]
+    for idx_r, (trim, title, txt, q, a) in enumerate(ar_stories):
+        img_fn = ar_imgs[idx_r]
         body = f"""
         <div class="sheet-title-row" dir="rtl"><h2 class="sheet-title ar">{html.escape(title)}</h2><span class="sheet-title-ar">{trim}</span></div>
-        <div class="tip-box ar" dir="rtl" style="text-align:right; font-size:13pt; line-height:2.2; color:#000; padding:5mm;">{html.escape(txt)}</div>
+        <div style="display:flex; gap:5mm; align-items:center; direction:rtl; margin-bottom:2mm;">
+          <div style="width:48mm; height:64mm; flex-shrink:0; border-radius:10px; overflow:hidden; border:1.5px solid #bfe3d7; background:#fff;"><img src="../assets/illustrations_1AP/lectures/{img_fn}" alt="{html.escape(title)}" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+          <div class="tip-box ar" dir="rtl" style="flex:1; text-align:right; font-size:13pt; line-height:2.2; color:#000; padding:5mm; margin:0;">{html.escape(txt)}</div>
+        </div>
         <div class="ex-card" dir="rtl" style="flex:1; text-align:right; margin-top:4mm;">
           <div class="ex-head"><span class="ex-num">فَهْمُ النَّصِّ وَالْإِمْلَاءُ</span></div>
           <p class="ar" style="color:#000; font-size:12pt;"><strong>١. {html.escape(q)}</strong></p>
