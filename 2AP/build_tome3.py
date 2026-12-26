@@ -401,12 +401,12 @@ def main() -> None:
         <div class="cover-badges">
           <span class="badge">Arabe 100 % vocalisé</span>
           <span class="badge">Anglais : Let's Go 2</span>
-          <span class="badge badge-accent">T1–T3 + Corrigés</span>
+          <span class="badge badge-accent">Lecture &amp; Exercices</span>
         </div>
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome3.jpg')}" alt="Yasmine apprenant l'arabe et l'anglais" />
         </div>
-        <p class="cover-desc">28 histoires arabes entièrement vocalisées (8 récits + 20 contes illustrés), 16 fiches de langue arabe, 8 histoires en anglais, 16 fiches Let's Go 2, cahier d'écriture et corrigés.</p>
+        <p class="cover-desc">Lectures en arabe, découvertes en anglais et jolis exercices d'écriture pour grandir en deux langues.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>

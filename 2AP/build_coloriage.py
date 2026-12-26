@@ -26,7 +26,7 @@ def main() -> None:
         <div class="cover-art-frame"><img src="../assets/illustrations_2AP/coloriage/coloriage_01_yasmine.jpg" alt="Coloriage Yasmine" /></div>
       </div>
       <div class="cover-bottom">
-        <p class="cover-desc">Un livret à part, imprimable en noir et blanc sans gaspiller d'encre, pour récompenser Yasmine après ses séances de Maths, Français, Arabe et Anglais.</p>
+        <p class="cover-desc">Un cahier de coloriages tout en douceur pour s'amuser et laisser parler sa créativité.</p>
         <p class="cover-footer-line">La Collection de Yasmine · 2AP · Cahier Spécial Coloriage</p>
       </div>
     </section>

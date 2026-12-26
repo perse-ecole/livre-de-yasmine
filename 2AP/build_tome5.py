@@ -340,7 +340,7 @@ def main() -> None:
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome5.jpg')}" alt="Yasmine explorant la nature et les jeux" />
         </div>
-        <p class="cover-desc">12 fiches de sciences (T1–T3), 8 fiches sur l'Algérie, 4 pages trilingues, 12 pages de jeux et logique, aventure interactive, passeport, diplôme et corrigés.</p>
+        <p class="cover-desc">Expériences, nature, énigmes et jeux d'éveil pour observer et comprendre le monde.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>

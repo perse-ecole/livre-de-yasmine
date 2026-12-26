@@ -42,7 +42,7 @@ def main() -> None:
         </div>
       </div>
       <div class="cover-bottom">
-        <p class="cover-desc">Programme officiel d'éveil scientifique 1AP : les 5 sens, hygiène, animaux et plantes, jour/nuit, saisons, boîtes à mots trilingues, mots mêlés, Sudokus 4×4, évaluations et Diplôme 1AP.</p>
+        <p class="cover-desc">Expériences, nature, énigmes et jeux d'éveil pour observer et comprendre le monde.</p>
         <p class="cover-footer-line">La Collection de Yasmine · 1ère Année Primaire (1AP) · Tome 5</p>
       </div>
     </section>

@@ -1,4 +1,4 @@
-"""Générateur complet du Tome 1 (4AP) : Mathématiques 100 % Arabe RTL + Appui FR, Sujets modèles & Corrigés."""
+"""Générateur complet du Tome 1 (4AP) : Mathématiques 100 % Arabe &amp; Français, Sujets modèles & Corrigés."""
 from __future__ import annotations
 
 import html
@@ -35,7 +35,7 @@ def main() -> None:
 
     cover = """
     <section class="page cover-page">
-      <div class="cover-top-bar"><span>LA COLLECTION DE YASMINE</span><span>TOME 1 · 4AP · ÉDITION COMPLÈTE T1–T3</span></div>
+      <div class="cover-top-bar"><span>LA COLLECTION DE YASMINE</span><span>TOME 1 · 4AP · ÉDITION ILLUSTRÉE</span></div>
       <div class="cover-body">
         <div class="cover-collection-ar ar">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
         <h1 class="cover-title">Le Grand Livre de Yasmine</h1>
@@ -43,10 +43,10 @@ def main() -> None:
         <div class="cover-badges">
           <span class="badge">Millions · Fractions · Décimaux</span>
           <span class="badge">Aires &amp; Proportionnalité</span>
-          <span class="badge badge-accent">Arabe RTL + Appui FR</span>
+          <span class="badge badge-accent">Arabe &amp; Français</span>
         </div>
         <div class="cover-art-frame"><img src="../assets/illustrations_4AP/cover_tome1.jpg" alt="Couverture 4AP Tome 1" /></div>
-        <p class="cover-desc">30 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles de devoirs et compositions, et corrigés complets.</p>
+        <p class="cover-desc">Nombres, calcul, géométrie et défis du quotidien pour apprendre avec plaisir toute l'année.</p>
         <div class="owner-box"><span>Ce livre appartient à :</span><span class="owner-line"></span></div>
       </div>
       <div class="cover-footer"><span>4e Année Primaire (4AP) · Algérie</span><span>Format A4 · Édition Éducative</span></div>

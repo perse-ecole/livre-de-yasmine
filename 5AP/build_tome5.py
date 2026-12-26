@@ -72,13 +72,13 @@ def main() -> None:
         <div class="cover-badge">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
         <h1 class="cover-main-title">Le Grand Livre de Yasmine</h1>
         <p class="cover-subtitle">Sciences 5AP, Prépa CEM &amp; تقييم المكتسبات</p>
-        <div class="cover-pills"><span class="cover-pill">Sciences 5AP (الجيل الثاني)</span><span class="cover-pill">Entrée au CEM</span><span class="cover-pill">T1–T3 + Corrigés</span></div>
+        <div class="cover-pills"><span class="cover-pill">Sciences 5AP (الجيل الثاني)</span><span class="cover-pill">Entrée au CEM</span><span class="cover-pill">Lecture &amp; Exercices</span></div>
       </div>
       <div class="cover-art-wrap">
         <div class="cover-art-frame"><img src="../assets/illustrations_5AP/cover_tome5.jpg" alt="Couverture 5AP Tome 5" /></div>
       </div>
       <div class="cover-bottom">
-        <p class="cover-desc">9 leçons de sciences 5AP, 4 fiches d'exercices CEM, 4 lexiques trilingues, jeux logiques, 4 Sudokus experts, 4 sujets blancs تقييم المكتسبات, diplôme et corrigés.</p>
+        <p class="cover-desc">Expériences, nature, énigmes et jeux d'éveil pour observer et comprendre le monde.</p>
         <p class="cover-footer-line">La Collection de Yasmine · Programme officiel algérien (5AP) · Tome 5</p>
       </div>
     </section>

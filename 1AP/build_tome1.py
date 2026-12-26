@@ -1,4 +1,4 @@
-"""Générateur complet du Tome 1 (1AP) : Graphisme 0–9, Mathématiques 100 % Arabe RTL + Appui FR, Sujets modèles & Corrigés."""
+"""Générateur complet du Tome 1 (1AP) : Graphisme 0–9, Mathématiques 100 % Arabe &amp; Français, Sujets modèles & Corrigés."""
 from __future__ import annotations
 
 import html
@@ -42,7 +42,7 @@ def main() -> None:
         <div class="cover-badge">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
         <h1 class="cover-main-title">Le Grand Livre de Yasmine</h1>
         <p class="cover-subtitle">Mathématiques &amp; Graphisme · 1AP (6 ans)</p>
-        <div class="cover-pills" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:4mm;"><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Programme Algérien 1AP</span><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Arabe RTL + Appui FR</span><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">T1–T3 + Corrigés</span></div>
+        <div class="cover-pills" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:4mm;"><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Programme Algérien 1AP</span><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Arabe &amp; Français</span><span class="cover-pill" style="padding:3px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc;">Lecture &amp; Exercices</span></div>
       </div>
       <div class="cover-art-wrap" style="display:flex; align-items:center; justify-content:center; padding:10mm;">
         <div style="border:4px solid #1e6fb8; border-radius:18px; padding:12mm; text-align:center; background:linear-gradient(135deg,#eef7ff 0%,#ffffff 100%); width:100%;">
@@ -52,7 +52,7 @@ def main() -> None:
         </div>
       </div>
       <div class="cover-bottom">
-        <p class="cover-desc">Programme algérien de 1ère Année Primaire : écriture guidée des chiffres 0 à 9, fiches progressives en arabe RTL avec appui français, sujets modèles T1–T3 et corrigés.</p>
+        <p class="cover-desc">Nombres, calcul, géométrie et défis du quotidien pour apprendre avec plaisir toute l'année.</p>
         <p class="cover-footer-line">La Collection de Yasmine · 1ère Année Primaire (1AP) · Tome 1</p>
       </div>
     </section>
@@ -90,7 +90,7 @@ def main() -> None:
         pages.append(make_page("GRAPHISME 1AP · كِتَابَةٌ", "Trimestre 1", body, pg))
         pg += 1
 
-    # 2. Fiches Maths 100 % Arabe RTL + Sujets modèles (9 fiches + 6 sujets modèles)
+    # 2. Fiches Maths 100 % En arabe + Sujets modèles (9 fiches + 6 sujets modèles)
     pg_maths = pg
     m_pages, m_ans, pg = build_level_tome1_pages("1AP", pg)
     pages.extend(m_pages)

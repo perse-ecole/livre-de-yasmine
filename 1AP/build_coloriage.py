@@ -26,7 +26,7 @@ def main() -> None:
         <div class="cover-art-frame"><img src="../assets/illustrations_1AP/coloriage/col1ap_01_yasmine.jpg" alt="Coloriage Yasmine 1AP" /></div>
       </div>
       <div class="cover-bottom">
-        <p class="cover-desc">Un cahier spécial de 12 grands coloriages aux traits noirs nets sur fond blanc pour récompenser les premiers efforts en 1AP (chiffres, lettres, animaux et nature).</p>
+        <p class="cover-desc">Un cahier de coloriages tout en douceur pour s'amuser et laisser parler sa créativité.</p>
         <p class="cover-footer-line">La Collection de Yasmine · 1AP · Cahier Spécial Coloriage</p>
       </div>
     </section>

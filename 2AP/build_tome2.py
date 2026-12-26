@@ -336,7 +336,7 @@ def main() -> None:
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome2.jpg')}" alt="Yasmine lisant des aventures" />
         </div>
-        <p class="cover-desc">Des récits d'aventure en 5 chapitres fidèlement illustrés, un mini-lexique trilingue, des fables, 24 fiches de français (T1–T3) et les corrigés.</p>
+        <p class="cover-desc">De belles histoires à lire, du vocabulaire et des ateliers de français pour voyager avec les mots.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>

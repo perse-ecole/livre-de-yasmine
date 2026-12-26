@@ -1,4 +1,4 @@
-"""Générateur complet du Tome 1 (2AP) : Révision 0–69, Mathématiques 100 % Arabe RTL + Appui FR, Sujets modèles & Corrigés."""
+"""Générateur complet du Tome 1 (2AP) : Révision 0–69, Mathématiques 100 % Arabe &amp; Français, Sujets modèles & Corrigés."""
 from __future__ import annotations
 
 import html
@@ -124,7 +124,7 @@ def main() -> None:
     <section class="page cover-page">
       <div class="cover-top-bar">
         <span>LA COLLECTION DE YASMINE</span>
-        <span>TOME 1 · 2AP · ÉDITION COMPLÈTE T1–T3</span>
+        <span>TOME 1 · 2AP · ÉDITION ILLUSTRÉE</span>
       </div>
       <div class="cover-body">
         <div class="cover-collection-ar ar">عَالَمِي الصَّغِيرُ لِلْمَعْرِفَةِ</div>
@@ -132,13 +132,13 @@ def main() -> None:
         <h2 class="cover-subtitle">Mathématiques et Écriture (0 à 999)</h2>
         <div class="cover-badges">
           <span class="badge">Programme Algérien 2AP</span>
-          <span class="badge">Arabe RTL + Appui FR</span>
+          <span class="badge">Arabe &amp; Français</span>
           <span class="badge badge-accent">Corrigés inclus</span>
         </div>
         <div class="cover-art-frame">
           <img src="{img_uri('cover_tome1.jpg')}" alt="Yasmine étudiant les mathématiques" />
         </div>
-        <p class="cover-desc">Programme algérien 2AP : révision d'entrée 0–69, 30 fiches progressives en arabe RTL avec appui français (T1–T3), 6 sujets modèles et cahier des corrigés complet.</p>
+        <p class="cover-desc">Nombres, calcul, géométrie et défis du quotidien pour apprendre avec plaisir toute l'année.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>

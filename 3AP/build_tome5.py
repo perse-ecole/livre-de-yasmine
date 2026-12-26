@@ -48,7 +48,7 @@ def main() -> None:
           <span class="badge badge-accent">Jeux, Diplôme & Corrigés</span>
         </div>
         <div class="cover-art-frame"><img src="../assets/illustrations_3AP/cover_tome5.jpg" alt="Couverture 3AP Tome 5" /></div>
-        <p class="cover-desc">Sciences 3AP, géographie et histoire de l'Algérie, boîtes à mots trilingues, mots mêlés, sudokus, aventure interactive, diplôme 3AP et corrigés.</p>
+        <p class="cover-desc">Expériences, nature, énigmes et jeux d'éveil pour observer et comprendre le monde.</p>
         <div class="owner-box">
           <span>Ce livre appartient à :</span>
           <span class="owner-line"></span>
