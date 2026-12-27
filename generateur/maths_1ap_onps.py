@@ -403,7 +403,7 @@ def get_1ap_onps_data(
         ("سُجِّلَ مِنْ مَوْضُوعِ : تقويم تشخيصي الرياضيات (dzexams-sujet-QndpT2dp...pdf · ص 1)",
          "نَمُوذَجُ التَّقْوِيمِ التَّشْخِيصِيِّ (الْأَشْكَالُ وَالْخُطُوطُ)",
          "لَاحِظْ شَكْلَ الْمَنْزِلِ وَأَجِبْ عَنِ الْأَسْئِلَةِ :",
-         '<div style="display:flex;justify-content:center;" dir="ltr"><svg width="160" height="105" viewBox="0 0 160 105"><polygon points="35,44 80,10 125,44" fill="#ef4444" stroke="#000" stroke-width="2"/><rect x="44" y="44" width="72" height="54" fill="#3b82f6" stroke="#000" stroke-width="2"/><rect x="70" y="66" width="20" height="32" fill="#f59e0b" stroke="#000" stroke-width="1.5"/><circle cx="136" cy="24" r="14" fill="#facc15" stroke="#000" stroke-width="1.5"/></svg></div>',
+         '<div style="display:flex;justify-content:center;" dir="ltr"><svg width="140" height="82" viewBox="0 0 160 105"><polygon points="35,44 80,10 125,44" fill="#ef4444" stroke="#000" stroke-width="2"/><rect x="44" y="44" width="72" height="54" fill="#3b82f6" stroke="#000" stroke-width="2"/><rect x="70" y="66" width="20" height="32" fill="#f59e0b" stroke="#000" stroke-width="1.5"/><circle cx="136" cy="24" r="14" fill="#facc15" stroke="#000" stroke-width="1.5"/></svg></div>',
          "مَا هُوَ لَوْنُ كُلِّ شَكْلٍ وَعَدَدُ أَضْلَاعِهِ؟",
          '<p class="ar">الْمُرَبَّعُ لَهُ ____ أَضْلَاعٍ &nbsp;|&nbsp; الْمُثَلَّثُ لَهُ ____ أَضْلَاعٍ &nbsp;|&nbsp; الْقُرْصُ لَهُ ____ أَضْلَاعٍ</p>',
          "قَارِنْ بَيْنَ عَدَدِ السَّيَّارَاتِ (5) وَعَدَدِ الدَّرَّاجَاتِ (3) :",

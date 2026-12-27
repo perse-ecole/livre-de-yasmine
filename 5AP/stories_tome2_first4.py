@@ -30,7 +30,7 @@ STORIES_5AP_FIRST4 = [
         "ar": "الْجَزِيرَةُ الْغَامِضَةُ",
         "img": "../assets/illustrations_5AP/tome2/story_ile_mysterieuse.jpg",
         "text": (
-            "En plein cœur d'une tempête furieuse, un ballon dirigeable emporté par l'ouragan s'abîma au-dessus d'un océan inconnu. Ses cinq passagers — l'ingénieur Cyrus Smith, le reporter Gédéon Spilett, le marin Pencroff, le jeune Harbert et le fidèle Nab — réussirent à atteindre une île déserte et sauvage.\n\n"
+            "En plein cœur d'une tempête furieuse, un ballon emporté par l'ouragan s'abîma au-dessus d'un océan inconnu. Ses cinq passagers — l'ingénieur Cyrus Smith, le reporter Gédéon Spilett, le marin Pencroff, le jeune Harbert et le fidèle Nab — réussirent à atteindre une île déserte et sauvage.\n\n"
             "Ils n'avaient ni outils, ni vivres, ni même d'allumettes pour allumer un feu. Beaucoup auraient cédé au découragement devant les falaises de granit et la forêt épaisse, mais Cyrus Smith rassembla ses compagnons avec calme : « Nos meilleures armes sont nos connaissances et notre entraide. »\n\n"
             "Leur premier défi fut d'allumer du feu grâce à deux verres de montre remplis d'eau transformés en lentille sous les rayons du soleil. Dès que la première flamme dansa dans l'âtre, l'espoir illumina le visage des cinq naufragés.\n\n"
             "Jour après jour, l'île baptisée Lincoln devint un véritable atelier à ciel ouvert. En observant les roches et l'argile des rivières, ils fabriquèrent des briques, bâtirent un four, fondirent du fer et forgèrent leurs propres haches, pioches et couteaux.\n\n"

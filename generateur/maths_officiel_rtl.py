@@ -191,7 +191,7 @@ def _sujet_modele(exs: list[tuple[str, str, str]], pb_ar: str, pb_fr: str) -> st
       <div class="ex-head" dir="rtl"><span class="ex-num">{len(exs) + 1}</span><span class="ex-consigne ar">الْوَضْعِيَّةُ الْإِدْمَاجِيَّةُ :</span></div>
       <p class="ar" style="color:#000; font-size:10pt; line-height:1.75; margin:0 0 1mm 0;">{pb_ar}</p>
       <p dir="ltr" style="color:#475569; font-size:8.2pt; margin:0 0 1.5mm 0; text-align:left;"><em>Appui FR : {html.escape(pb_fr)}</em></p>
-      <div class="math-grid-area" style="min-height:22mm;" dir="rtl">الْحَلُّ وَالْعَمَلِيَّاتُ :</div>
+      <div class="math-grid-area" style="min-height:14mm;" dir="rtl">الْحَلُّ وَالْعَمَلِيَّاتُ :</div>
     </div>
     """)
     return "".join(cards)

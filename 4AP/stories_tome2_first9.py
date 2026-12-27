@@ -92,7 +92,7 @@ STORIES_4AP_FIRST9 = [
             ("Quels personnages soutiennent David tout au long de sa vie ?", "Peggotty, sa tante Betsey et son amie Agnès."),
         ],
         "lang_q": "Trouve un adverbe de manière dans le texte.",
-        "lang_a": "attentivement (ou bientôt / toujours).",
+        "lang_a": "attentivement (ou calmement).",
     },
     {
         "title": "Don Quichotte de la Manche",
@@ -164,12 +164,12 @@ STORIES_4AP_FIRST9 = [
         "lang_a": "une héroïne courageuse et calme.",
     },
     {
-        "title": "Achille et le cheval de Troie",
-        "ar": "أَخِيلُ وَحِصَانُ طَرْوَادَةَ",
+        "title": "Ulysse et le cheval de Troie",
+        "ar": "أُولِيسُ وَحِصَانُ طَرْوَادَةَ",
         "img": "../assets/illustrations_4AP/tome2/story_achille.jpg",
         "text": (
-            "Pendant dix longues années, une armée entière campa devant les hauts et solides remparts de la ville de Troie. Parmi les guerriers se trouvait le célèbre Achille, réputé pour sa rapidité fulgurante et sa force extraordinaire, mais même sa bravoure ne suffisait pas à franchir les immenses portes de bronze de la cité.\n\n"
-            "Les deux camps étaient épuisés par ce siège interminable. Un soir, sous la tente des chefs, Ulysse prit la parole et proposa une idée totalement nouvelle : « Puisque la force seule ne nous ouvre pas ces murs, utilisons notre intelligence et notre esprit d'invention ! »\n\n"
+            "Pendant dix longues années, une armée entière campa devant les hauts et solides remparts de la ville de Troie. Même après la mort du célèbre Achille, réputé pour sa rapidité fulgurante et sa bravoure, les immenses portes de bronze de la cité restaient toujours fermées et imprenables.\n\n"
+            "Les deux camps étaient épuisés par ce siège interminable. Un soir, sous la tente des chefs, le rusé Ulysse prit la parole et proposa une idée totalement nouvelle : « Puisque la force seule ne nous ouvre pas ces murs, utilisons notre intelligence et notre esprit d'invention ! »\n\n"
             "Pendant trois jours, les meilleurs charpentiers travaillèrent sans relâche avec du bois de sapin poli pour bâtir un immense cheval creux, si haut qu'il dominait les tentes du camp. À l'intérieur, ils aménagèrent un espace silencieux où une poignée d'hommes pouvaient se tenir cachés.\n\n"
             "À l'aube suivante, les habitants de Troie virent avec stupeur les navires ennemis s'éloigner vers l'horizon, laissant sur la plage ce gigantesque cheval de bois sculpté comme une mystérieuse offrande.\n\n"
             "Malgré les mises en garde de quelques citoyens prudents, la curiosité l'emporta : les Troyens tirèrent l'énorme statue à l'intérieur de leurs murailles et célébrèrent toute la soirée ce qu'ils croyaient être la fin du siège.\n\n"
@@ -187,14 +187,14 @@ STORIES_4AP_FIRST9 = [
         "lang_a": "Sens propre : objet métallique pour ouvrir une serrure ; sens figuré : le moyen qui permet de réussir.",
     },
     {
-        "title": "Harry Potter et la carte effacée",
-        "ar": "هَارِي بُوتَر وَالْخَرِيطَةُ الْمَمْحُوَّةُ",
+        "title": "Sami et la carte effacée de l'Académie des Étoiles",
+        "ar": "سَامِي وَالْخَرِيطَةُ الْمَمْحُوَّةُ",
         "img": "../assets/illustrations_4AP/tome2/story_harry.jpg",
         "text": (
-            "Par un après-midi pluvieux d'automne, dans l'immense bibliothèque silencieuse de Poudlard aux rayonnages montant jusqu'au plafond, Harry Potter découvrit un vieux parchemin jauni glissé entre deux grands livres d'astronomie.\n\n"
-            "Lorsque ses amis Hermione Granger et Ron Weasley s'approchèrent de la table de chêne, ils furent d'abord déçus : la feuille semblait totalement vierge, comme si toute son encre s'était effacée avec les siècles.\n\n"
-            "« Regardez de plus près ! » murmura Hermione en ajustant une loupe au-dessus du papier. Sur les bords, de minuscules lettres dorées dessinaient des coordonnées anciennes et une énigme en vers parlant de quatre salles secrètes de l'école.\n\n"
-            "Aussitôt, les trois amis unirent leurs qualités pour résoudre le mystère. Hermione fouilla les index des anciens atlas, Ron se souvint des passages oubliés derrière les tapisseries du château, et Harry assembla patiemment chaque indice.\n\n"
+            "Par un après-midi pluvieux d'automne, dans l'immense bibliothèque silencieuse de l'Académie des Étoiles aux rayonnages montant jusqu'au plafond, le jeune Sami découvrit un vieux parchemin jauni glissé entre deux grands livres d'astronomie.\n\n"
+            "Lorsque ses amis Lina et Karim s'approchèrent de la table de chêne, ils furent d'abord déçus : la feuille semblait totalement vierge, comme si toute son encre s'était effacée avec les siècles.\n\n"
+            "« Regardez de plus près ! » murmura Lina en ajustant une loupe au-dessus du papier. Sur les bords, de minuscules lettres dorées dessinaient des coordonnées anciennes et une énigme en vers parlant de quatre salles secrètes de l'école.\n\n"
+            "Aussitôt, les trois amis unirent leurs qualités pour résoudre le mystère. Lina fouilla les index des anciens atlas, Karim se souvint des passages oubliés derrière les tapisseries du bâtiment, et Sami assembla patiemment chaque indice.\n\n"
             "À mesure qu'ils résolvaient une devinette, des lignes d'encre bleue apparaissaient doucement sur le parchemin, traçant les couloirs, les escaliers tournants et même le vieux cadran solaire caché dans la cour intérieure.\n\n"
             "Leur dernière énigme les conduisit devant une petite porte de bois gravée d'un hibou tenant une plume. En répondant correctement à la question inscrite sur le linteau — « Qu'est-ce qui grandit plus on le partage ? » — ils répondirent en chœur : « Le savoir ! »\n\n"
             "La porte s'ouvrit sur une salle de lecture oubliée remplie de cartes du ciel et de beaux manuscrits anciens qu'ils remirent aussitôt à la bibliothécaire pour que tous les élèves puissent en profiter.\n\n"
@@ -202,11 +202,11 @@ STORIES_4AP_FIRST9 = [
         ),
         "vocab": [("Bibliothèque", "مَكْتَبَةٌ"), ("Parchemin", "رَقٌّ / وَرَقٌ قَدِيمٌ"), ("Énigme", "لُغْزٌ"), ("Savoir", "عِلْمٌ")],
         "questions": [
-            ("Où Harry découvre-t-il le vieux parchemin apparemment vierge ?", "Entre deux livres d'astronomie dans la bibliothèque."),
-            ("Comment les trois amis s'entraident-ils pour déchiffrer la carte ?", "Hermione cherche dans les atlas, Ron repère les passages du château et Harry relie les indices."),
+            ("Où Sami découvre-t-il le vieux parchemin apparemment vierge ?", "Entre deux livres d'astronomie dans la bibliothèque de l'Académie des Étoiles."),
+            ("Comment les trois amis s'entraident-ils pour déchiffrer la carte ?", "Lina cherche dans les atlas, Karim repère les passages de l'école et Sami relie les indices."),
             ("Quelle est la réponse à l'énigme finale « Qu'est-ce qui grandit plus on le partage ? » ?", "Le savoir !"),
         ],
-        "lang_q": "Écris 2 phrases de dialogue avec guillemets et tirets entre Harry et Hermione.",
-        "lang_a": "Production libre (ex. « Regarde cette carte ! » dit Harry. — « Cherchons la réponse ensemble », répondit Hermione.).",
+        "lang_q": "Écris 2 phrases de dialogue avec guillemets et tirets entre Sami et Lina.",
+        "lang_a": "Production libre (ex. « Regarde cette carte ! » dit Sami. — « Cherchons la réponse ensemble », répondit Lina.).",
     },
 ]
