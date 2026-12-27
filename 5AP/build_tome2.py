@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "generateur"))
 from build_pdf import html_to_pdf  # noqa: E402
 from stories_tome2_extra import STORIES_5AP_FR_EXTRA  # noqa: E402
+from stories_tome2_first4 import STORIES_5AP_FIRST4  # noqa: E402
 
 
 def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
@@ -30,9 +31,15 @@ def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tupl
     p1 = make_page("BIBLIOTHÈQUE · 5AP (CM2)", "Lecture (1/3)", p1_body, start_pg)
 
     p2_img_uri = st["img"].replace(".jpg", "_p2.jpg")
+    p2_img_fs = ROOT / p2_img_uri.lstrip("../")
+    p2_img_html = (
+        f'<div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:1.5px solid var(--tome-border); margin-bottom:3mm;"><img src="{p2_img_uri}" alt="{html.escape(st["title"])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>'
+        if p2_img_fs.exists()
+        else ""
+    )
     p2_read_body = f"""
     <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite du récit</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
-    <div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:1.5px solid var(--tome-border); margin-bottom:3mm;"><img src="{p2_img_uri}" alt="{html.escape(st['title'])} — suite" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+    {p2_img_html}
     <div class="chapter-card" style="padding:4mm 5mm; flex:1;">{p2_paras}</div>
     """
     p2_read = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE (5AP)", "Lecture (2/3)", p2_read_body, start_pg + 1)
@@ -128,20 +135,7 @@ def main() -> None:
     pages.append("<!-- TOC_PLACEHOLDER -->")
 
     pg = 3
-    for title, txt, moral, lex, qs in STORIES_5AP:
-        img_fn = STORY_IMGS_5AP.get(title)
-        if img_fn and (ROOT / "assets" / "illustrations_5AP" / "tome2" / img_fn).exists():
-            txt_block = f'<div class="story-banner" style="padding:2.5mm; margin-bottom:2.5mm;"><div class="story-banner-img" style="width:36mm; height:48mm;"><img src="../assets/illustrations_5AP/tome2/{img_fn}" alt="{html.escape(title)}" /></div><div class="story-meta"><p class="chapter-text" style="margin:0;">{html.escape(txt)}</p></div></div>'
-        else:
-            txt_block = f'<div class="chapter-card"><p class="chapter-text">{html.escape(txt)}</p></div>'
-        lex_h = "".join(f'<div class="lex-item"><b>{fr}</b><br/><span class="ar" style="color:var(--tome-primary);">{ar}</span> · <i>{en}</i></div>' for fr, ar, en in lex)
-        qs_h = "".join(f'<div style="margin-bottom:2mm;"><b>{i}.</b> {html.escape(q)}<div class="work-area" style="min-height:14mm; margin-top:1mm;"></div></div>' for i, (q, _) in enumerate(qs, 1))
-        body = f"""<div class="sheet-title-row"><h2 class="sheet-title">{html.escape(title)}</h2></div>{txt_block}<div class="tip-box"><b>Morale :</b> {html.escape(moral)}</div><div class="lexicon-box"><div class="lexicon-title">Lexique trilingue</div><div class="lexicon-grid">{lex_h}</div></div><div class="ex-card" style="margin-bottom:0;"><div class="ex-head"><span class="ex-num">?</span><span class="ex-consigne">Compréhension</span></div>{qs_h}</div>"""
-        pages.append(make_page("BIBLIOTHÈQUE · 5AP (CM2)", "Lecture", body, pg))
-        all_answers.append((f"{title} (p.{pg})", " | ".join(a for _, a in qs)))
-        pg += 1
-
-    for st in STORIES_5AP_FR_EXTRA:
+    for st in STORIES_5AP_FIRST4 + STORIES_5AP_FR_EXTRA:
         sp, sa = build_extra_fr_story_pages(st, pg)
         pages.extend(sp)
         all_answers.append(sa)
