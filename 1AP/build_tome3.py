@@ -148,7 +148,7 @@ def main() -> None:
         ("Trimestre 2", "Let's Go 1 · Unit 3: Colors", "Match the colors: Red (أَحْمَرُ) · Blue (أَزْرَقُ) · Green (أَخْضَرُ) · Yellow (أَصْفَرُ)", "Red, Blue, Green, Yellow"),
         ("Trimestre 2", "Let's Go 1 · Unit 4: My Family", "Circle the family words: Mother · Father · Pen · Sister · Brother", "Mother, Father, Sister, Brother"),
         ("Trimestre 3", "Let's Go 1 · Unit 5: Classroom Objects", "Complete: It is a p__n. It is a b__ok. It is a b__g.", "pen ; book ; bag"),
-        ("Trimestre 3", "Let's Go 1 · Unit 6: Animals", "Write the animal: Cat (قِطَّةٌ) · Bird (عُصْفُورٌ) · Fish (سَمَكَةٌ)", "Cat, Bird, Fish"),
+        ("Trimestre 3", "Let's Go 1 · Unit 6: Animals", "Write the animal in English: قِطَّةٌ = ______ · عُصْفُورٌ = ______ · سَمَكَةٌ = ______", "Cat, Bird, Fish"),
         ("Trimestre 1", "English Test · Term 1 (1AP)", "1. Match: Hello! → (Goodbye / Hi!) | 2. Write number 4 = ____", "Hi! ; four"),
         ("Trimestre 2", "English Test · Term 2 (1AP)", "1. Color the sun: ____ (yellow/blue) | 2. Who is she? My m__ther.", "yellow ; mother"),
         ("Trimestre 3", "English Final Test · Term 3 (1AP)", "1. Complete: I have a red b__k. | 2. Write 2 animals in English:", "book ; cat, bird..."),

@@ -57,7 +57,7 @@ def main() -> None:
         ("Trimestre 1", "2. L'hygiène du corps et des dents", "Se laver les mains avant de manger et se brosser les dents matin et soir garde le corps propre et fort.", "Quand faut-il se brosser les dents ?", "Matin et soir (après les repas)."),
         ("Trimestre 1", "3. L'alimentation saine", "Les fruits, les légumes et le lait nous donnent de l'énergie pour bien grandir et jouer.", "Entoure les aliments sains : pomme · bonbon · carotte · lait", "pomme, carotte, lait"),
         ("Trimestre 2", "4. Les animaux et leurs petits", "La poule a des poussins, la brebis a un agneau, la vache a un veau et la chatte a des chatons.", "Comment appelle-t-on le petit de la poule et celui de la brebis ?", "Le poussin ; l'agneau."),
-        ("Trimestre 2", "5. Les plantes ont besoin d'eau et de lumière", "Pour pousser, une plante verte a besoin d'eau, de terre et de la lumière du soleil.", "De quoi a besoin une graine pour germer ?", "D'eau et de lumière/chaleur."),
+        ("Trimestre 2", "5. Les plantes ont besoin d'eau et de lumière", "Pour germer, une graine a besoin d'eau, d'air et de chaleur. Ensuite, la plante verte a besoin d'eau, de terre et de lumière.", "De quoi a besoin une graine pour germer ?", "D'eau, d'air et de chaleur."),
         ("Trimestre 2", "6. Jour et Nuit", "Le jour, le soleil éclaire la Terre. La nuit, on voit la lune et les étoiles briller dans le ciel.", "Que voit-on dans le ciel la nuit ?", "La lune et les étoiles."),
         ("Trimestre 3", "7. Les quatre saisons", "En automne les feuilles tombent ; en hiver il fait froid ; au printemps les fleurs s'ouvrent ; en été il fait chaud.", "En quelle saison fleurissent les arbres ?", "Au printemps."),
         ("Trimestre 3", "8. Les objets qui flottent ou coulent", "Un bouchon en liège ou un bateau en papier flotte sur l'eau ; un caillou ou une clé coule au fond.", "Une bille en verre flotte-t-elle ou coule-t-elle ?", "Elle coule."),
@@ -94,8 +94,8 @@ def main() -> None:
     # 3. 4 Sudokus 4x4 + 2 Mots mêlés + 3 Évaluations T1-T3
     pg_games = pg
     sudokus = [
-        ("Sudoku 4×4 · Niveau 1", [[1, 0, 3, 0], [0, 4, 0, 2], [2, 0, 4, 0], [0, 3, 0, 1]], "L1:1,2,3,4 | L2:3,4,1,2"),
-        ("Sudoku 4×4 · Niveau 2", [[0, 2, 0, 4], [4, 0, 2, 0], [0, 1, 0, 3], [3, 0, 1, 0]], "L1:1,2,3,4 | L2:4,3,2,1"),
+        ("Sudoku 4×4 · Niveau 1", [[1, 0, 3, 0], [0, 4, 0, 2], [2, 0, 4, 0], [0, 3, 0, 1]], "1234 / 3412 / 2143 / 4321"),
+        ("Sudoku 4×4 · Niveau 2", [[0, 2, 0, 4], [4, 0, 2, 0], [0, 1, 0, 3], [3, 0, 1, 0]], "1234 / 4321 / 2143 / 3412"),
         ("Sudoku 4×4 · Niveau 3 (Grille A)", [[0, 0, 2, 0], [0, 0, 4, 3], [3, 2, 1, 0], [1, 0, 0, 0]], "4321 / 2143 / 3214 / 1432"),
         ("Sudoku 4×4 · Niveau 4 (Grille B)", [[4, 0, 1, 3], [0, 0, 0, 0], [0, 1, 0, 0], [3, 4, 2, 0]], "4213 / 1342 / 2134 / 3421"),
     ]

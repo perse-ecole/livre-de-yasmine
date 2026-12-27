@@ -341,9 +341,9 @@ def get_1ap_onps_data(
          '<p dir="ltr" style="text-align:center;font-weight:800;">88 &lt; ___ &lt; 99 &nbsp;|&nbsp; 91 &lt; ___ &lt; 93 &nbsp;|&nbsp; 51 &lt; ___ &lt; 78</p>',
          "احْصُرْ كُلَّ عَدَدٍ بَيْنَ عَشَرَتَيْنِ مُتَتَالِيَتَيْنِ :",
          '<p dir="ltr" style="text-align:center;font-weight:800;">___ &lt; 87 &lt; ___ &nbsp;|&nbsp; ___ &lt; 16 &lt; ___ &nbsp;|&nbsp; ___ &lt; 48 &lt; ___</p>',
-         "اُحْصُرِ الْعَدَدَ 35 بَيْنَ عَشَرَتَيْنِ مُتَتَالِيَتَيْنِ، ثُمَّ حَدِّدِ الْعَشَرَةَ الْأَقْرَبَ إِلَيْهِ.",
-         "Encadre 35 entre deux dizaines consécutives.",
-         "70, 100 | 89..98 / 92 / 52..77 | 80-90, 10-20, 40-50 | 30 < 35 < 40"),
+         "اُحْصُرِ الْعَدَدَ 37 بَيْنَ عَشَرَتَيْنِ مُتَتَالِيَتَيْنِ، ثُمَّ حَدِّدِ الْعَشَرَةَ الْأَقْرَبَ إِلَيْهِ.",
+         "Encadre 37 entre deux dizaines consécutives, puis indique la dizaine la plus proche.",
+         "70, 100 | 89..98 / 92 / 52..77 | 80-90, 10-20, 40-50 | 30 < 37 < 40 (أقرب: 40)"),
 
         ("الْفَصْلُ الثَّالِثُ", "وَضْعِيَّاتُ جَمْعٍ وَ / أَوْ طَرْحٍ (3) (دَفْتَرُ الْأَنْشِطَةِ ص 86)",
          ["50 + 20 =", "64 + 9 =", "25 + 9 =", "28 + 34 =", "70 + 15 =", "90 − 15 ="],
@@ -371,15 +371,19 @@ def get_1ap_onps_data(
 
         ("الْفَصْلُ الثَّالِثُ", "تَسْلِيَةٌ 3 — الْمُثَلَّثَاتُ الْحِسَابِيَّةُ (دَفْتَرُ الْأَنْشِطَةِ ص 92)",
          ["3 + 4 =", "3 + 2 =", "4 + 2 =", "6 + 3 =", "4 + 5 =", "1 + 5 ="],
-         "لَاحِظِ الْمِثَالَ : كُلُّ رَأْسٍ يَحْمِلُ مَجْمُوعَ الْعَدَدَيْنِ الْمُجَاوِرَيْنِ (3+4=7 · 3+2=5 · 4+2=6). أَكْمِلْ :",
-         '<p dir="ltr" style="text-align:center;font-weight:800;">الْمُثَلَّثُ 1 : الرُّؤُوسُ (9 · 7) وَالْأَعْلَى 6 → الْعَدَدَانِ السُّفْلِيَّانِ : ___ وَ ___ وَالرَّأْسُ السُّفْلِيُّ : ___</p>',
+         "لَاحِظِ الْمِثَالَ : كُلُّ رَأْسٍ يَحْمِلُ مَجْمُوعَ الْعَدَدَيْنِ الْمُجَاوِرَيْنِ. أَكْمِلِ الْمُثَلَّثَاتِ :",
+         '<div style="display:flex;justify-content:center;gap:6mm;align-items:center;" dir="ltr">'
+         '<svg width="115" height="90" viewBox="0 0 115 90"><polygon points="57,14 20,76 94,76" fill="#f8fafc" stroke="#000" stroke-width="2"/><circle cx="57" cy="14" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="57" y="18" text-anchor="middle" font-size="11" font-weight="bold">9</text><circle cx="20" cy="76" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="20" y="80" text-anchor="middle" font-size="11" font-weight="bold">7</text><circle cx="94" cy="76" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="94" y="80" text-anchor="middle" font-size="11" font-weight="bold">?</text><text x="38" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e5b88">6</text><rect x="68" y="34" width="16" height="16" fill="#fff" stroke="#64748b"/><rect x="49" y="61" width="16" height="16" fill="#fff" stroke="#64748b"/></svg>'
+         '<svg width="115" height="90" viewBox="0 0 115 90"><polygon points="57,14 20,76 94,76" fill="#f8fafc" stroke="#000" stroke-width="2"/><circle cx="57" cy="14" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="57" y="18" text-anchor="middle" font-size="11" font-weight="bold">?</text><circle cx="20" cy="76" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="20" y="80" text-anchor="middle" font-size="11" font-weight="bold">?</text><circle cx="94" cy="76" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="94" y="80" text-anchor="middle" font-size="11" font-weight="bold">9</text><text x="38" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e5b88">3</text><text x="76" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e5b88">4</text><rect x="49" y="61" width="16" height="16" fill="#fff" stroke="#64748b"/></svg>'
+         '<svg width="115" height="90" viewBox="0 0 115 90"><polygon points="57,14 20,76 94,76" fill="#f8fafc" stroke="#000" stroke-width="2"/><circle cx="57" cy="14" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="57" y="18" text-anchor="middle" font-size="11" font-weight="bold">?</text><circle cx="20" cy="76" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="20" y="80" text-anchor="middle" font-size="11" font-weight="bold">?</text><circle cx="94" cy="76" r="11" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="94" y="80" text-anchor="middle" font-size="11" font-weight="bold">?</text><text x="38" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e5b88">2</text><text x="76" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e5b88">1</text><text x="57" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e5b88">5</text></svg>'
+         '</div>',
          "الْمُثَلَّثُ 2 : الدَّاخِلُ (3 · 4 · ___ ) وَالرَّأْسُ الْأَيْمَنُ 9 :",
          '<p dir="ltr" style="text-align:center;font-weight:800;">4 + ___ = 9 &nbsp;|&nbsp; 3 + 4 = ___ &nbsp;|&nbsp; 3 + ___ = ___</p>',
          "الْمُثَلَّثُ 3 : الدَّاخِلُ (2 · 1 · 5) :",
          '<p dir="ltr" style="text-align:center;font-weight:800;">2 + 1 = ___ &nbsp;|&nbsp; 2 + 5 = ___ &nbsp;|&nbsp; 1 + 5 = ___</p>',
-         "فِي شَرِيطِ مُرَبَّعَاتٍ، إِذَا كَانَ عِنْدَكَ مُرَبَّعَانِ أَحْمَرَانِ بَيْنَهُمَا مُرَبَّعٌ فَارِغٌ، مَا هُوَ لَوْنُ الْمُرَبَّعِ الَّذِي فِي الْوَسَطِ؟",
-         "Entre deux carrés rouges séparés par une case, quelle est la position de la case du milieu ?",
-         "3, 1, 4 | 5, 7, 8 | 3, 7, 6 | بينهما (الوسط)"),
+         "أَكْمِلْ سِلْسِلَةَ الْأَعْدَادِ بِإِضَافَةِ 2 فِي كُلِّ مَرَّةٍ : 2 · 4 · 6 · ___ · ___",
+         "Complète la suite en ajoutant 2 à chaque fois : 2 · 4 · 6 · ___ · ___.",
+         "3, 1, 4 | 5, 7, 8 | 3, 7, 6 | 8, 10"),
     ]
 
     # === 6 SUJETS MODÈLES 1AP — DZEXAMS / DOCUMENTS RÉELS ===
@@ -399,7 +403,7 @@ def get_1ap_onps_data(
         ("سُجِّلَ مِنْ مَوْضُوعِ : تقويم تشخيصي الرياضيات (dzexams-sujet-QndpT2dp...pdf · ص 1)",
          "نَمُوذَجُ التَّقْوِيمِ التَّشْخِيصِيِّ (الْأَشْكَالُ وَالْخُطُوطُ)",
          "لَاحِظْ شَكْلَ الْمَنْزِلِ وَأَجِبْ عَنِ الْأَسْئِلَةِ :",
-         '<div style="display:flex;justify-content:center;gap:8mm;" dir="ltr">' + square_svg(4, "cm") + triangle_pair_svg() + '</div>',
+         '<div style="display:flex;justify-content:center;" dir="ltr"><svg width="160" height="105" viewBox="0 0 160 105"><polygon points="35,44 80,10 125,44" fill="#ef4444" stroke="#000" stroke-width="2"/><rect x="44" y="44" width="72" height="54" fill="#3b82f6" stroke="#000" stroke-width="2"/><rect x="70" y="66" width="20" height="32" fill="#f59e0b" stroke="#000" stroke-width="1.5"/><circle cx="136" cy="24" r="14" fill="#facc15" stroke="#000" stroke-width="1.5"/></svg></div>',
          "مَا هُوَ لَوْنُ كُلِّ شَكْلٍ وَعَدَدُ أَضْلَاعِهِ؟",
          '<p class="ar">الْمُرَبَّعُ لَهُ ____ أَضْلَاعٍ &nbsp;|&nbsp; الْمُثَلَّثُ لَهُ ____ أَضْلَاعٍ &nbsp;|&nbsp; الْقُرْصُ لَهُ ____ أَضْلَاعٍ</p>',
          "قَارِنْ بَيْنَ عَدَدِ السَّيَّارَاتِ (5) وَعَدَدِ الدَّرَّاجَاتِ (3) :",
