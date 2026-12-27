@@ -42,7 +42,7 @@ def _ar_faces_avis_html() -> str:
           <path d="M -9 5 Q 0 14 9 5" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
         </g>
       </svg>
-      <div class="ar" dir="ltr" style="display:flex; justify-content:space-around; font-size:9.5pt; font-weight:700; color:#475569; width:200px; margin:0 auto;">
+      <div class="ar" style="direction:ltr; unicode-bidi:isolate; display:flex; justify-content:space-around; font-size:9.5pt; font-weight:700; color:#475569; width:200px; margin:0 auto;">
         <span>قَلِيلًا</span><span>جَيِّدٌ</span><span>أَعْجَبَتْنِي!</span>
       </div>
     </div>
