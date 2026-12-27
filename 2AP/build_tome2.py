@@ -12,58 +12,133 @@ from stories_tome2 import STORIES  # noqa: E402
 from stories_tome2_extra import STORIES_2AP_FR_EXTRA  # noqa: E402
 
 
-def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
-    """2 pages de récit illustrées + 1 page pack d'exercices (compréhension, lexique FR/AR, langue 2AP)."""
-    paras = "".join(f'<p class="chapter-text" style="font-size:12pt; line-height:1.68; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st["text"].split("\n\n"))
-    p1_body = f"""
-    <div class="story-banner" style="padding:2.8mm; margin-bottom:3.5mm;">
-      <div class="story-banner-img" style="width:45mm; height:60mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
-      <div class="story-meta">
-        <h2>{html.escape(st['title'])}</h2>
-        <div class="story-ar ar" dir="rtl">{st['ar']}</div>
+
+def _level_badge(word_count: int) -> tuple[str, str, str]:
+    if word_count < 320:
+        return "★ Facile", "#dcfce7", "#166534"
+    if word_count < 700:
+        return "★★ Moyen", "#fef3c7", "#92400e"
+    return "★★★ Long", "#fee2e2", "#991b1b"
+
+
+def _faces_avis_html() -> str:
+    return """
+    <div class="ex-card" style="margin-bottom:2.5mm; padding:2.5mm 4mm;">
+      <div class="ex-head" style="margin-bottom:1.5mm;"><span class="ex-num">★</span><span class="ex-consigne">Mon avis : colorie le visage qui correspond à ce que tu as ressenti !</span></div>
+      <svg width="200" height="52" viewBox="0 0 210 58" style="display:block; margin:1mm auto;">
+        <g transform="translate(35,29)">
+          <circle cx="0" cy="0" r="20" fill="#fff" stroke="#000" stroke-width="2"/>
+          <circle cx="-6.5" cy="-4.5" r="2.2" fill="#000"/><circle cx="6.5" cy="-4.5" r="2.2" fill="#000"/>
+          <path d="M -8 10 Q 0 2 8 10" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(105,29)">
+          <circle cx="0" cy="0" r="20" fill="#fff" stroke="#000" stroke-width="2"/>
+          <circle cx="-6.5" cy="-4.5" r="2.2" fill="#000"/><circle cx="6.5" cy="-4.5" r="2.2" fill="#000"/>
+          <line x1="-8" y1="8" x2="8" y2="8" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(175,29)">
+          <circle cx="0" cy="0" r="20" fill="#fff" stroke="#000" stroke-width="2"/>
+          <circle cx="-6.5" cy="-4.5" r="2.2" fill="#000"/><circle cx="6.5" cy="-4.5" r="2.2" fill="#000"/>
+          <path d="M -9 5 Q 0 14 9 5" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div style="display:flex; justify-content:space-around; font-size:8.8pt; font-weight:700; color:#475569; width:200px; margin:0 auto;">
+        <span>Pas trop</span><span>Bien</span><span>J'ai adoré !</span>
       </div>
     </div>
-    <div class="chapter-card" style="flex:1; padding:4.5mm 5mm;">{paras}</div>
     """
-    p1 = make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (2AP)", "Lecture (1/3)", p1_body, start_pg)
 
-    paras2 = "".join(f'<p class="chapter-text" style="font-size:12pt; line-height:1.68; margin-bottom:3mm;">{html.escape(p)}</p>' for p in st.get("text_p2", "").split("\n\n") if p.strip())
+
+def _paginate_paragraphs(paras: list[str], first_limit: int = 125, next_limit: int = 175) -> list[list[str]]:
+    chunks: list[list[str]] = []
+    cur: list[str] = []
+    cur_words = 0
+    limit = first_limit
+    for para in paras:
+        pw = len(para.split())
+        if cur and cur_words + pw > limit:
+            chunks.append(cur)
+            cur = [para]
+            cur_words = pw
+            limit = next_limit
+        else:
+            cur.append(para)
+            cur_words += pw
+    if cur:
+        chunks.append(cur)
+    return chunks or [[]]
+
+
+def build_extra_fr_story_pages(st: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
+    """Pages de récit 14 pt (interligne 1.78) + 1 page exercices (2 questions dont avis + 3 visages)."""
+    all_paras = [x.strip() for x in (st["text"] + "\n\n" + st.get("text_p2", "")).split("\n\n") if x.strip()]
+    total_words = sum(len(x.split()) for x in all_paras)
+    lvl_lbl, lvl_bg, lvl_fg = _level_badge(total_words)
+    badge_html = f'<span style="background:{lvl_bg}; color:{lvl_fg}; border:1px solid {lvl_fg}33; border-radius:999px; padding:1px 7px; font-size:8.5pt; font-weight:800;">{lvl_lbl}</span>'
+
+    chunks = _paginate_paragraphs(all_paras, first_limit=120, next_limit=165)
+    total_pages = len(chunks) + 1
+    out_pages: list[str] = []
     img2 = st.get("img_p2", st["img"].replace(".jpg", "_p2.jpg"))
-    p2_read_body = f"""
-    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite et fin</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
-    <div style="width:100%; height:58mm; border-radius:10px; overflow:hidden; border:2px solid var(--tome-border); margin-bottom:4mm; text-align:center; background:#fffaf5;">
-      <img src="{img2}" alt="{html.escape(st['title'])} — suite" style="height:100%; width:auto; max-width:100%; object-fit:contain;" />
-    </div>
-    <div class="chapter-card" style="flex:1; padding:4.5mm 5mm;">{paras2}</div>
-    """
-    p2_read = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture (2/3)", p2_read_body, start_pg + 1)
 
+    for idx_c, ch_paras in enumerate(chunks):
+        pg = start_pg + idx_c
+        p_html = "".join(f'<p style="font-size:14pt; line-height:1.78; margin:0 0 3.2mm 0; color:#111;">{html.escape(par)}</p>' for par in ch_paras)
+        if idx_c == 0:
+            body = f"""
+            <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
+              <div class="story-banner-img" style="width:40mm; height:53mm;"><img src="{st['img']}" alt="{html.escape(st['title'])}" /></div>
+              <div class="story-meta">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <h2 style="margin:0;">{html.escape(st['title'])}</h2>{badge_html}
+                </div>
+                <div class="story-ar ar" dir="rtl">{st['ar']}</div>
+              </div>
+            </div>
+            <div class="chapter-card" style="flex:1; padding:4.5mm 5.5mm;">{p_html}</div>
+            """
+            out_pages.append(make_page("BIBLIOTHÈQUE · CONTES & RÉCITS (2AP)", f"Lecture ({idx_c+1}/{total_pages})", body, pg))
+        elif idx_c == 1:
+            body = f"""
+            <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite</h2><span class="sheet-title-ar">{badge_html}</span></div>
+            <div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:2px solid var(--tome-border); margin-bottom:3mm; text-align:center; background:#fffaf5;">
+              <img src="{img2}" alt="{html.escape(st['title'])} — suite" style="height:100%; width:auto; max-width:100%; object-fit:contain;" />
+            </div>
+            <div class="chapter-card" style="flex:1; padding:4.5mm 5.5mm;">{p_html}</div>
+            """
+            out_pages.append(make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", f"Lecture ({idx_c+1}/{total_pages})", body, pg))
+        else:
+            body = f"""
+            <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Suite et fin</h2><span class="sheet-title-ar">{badge_html}</span></div>
+            <div class="chapter-card" style="flex:1; padding:5mm 6mm;">{p_html}</div>
+            """
+            out_pages.append(make_page("BIBLIOTHÈQUE · SUITE ET FIN", f"Lecture ({idx_c+1}/{total_pages})", body, pg))
+
+    ex_pg = start_pg + len(chunks)
     vocab_html = "".join(
         f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" dir="rtl" style="color:var(--tome-primary);">{ar}</span></div>'
         for fr, ar in st["vocab"]
     )
-    qs_html = "".join(
-        f'<div style="margin-bottom:2.6mm;"><b>{i}.</b> {html.escape(q)}<div class="seyes-area" style="min-height:16mm; margin-top:1mm;"></div></div>'
-        for i, (q, _) in enumerate(st["questions"], 1)
-    )
+    q1_text, q1_ans = st["questions"][0]
     p3_body = f"""
-    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Exercices</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(st['title'])} — Comprendre &amp; Mon avis</h2><span class="sheet-title-ar ar" dir="rtl">{st['ar']}</span></div>
     <div class="lexicon-box" style="margin-bottom:3mm;">
       <div class="lexicon-title">Vocabulaire clé (Français / العربية)</div>
       <div class="lexicon-grid">{vocab_html}</div>
     </div>
-    <div class="ex-card">
-      <div class="ex-head"><span class="ex-num">1</span><span class="ex-consigne">Compréhension du texte</span></div>
-      <div style="font-size:9.6pt;">{qs_html}</div>
+    <div class="ex-card" style="margin-bottom:3mm;">
+      <div class="ex-head"><span class="ex-num">?</span><span class="ex-consigne">2 questions sur l'histoire</span></div>
+      <div style="font-size:10.5pt;">
+        <div style="margin-bottom:3mm;"><b>1.</b> {html.escape(q1_text)}<div class="seyes-area" style="min-height:16mm; margin-top:1mm;"></div></div>
+        <div style="margin-bottom:1mm;"><b>2.</b> Qu'est-ce que tu as aimé dans cette histoire ?<div class="seyes-area" style="min-height:16mm; margin-top:1mm;"></div></div>
+      </div>
     </div>
-    <div class="ex-card" style="margin-bottom:0; flex:1;">
-      <div class="ex-head"><span class="ex-num">2</span><span class="ex-consigne">Langue &amp; Grammaire (2AP) : {html.escape(st['lang_q'])}</span></div>
-      <div class="seyes-area" style="min-height:18mm;">Réponse :</div>
-    </div>
+    {_faces_avis_html()}
     """
-    p3 = make_page("BIBLIOTHÈQUE · EXERCICES DE LECTURE", "Exercices (3/3)", p3_body, start_pg + 2)
-    ans = " | ".join(f"Q{i}: {a}" for i, (_, a) in enumerate(st["questions"], 1)) + f" | Langue: {st['lang_a']}"
-    return [p1, p2_read, p3], (f"{st['title']} (p.{start_pg+2})", ans)
+    out_pages.append(make_page("BIBLIOTHÈQUE · COMPRÉHENSION & MON AVIS", f"Questions ({total_pages}/{total_pages})", p3_body, ex_pg))
+    ans = f"Q1: {q1_ans} | Q2: Réponse personnelle"
+    return out_pages, (f"{st['title']} (p.{ex_pg})", ans)
+
 
 
 def img_uri(filename: str) -> str:
@@ -97,74 +172,81 @@ def format_chapter(title: str, text: str, font_pt: str = "9.5pt") -> str:
 
 
 def build_story_pages(story: dict, start_pg: int) -> tuple[list[str], tuple[str, str]]:
-    """Chaque récit occupe 4 pages A4 complètes :
-    p.1: illustration + Ch.1-2 | p.2: Ch.3-4 | p.3: Ch.5 + Morale + Lexique trilingue | p.4: Compréhension + Expression + Dessin.
-    """
-    ch1_2 = "".join(format_chapter(t, txt, "9.2pt") for t, txt in story["chapters"][:2])
-    p1_body = f"""
-    <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
-      <div class="story-banner-img" style="width:40mm; height:53mm;"><img src="{img_uri(story['img'])}" alt="{html.escape(story['title'])}" /></div>
-      <div class="story-meta">
-        <h2>{html.escape(story['title'])}</h2>
-        <div class="story-ar ar">{story['ar']}</div>
-        <p>{html.escape(story['summary'])}</p>
-      </div>
-    </div>
-    {ch1_2}
-    """
-    p1 = make_page("BIBLIOTHÈQUE · MES GRANDES AVENTURES", "Lecture 2AP (1/4)", p1_body, start_pg)
+    """Chaque grand récit : 1 chapitre par page en 14 pt (interligne 1.80) + 1 page Lexique/2 Questions/Visages."""
+    total_words = sum(len(txt.split()) for _, txt in story["chapters"])
+    lvl_lbl, lvl_bg, lvl_fg = _level_badge(total_words)
+    badge_html = f'<span style="background:{lvl_bg}; color:{lvl_fg}; border:1px solid {lvl_fg}33; border-radius:999px; padding:1px 7px; font-size:8.5pt; font-weight:800;">{lvl_lbl}</span>'
 
-    ch3_4 = "".join(format_chapter(t, txt, "9.8pt") for t, txt in story["chapters"][2:4])
-    img_p2_html = ""
-    if story.get("img_p2"):
-        img_p2_html = f'<div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:2px solid #e7d8c9; margin-bottom:3mm;"><img src="{img_uri(story["img_p2"])}" alt="{html.escape(story["title"])} — illustration" style="width:100%; height:100%; object-fit:cover; object-position:center 25%;" /></div>'
-    p2_body = f"""
-    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Suite du récit</h2><span class="sheet-title-ar ar">{story['ar']}</span></div>
-    {img_p2_html}
-    {ch3_4}
-    """
-    p2 = make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", "Lecture 2AP (2/4)", p2_body, start_pg + 1)
+    pages: list[str] = []
+    chs = story["chapters"]
+    total_pgs = len(chs) + 1  # 5 chapitres + 1 page questions/visages
 
-    ch5 = format_chapter(story["chapters"][4][0], story["chapters"][4][1], "9.8pt")
-    img2_html = ""
-    if story.get("img2"):
-        img2_html = f'<div style="width:100%; height:44mm; border-radius:10px; overflow:hidden; border:2px solid #e7d8c9; margin-bottom:3mm;"><img src="{img_uri(story["img2"])}" alt="{html.escape(story["title"])} — suite" style="width:100%; height:100%; object-fit:cover;" /></div>'
+    for idx_ch, (ch_title, ch_txt) in enumerate(chs):
+        pg = start_pg + idx_ch
+        ch_html = f'<h3 style="margin:0 0 2.5mm 0; color:var(--tome-primary); font-size:12.5pt;">{html.escape(ch_title)}</h3><p style="font-size:14pt; line-height:1.80; margin:0; color:#111;">{html.escape(ch_txt)}</p>'
+        if idx_ch == 0:
+            body = f"""
+            <div class="story-banner" style="padding:2.8mm; margin-bottom:3mm;">
+              <div class="story-banner-img" style="width:38mm; height:50mm;"><img src="{img_uri(story['img'])}" alt="{html.escape(story['title'])}" /></div>
+              <div class="story-meta">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <h2 style="margin:0;">{html.escape(story['title'])}</h2>{badge_html}
+                </div>
+                <div class="story-ar ar">{story['ar']}</div>
+                <p style="font-size:10pt; line-height:1.45;">{html.escape(story['summary'])}</p>
+              </div>
+            </div>
+            <div class="chapter-card" style="padding:4.5mm 5.5mm; flex:1;">{ch_html}</div>
+            """
+            pages.append(make_page("BIBLIOTHÈQUE · MES GRANDES AVENTURES", f"Lecture ({idx_ch+1}/{total_pgs})", body, pg))
+        elif idx_ch == 2 and story.get("img_p2"):
+            img_p2_html = f'<div style="width:100%; height:42mm; border-radius:10px; overflow:hidden; border:2px solid #e7d8c9; margin-bottom:3mm;"><img src="{img_uri(story["img_p2"])}" alt="{html.escape(story["title"])} — illustration" style="width:100%; height:100%; object-fit:cover; object-position:center 25%;" /></div>'
+            body = f"""
+            <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Suite</h2><span class="sheet-title-ar">{badge_html}</span></div>
+            {img_p2_html}
+            <div class="chapter-card" style="padding:4.5mm 5.5mm; flex:1;">{ch_html}</div>
+            """
+            pages.append(make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", f"Lecture ({idx_ch+1}/{total_pgs})", body, pg))
+        elif idx_ch == 4:
+            img2_html = f'<div style="width:100%; height:36mm; border-radius:10px; overflow:hidden; border:2px solid #e7d8c9; margin-bottom:3mm;"><img src="{img_uri(story["img2"])}" alt="{html.escape(story["title"])} — fin" style="width:100%; height:100%; object-fit:cover;" /></div>' if story.get("img2") else ""
+            body = f"""
+            <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Fin du récit</h2><span class="sheet-title-ar">{badge_html}</span></div>
+            {img2_html}
+            <div class="chapter-card" style="padding:4.5mm 5.5mm; flex:1;">{ch_html}</div>
+            <div class="tip-box" style="margin-top:3mm; margin-bottom:0;"><b>Morale de l'histoire :</b> {html.escape(story['moral'])}</div>
+            """
+            pages.append(make_page("BIBLIOTHÈQUE · DÉNOUEMENT", f"Lecture ({idx_ch+1}/{total_pgs})", body, pg))
+        else:
+            body = f"""
+            <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Suite</h2><span class="sheet-title-ar">{badge_html}</span></div>
+            <div class="chapter-card" style="padding:5mm 6mm; flex:1;">{ch_html}</div>
+            """
+            pages.append(make_page("BIBLIOTHÈQUE · SUITE DE L'HISTOIRE", f"Lecture ({idx_ch+1}/{total_pgs})", body, pg))
+
     lex_items = "".join(
-        f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" style="color:var(--tome-primary);">{ar}</span> · <i>{html.escape(en)}</i></div>'
+        f'<div class="lex-item"><b>{html.escape(fr)}</b><br/><span class="ar" dir="rtl" style="color:var(--tome-primary);">{ar}</span> · <i>{html.escape(en)}</i></div>'
         for fr, ar, en in story["lexicon"]
     )
-    p3_body = f"""
-    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Dénouement & Lexique</h2><span class="sheet-title-ar ar">{story['ar']}</span></div>
-    {img2_html}
-    {ch5}
-    <div class="tip-box" style="margin-bottom:3mm;"><b>Morale de l'histoire :</b> {html.escape(story['moral'])}</div>
-    <div class="lexicon-box" style="margin-bottom:0;">
+    q1_text, q1_ans = story["questions"][0]
+    p_end = f"""
+    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Comprendre &amp; Mon avis</h2><span class="sheet-title-ar ar">{story['ar']}</span></div>
+    <div class="lexicon-box" style="margin-bottom:3mm;">
       <div class="lexicon-title">Mini-lexique trilingue (Français · العربية · English)</div>
       <div class="lexicon-grid">{lex_items}</div>
     </div>
-    """
-    p3 = make_page("BIBLIOTHÈQUE · DÉNOUEMENT & LEXIQUE", "Lecture 2AP (3/4)", p3_body, start_pg + 2)
-
-    q_items = "".join(
-        f'<div style="margin-bottom:3mm;"><b>{i}.</b> {html.escape(q)} <div style="border-bottom:1.2px dotted #b69884; height:5.5mm;"></div></div>'
-        for i, (q, _) in enumerate(story["questions"], 1)
-    )
-    p4_body = f"""
-    <div class="sheet-title-row"><h2 class="sheet-title">{html.escape(story['title'])} — Comprendre & Créer</h2><span class="sheet-title-ar ar">{story['ar']}</span></div>
-    <div class="ex-card">
-      <div class="ex-head"><span class="ex-num">?</span><span class="ex-consigne">Questions de compréhension</span></div>
-      <div style="font-size:9.8pt;">{q_items}</div>
+    <div class="ex-card" style="margin-bottom:3mm;">
+      <div class="ex-head"><span class="ex-num">?</span><span class="ex-consigne">2 questions sur l'histoire</span></div>
+      <div style="font-size:10.5pt;">
+        <div style="margin-bottom:3mm;"><b>1.</b> {html.escape(q1_text)}<div class="seyes-area" style="min-height:16mm; margin-top:1mm;"></div></div>
+        <div style="margin-bottom:1mm;"><b>2.</b> Qu'est-ce que tu as aimé dans cette histoire ?<div class="seyes-area" style="min-height:16mm; margin-top:1mm;"></div></div>
+      </div>
     </div>
-    <div class="ex-card">
-      <div class="ex-head"><span class="ex-num">✎</span><span class="ex-consigne">Mon avis : quel moment de cette histoire as-tu préféré et pourquoi ?</span></div>
-      <div class="work-area" style="min-height:18mm;">Écris 2 ou 3 phrases :</div>
-    </div>
-    <div class="draw-write-box" style="height:64mm; margin-bottom:0;">Dessine ta scène préférée de « {html.escape(story['title'])} »</div>
+    {_faces_avis_html()}
     """
-    p4 = make_page("BIBLIOTHÈQUE · COMPRÉHENSION & CRÉATION", "Lecture 2AP (4/4)", p4_body, start_pg + 3)
+    pages.append(make_page("BIBLIOTHÈQUE · COMPRÉHENSION & MON AVIS", f"Questions ({total_pgs}/{total_pgs})", p_end, start_pg + len(chs)))
+    ans = f"Q1: {q1_ans} | Q2: Réponse personnelle"
+    return pages, (f"{story['title']} (p.{start_pg + len(chs)})", ans)
 
-    ans = " | ".join(f"Q{i}: {a}" for i, (_, a) in enumerate(story["questions"], 1))
-    return [p1, p2, p3, p4], (f"{story['title']} (p.{start_pg + 3})", ans)
 
 
 def build_fables_pages(start_pg: int) -> tuple[list[str], list[tuple[str, str]]]:
@@ -354,14 +436,18 @@ def main() -> None:
     pg = 3
     story_toc = []
     for st in STORIES:
-        story_toc.append((st["title"], pg))
+        _w = sum(len(t.split()) for _, t in st["chapters"])
+        _lvl = _level_badge(_w)[0].split()[0]
+        story_toc.append((f"{st['title']} ({_lvl})", pg))
         s_pages, s_ans = build_story_pages(st, pg)
         pages.extend(s_pages)
         all_answers.append(s_ans)
         pg += len(s_pages)
 
     for st in STORIES_2AP_FR_EXTRA:
-        story_toc.append((st["title"], pg))
+        _w = len((st["text"] + " " + st.get("text_p2", "")).split())
+        _lvl = _level_badge(_w)[0].split()[0]
+        story_toc.append((f"{st['title']} ({_lvl})", pg))
         s_pages, s_ans = build_extra_fr_story_pages(st, pg)
         pages.extend(s_pages)
         all_answers.append(s_ans)
